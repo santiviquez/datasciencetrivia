@@ -206,7 +206,7 @@ The probability, if the null hypothesis were true, of getting a result at least 
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-p-value)
 
-### What is statistical significance?
+### What is statistical significance, and what p-value counts as significant?
 
 > **Flashcard:** What does it mean for a result to be statistically significant?
 
