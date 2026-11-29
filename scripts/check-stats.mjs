@@ -2,21 +2,27 @@
 // tails, densities, quantiles and intervals from SciPy and statsmodels, and
 // spreads, quartiles, modes and binomial probabilities computed in exact
 // rational arithmetic (SciPy for the binomial rows with n of 5,000 and up),
-// and normal probabilities between two z scores from mpmath at 50 digits.
+// normal probabilities between two z scores from mpmath at 50 digits, and
+// t-tests from mpmath cross-checked with SciPy's ttest functions.
 // Run with `npm run check:stats`.
 import { readFileSync } from "node:fs";
 import {
   binomialLower,
   binomialPmf,
   binomialUpper,
+  criticalValue,
   density,
   lowerTail,
   meanInterval,
   modes,
   normalBetween,
+  oneSampleT,
   proportionInterval,
+  sampleOf,
   sampleQuantile,
   spread,
+  twoSampleT,
+  twoTail,
   upperQuantile,
   upperTail,
   variance,
@@ -26,6 +32,9 @@ const rows = JSON.parse(readFileSync(new URL("./stats-reference.json", import.me
 const fns = { upper: upperTail, lower: lowerTail, density, quantile: upperQuantile };
 const bounds = ({ lower, upper }) => [lower, upper];
 const inOrder = (values) => [...values].sort((a, b) => a - b);
+// t, its degrees of freedom, the two-tailed p, the difference and the margin of its 95% interval.
+const tResult = (r) => [r.t, r.df, twoTail("t", r.t, [r.df]), r.diff, criticalValue("t", 0.95, [r.df]) * r.se];
+const sample = ([mean, sd, n]) => ({ mean, sd, n });
 // Functions checked on several numbers at once: a row holds their arguments and a list of expected values.
 const lists = {
   meanInterval: (...args) => bounds(meanInterval(...args)),
@@ -44,6 +53,18 @@ const lists = {
   binomial: (k, n, p) => [binomialPmf(k, n, p), binomialLower(k, n, p), binomialUpper(k, n, p)],
   // P(Z ≤ a), P(a ≤ Z ≤ b) and P(Z ≥ b).
   normal: (a, b) => [lowerTail("z", a), normalBetween(a, b), upperTail("z", b)],
+  // A t-test from summary statistics: one sample against a mean, or two samples by Welch's or the pooled test.
+  tTest: (kind, a, b) =>
+    tResult(kind === "one" ? oneSampleT(sample(a), b) : twoSampleT(sample(a), sample(b), kind === "pooled")),
+  // The same from raw data, plus the paired test, which is one sample of differences.
+  tData: (kind, a, b) =>
+    tResult(
+      kind === "one"
+        ? oneSampleT(sampleOf(a), b)
+        : kind === "paired"
+          ? oneSampleT(sampleOf(a.map((v, i) => v - b[i])))
+          : twoSampleT(sampleOf(a), sampleOf(b), kind === "pooled"),
+    ),
 };
 const TOLERANCE = {
   upper: 1e-9,
@@ -57,6 +78,8 @@ const TOLERANCE = {
   modes: 0,
   binomial: 1e-9,
   normal: 1e-9,
+  tTest: 1e-8,
+  tData: 1e-8,
 };
 
 let failures = 0;

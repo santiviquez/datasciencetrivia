@@ -313,6 +313,56 @@ export function variance({ ss, n }: Spread, sample: boolean): number {
   return ss / (sample ? n - 1 : n);
 }
 
+/** What a t-test needs to know about a sample: its mean, sample standard deviation and size. */
+export interface Sample {
+  mean: number;
+  sd: number;
+  n: number;
+}
+
+/** A list of numbers as a sample. */
+export function sampleOf(values: readonly number[]): Sample {
+  const s = spread(values);
+  return { mean: s.mean, sd: Math.sqrt(variance(s, true)), n: s.n };
+}
+
+/** A t statistic, with the difference it tests, that difference's standard error and the degrees of freedom. */
+export interface TTest {
+  diff: number;
+  se: number;
+  t: number;
+  df: number;
+}
+
+/** One sample's mean against `mu`. A paired test is this on the differences, against 0. */
+export function oneSampleT({ mean, sd, n }: Sample, mu = 0): TTest {
+  const diff = mean - mu;
+  const se = sd / Math.sqrt(n);
+  return { diff, se, t: diff / se, df: n - 1 };
+}
+
+/** The standard deviation two samples share, if they share one: their variances averaged by degrees of freedom. */
+export function pooledSd(a: Sample, b: Sample): number {
+  return Math.sqrt(((a.n - 1) * a.sd ** 2 + (b.n - 1) * b.sd ** 2) / (a.n + b.n - 2));
+}
+
+/**
+ * Two independent samples. Welch's test lets the variances differ and takes
+ * its degrees of freedom from the Welch–Satterthwaite formula. Student's
+ * pools the two variances into one.
+ */
+export function twoSampleT(a: Sample, b: Sample, pooled = false): TTest {
+  const diff = a.mean - b.mean;
+  if (pooled) {
+    const se = pooledSd(a, b) * Math.sqrt(1 / a.n + 1 / b.n);
+    return { diff, se, t: diff / se, df: a.n + b.n - 2 };
+  }
+  const va = a.sd ** 2 / a.n;
+  const vb = b.sd ** 2 / b.n;
+  const se = Math.sqrt(va + vb);
+  return { diff, se, t: diff / se, df: (va + vb) ** 2 / (va ** 2 / (a.n - 1) + vb ** 2 / (b.n - 1)) };
+}
+
 /**
  * The value a fraction p of the way through a sorted list, interpolating
  * between neighbours: p = 0.5 is the median, 0.25 and 0.75 the quartiles.
