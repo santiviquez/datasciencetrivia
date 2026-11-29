@@ -130,9 +130,23 @@ export const TOOLS: Tool[] = [
       ["what-is-a-z-test", "z-test"],
     ],
   },
+  {
+    slug: "t-test-calculator",
+    name: "T-test calculator",
+    blurb: "One sample, two samples or paired.",
+    category: "stats",
+    cards: [
+      ["what-is-a-t-test", "t-test"],
+      ["what-is-a-p-value", "P-value"],
+      ["what-does-it-mean-for-a-result-to-be-statistically-significant", "Statistical significance"],
+      ["what-is-a-confidence-interval", "Confidence interval"],
+      ["what-is-a-z-test", "z-test"],
+      ["what-is-anova", "ANOVA"],
+    ],
+  },
 ];
 
-export const TOOLS_UPDATED = "2026-11-28";
+export const TOOLS_UPDATED = "2026-11-29";
 
 export function getTool(slug: string): Tool {
   const tool = TOOLS.find((t) => t.slug === slug);

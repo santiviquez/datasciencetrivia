@@ -75,7 +75,8 @@ And around the deck:
   a [standard deviation calculator](https://www.datasciencetrivia.com/tools/standard-deviation-calculator),
   a [mean, median and mode calculator](https://www.datasciencetrivia.com/tools/mean-median-mode-calculator),
   a [binomial distribution calculator](https://www.datasciencetrivia.com/tools/binomial-distribution-calculator),
-  a [normal distribution calculator](https://www.datasciencetrivia.com/tools/normal-distribution-calculator)
+  a [normal distribution calculator](https://www.datasciencetrivia.com/tools/normal-distribution-calculator),
+  a [t-test calculator](https://www.datasciencetrivia.com/tools/t-test-calculator)
   and a [confusion matrix calculator](https://www.datasciencetrivia.com/tools/confusion-matrix-calculator).
 - **[llms.txt](https://www.datasciencetrivia.com/llms.txt)**: the whole deck
   as plain text, for AI assistants that want to quote it.

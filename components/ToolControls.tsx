@@ -29,6 +29,7 @@ export function NumberCell({
   color,
   integer = false,
   signed = false,
+  dense = false,
 }: {
   /** Shown in the corner. */
   label: ReactNode;
@@ -41,6 +42,8 @@ export function NumberCell({
   integer?: boolean;
   /** Negative values allowed. Leaves the keyboard hint off so phones show a minus key. */
   signed?: boolean;
+  /** For cells three to a row: a size smaller on a phone, where five digits would not fit. */
+  dense?: boolean;
 }) {
   return (
     <label
@@ -59,7 +62,7 @@ export function NumberCell({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={invalid}
-        className="w-full min-w-0 bg-transparent text-right font-[family-name:var(--font-card)] text-2xl font-bold tabular-nums outline-none [appearance:textfield] aria-[invalid=true]:text-red-700 sm:text-3xl [&::-webkit-inner-spin-button]:appearance-none"
+        className={`w-full min-w-0 bg-transparent text-right font-[family-name:var(--font-card)] font-bold tabular-nums outline-none [appearance:textfield] aria-[invalid=true]:text-red-700 sm:text-3xl [&::-webkit-inner-spin-button]:appearance-none ${dense ? "text-xl" : "text-2xl"}`}
       />
     </label>
   );
