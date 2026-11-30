@@ -416,7 +416,9 @@ It is the difference between the observed value and the value estimated by the m
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-residual)
 
-### What is R-squared?
+### What is R-squared (R²), and how do you calculate and interpret it?
+
+> **Flashcard:** What is R-squared?
 
 R-squared, the coefficient of determination, is the proportion of variance in the target that the model explains: R² = 1 − SS\_res / SS\_tot. 1 is a perfect fit, 0 is no better than predicting the mean, and on new data it can even be negative.
 
