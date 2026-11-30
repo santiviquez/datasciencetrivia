@@ -144,9 +144,23 @@ export const TOOLS: Tool[] = [
       ["what-is-anova", "ANOVA"],
     ],
   },
+  {
+    slug: "linear-regression-calculator",
+    name: "Linear regression calculator",
+    blurb: "Line of best fit, slope, r and R².",
+    category: "stats",
+    cards: [
+      ["what-is-r-squared", "R-squared"],
+      ["what-is-a-residual", "Residuals"],
+      ["what-is-the-difference-between-covariance-and-correlation", "Covariance vs correlation"],
+      ["what-is-rmse", "RMSE"],
+      ["what-is-heteroscedasticity", "Heteroscedasticity"],
+      ["values-distant-from-most-other-values-are", "Outliers"],
+    ],
+  },
 ];
 
-export const TOOLS_UPDATED = "2026-11-29";
+export const TOOLS_UPDATED = "2026-11-30";
 
 export function getTool(slug: string): Tool {
   const tool = TOOLS.find((t) => t.slug === slug);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ClipboardEventHandler, type ReactNode } from "react";
 
 const noSubscription = () => () => {};
 
@@ -77,6 +77,7 @@ export function ListCell({
   invalid,
   count,
   placeholder,
+  onPaste,
 }: {
   /** Shown in the corner. */
   label: ReactNode;
@@ -88,6 +89,8 @@ export function ListCell({
   /** How many numbers were read, shown in the other corner. */
   count: number;
   placeholder?: string;
+  /** For a card that reads more than one list out of what is pasted. */
+  onPaste?: ClipboardEventHandler<HTMLTextAreaElement>;
 }) {
   return (
     <label className="relative block border-[4px] border-black bg-white px-2 pb-1.5 pt-7 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#319795]">
@@ -102,6 +105,7 @@ export function ListCell({
         rows={3}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onPaste={onPaste}
         aria-invalid={invalid}
         placeholder={placeholder}
         spellCheck={false}

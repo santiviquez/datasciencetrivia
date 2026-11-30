@@ -393,3 +393,90 @@ export function modes(sorted: readonly number[]): { values: number[]; count: num
   }
   return { values, count };
 }
+
+/** A list's mean, with a second pass so a large shared offset (years, say) doesn't cost digits. */
+function centre(values: readonly number[]): number {
+  let sum = 0;
+  for (const v of values) sum += v;
+  const mean = sum / values.length;
+  let rest = 0;
+  for (const v of values) rest += v - mean;
+  return mean + rest / values.length;
+}
+
+/** A least squares line through paired x and y values, with what its working and its tests are built from. */
+export interface LinearFit {
+  n: number;
+  meanX: number;
+  meanY: number;
+  /** The sums of squared deviations of x and of y, and of their products. */
+  sxx: number;
+  syy: number;
+  sxy: number;
+  slope: number;
+  intercept: number;
+  /** Pearson's correlation of x and y. NaN when y doesn't vary. */
+  r: number;
+  /** The sum of squared residuals: exactly 0 when every point is on the line. */
+  sse: number;
+  /** The degrees of freedom the residuals have left, n − 2. */
+  df: number;
+  /** The residual standard error, then the standard errors of the slope and the intercept. NaN without a degree of freedom. */
+  s: number;
+  slopeSe: number;
+  interceptSe: number;
+}
+
+/** Simple linear regression of y on x by least squares. The x values have to vary. */
+export function linearFit(xs: readonly number[], ys: readonly number[]): LinearFit {
+  const n = xs.length;
+  const meanX = centre(xs);
+  const meanY = centre(ys);
+  let sxx = 0;
+  let syy = 0;
+  let sxy = 0;
+  for (let i = 0; i < n; i++) {
+    const dx = xs[i] - meanX;
+    const dy = ys[i] - meanY;
+    sxx += dx * dx;
+    syy += dy * dy;
+    sxy += dx * dy;
+  }
+  // Where the products cancel, or the line passes through the origin, rounding leaves a trace of a slope or an intercept.
+  if (Math.abs(sxy) <= 1e-13 * Math.sqrt(sxx) * Math.sqrt(syy)) sxy = 0;
+  const slope = sxy / sxx;
+  let intercept = meanY - slope * meanX;
+  if (Math.abs(intercept) <= 1e-13 * Math.max(Math.abs(meanY), Math.abs(slope * meanX))) intercept = 0;
+
+  // Summed from the residuals themselves, which keeps its digits when the fit is close.
+  let sse = 0;
+  let size = 0;
+  for (let i = 0; i < n; i++) {
+    const e = ys[i] - meanY - slope * (xs[i] - meanX);
+    sse += e * e;
+    size = Math.max(size, Math.abs(ys[i]), Math.abs(slope * xs[i]));
+  }
+  // Points exactly on a line leave only rounding behind.
+  const exact = sse <= n * (1e-13 * size) ** 2;
+  if (exact) sse = 0;
+
+  const r = exact && syy > 0 ? Math.sign(sxy) : Math.max(-1, Math.min(1, sxy / Math.sqrt(sxx) / Math.sqrt(syy)));
+  const df = n - 2;
+  const s = df > 0 ? Math.sqrt(sse / df) : NaN;
+  return {
+    n,
+    meanX,
+    meanY,
+    sxx,
+    syy,
+    sxy,
+    slope,
+    intercept,
+    r,
+    sse,
+    df,
+    s,
+    slopeSe: s / Math.sqrt(sxx),
+    interceptSe: s * Math.sqrt(1 / n + meanX ** 2 / sxx),
+  };
+}
