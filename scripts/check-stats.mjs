@@ -3,7 +3,7 @@
 // spreads, quartiles, modes and binomial probabilities computed in exact
 // rational arithmetic (SciPy for the binomial rows with n of 5,000 and up),
 // normal probabilities between two z scores from mpmath at 50 digits, and
-// t-tests from mpmath cross-checked with SciPy's ttest functions.
+// t-tests and regression lines from mpmath cross-checked with SciPy.
 // Run with `npm run check:stats`.
 import { readFileSync } from "node:fs";
 import {
@@ -12,6 +12,7 @@ import {
   binomialUpper,
   criticalValue,
   density,
+  linearFit,
   lowerTail,
   meanInterval,
   modes,
@@ -65,6 +66,11 @@ const lists = {
           ? oneSampleT(sampleOf(a.map((v, i) => v - b[i])))
           : twoSampleT(sampleOf(a), sampleOf(b), kind === "pooled"),
     ),
+  // A least squares line: slope, intercept, r, R², the residual and coefficient standard errors, and the slope's p-value.
+  regression: (xs, ys) => {
+    const f = linearFit(xs, ys);
+    return [f.slope, f.intercept, f.r, f.r ** 2, f.s, f.slopeSe, f.interceptSe, twoTail("t", f.slope / f.slopeSe, [f.df])];
+  },
 };
 const TOLERANCE = {
   upper: 1e-9,
@@ -80,6 +86,7 @@ const TOLERANCE = {
   normal: 1e-9,
   tTest: 1e-8,
   tData: 1e-8,
+  regression: 1e-8,
 };
 
 let failures = 0;
