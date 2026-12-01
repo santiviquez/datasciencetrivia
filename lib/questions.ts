@@ -110,7 +110,8 @@ export interface Question {
    * card stays in the deck, the quizzes and the hubs. For cards that work as
    * a quiz prompt but can't stand alone as an answer to a search, e.g. "Tanh
    * function squishes values to be between?", so Google judges the site on
-   * the pages that can.
+   * the pages that can. Every other card still has to clear the bar in
+   * `isIndexable`.
    */
   noindex?: true;
   /**
@@ -176,6 +177,22 @@ export function pageTitle(q: Question): string {
 
 export function getAllQuestions(): QuestionWithSlug[] {
   return questions;
+}
+
+/** The fewest words a card's longer answer needs for its page to be offered to Google. */
+export const INDEX_BAR_WORDS = 400;
+
+/**
+ * Whether a card's page is offered to Google. A page earns it with a longer
+ * answer of at least INDEX_BAR_WORDS words; a shorter one tells Googlebot
+ * noindex and stays out of the sitemap, so Google judges the site on the
+ * pages that answer a search in full. Unlike a card marked `noindex`, a card
+ * under the bar is still linked and recommended like any other.
+ */
+export function isIndexable(q: Question): boolean {
+  if (q.noindex) return false;
+  const words = (q.explanation ?? []).join(" ").split(/\s+/).filter(Boolean).length;
+  return words >= INDEX_BAR_WORDS;
 }
 
 export function getQuestionBySlug(slug: string): QuestionWithSlug | undefined {

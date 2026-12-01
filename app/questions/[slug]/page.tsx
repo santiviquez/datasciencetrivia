@@ -11,6 +11,7 @@ import {
   getLinkedExplanation,
   getQuestionBySlug,
   getRelatedQuestions,
+  isIndexable,
   pageTitle,
 } from "@/lib/questions";
 
@@ -37,8 +38,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title,
     description,
     alternates: { canonical: `/questions/${q.slug}` },
-    // Replaces the site-wide robots setting rather than merging with it.
-    ...(q.noindex && { robots: { index: false, follow: true } }),
+    // Replaces the site-wide robots setting rather than merging with it. A
+    // card marked noindex is hidden from every search engine. One under the
+    // bar is only held back from Google, whose judgment of the site the bar
+    // answers, so other engines can still find the short answer.
+    ...(q.noindex
+      ? { robots: { index: false, follow: true } }
+      : !isIndexable(q) && {
+          robots: { index: true, follow: true, googleBot: { index: false, follow: true } },
+        }),
     openGraph: {
       type: "article",
       title: `${title} — ${SITE.name}`,

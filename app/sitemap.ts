@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE, CONTENT_UPDATED, ABOUT_UPDATED } from "@/lib/site";
-import { CATEGORIES, CATEGORY_KEYS, getAllQuestions } from "@/lib/questions";
+import { CATEGORIES, CATEGORY_KEYS, getAllQuestions, isIndexable } from "@/lib/questions";
 import { QUIZ_SLUGS } from "@/lib/quiz";
 import { TOOLS, TOOLS_UPDATED } from "@/lib/tools";
 
@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     ...getAllQuestions()
-      .filter((q) => !q.noindex)
+      .filter(isIndexable)
       .map((q) => ({
         url: `${SITE.url}/questions/${q.slug}`,
         lastModified: new Date(q.updated ?? CONTENT_UPDATED),
