@@ -32,19 +32,25 @@ BERT is an encoder: bidirectional, trained by masking tokens, so every position 
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/how-does-bert-differ-from-a-gpt-style-model)
 
-### How does byte pair encoding tokenization work?
+### What is byte pair encoding (BPE), and how does LLM tokenization work?
+
+> **Flashcard:** How does byte pair encoding tokenization work?
 
 Text is cut into subword tokens from a fixed vocabulary; BPE builds that vocabulary from characters up, repeatedly merging the most frequent adjacent pair. So common words are one token, rare and non-English text cost more, and letters are invisible.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/how-does-byte-pair-encoding-tokenization-work)
 
-### What is an embedding?
+### What is an embedding (vector embedding), and how is similarity measured?
+
+> **Flashcard:** What is an embedding?
 
 A fixed-length vector for text, an image or audio, placed so similar meanings land near each other, which turns search into a nearest-neighbour lookup. Vectors only compare within one model, and closeness is not relevance, hence rerankers.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-embedding)
 
-### What do temperature, top-p and top-k control?
+### What do temperature, top-p and top-k control in an LLM, with examples?
+
+> **Flashcard:** What do temperature, top-p and top-k control?
 
 How the next token is sampled: temperature flattens or sharpens the distribution, top-k keeps the k likeliest tokens, top-p the smallest set whose mass reaches p. Near zero for extraction and code; raise it only when you want variety.
 
@@ -60,7 +66,9 @@ For a fixed compute budget, a language model's size and its number of training t
 
 Retrieval questions ask you to argue RAG against fine-tuning, pick a chunk size, explain why hybrid search pairs embeddings with keyword matching, evaluate retrieval and generation separately, and say why a longer context window doesn't replace any of it.
 
-### When do you use RAG instead of fine-tuning?
+### RAG vs fine-tuning: when do you use each, and can you combine them?
+
+> **Flashcard:** When do you use RAG instead of fine-tuning?
 
 RAG when the model lacks knowledge: facts that change, are private, or need a citation. Fine-tuning when it lacks behaviour: a format, a tone, a narrow task. An index is cheaper to update than weights, so reach for RAG first.
 

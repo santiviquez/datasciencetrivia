@@ -190,6 +190,9 @@ slug isn't already there.
 
 - A static page per card at `/questions/<slug>` with `QAPage` structured data
   and a generated Open Graph image.
+- Only cards whose longer answer runs to 400 words or more are offered to
+  Google (`isIndexable` in `lib/questions.ts`). The rest tell Googlebot
+  `noindex` and stay out of the sitemap, but work the same for readers.
 - Category hubs at `/categories/<slug>` with `FAQPage` data, an intro and a
   "Start with these" list.
 - `/questions` as the index for "data science interview questions": each topic's
