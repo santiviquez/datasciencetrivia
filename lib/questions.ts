@@ -3,6 +3,7 @@ import topicList from "../content/topics.json";
 import linkTerms from "../content/links.json";
 import { createLinker, type Segment } from "./links";
 import { buildRelatedIndex, type RelatedIndex } from "./related";
+import { CONTENT_UPDATED, latestDate } from "./site";
 
 /**
  * `blurb` is the one-line summary used in metadata and on the deck. `intro`
@@ -193,6 +194,17 @@ export function isIndexable(q: Question): boolean {
   if (q.noindex) return false;
   const words = (q.explanation ?? []).join(" ").split(/\s+/).filter(Boolean).length;
   return words >= INDEX_BAR_WORDS;
+}
+
+/**
+ * Date the deck, or one category of it, last changed: the latest `updated`
+ * among its cards, and never earlier than CONTENT_UPDATED. Pages that list
+ * cards (the homepage, /questions, the hubs) use it for <lastmod>, so the
+ * date moves only when their cards do.
+ */
+export function deckUpdated(key?: CategoryKey): string {
+  const cards = key ? getQuestionsByCategory(key) : questions;
+  return latestDate([CONTENT_UPDATED, ...cards.map((q) => q.updated ?? CONTENT_UPDATED)]);
 }
 
 export function getQuestionBySlug(slug: string): QuestionWithSlug | undefined {

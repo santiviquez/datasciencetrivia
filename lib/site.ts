@@ -27,6 +27,18 @@ export const CONTENT_UPDATED = "2026-10-25";
  */
 export const ABOUT_UPDATED = "2026-10-11";
 
+/**
+ * Date the homepage's own layout last changed (what it lists and links to).
+ * The deck and the calculators carry their own dates; the homepage's <lastmod>
+ * is the latest of the three.
+ */
+export const HOME_UPDATED = "2026-12-06";
+
+/** The latest of some YYYY-MM-DD dates. */
+export function latestDate(dates: string[]): string {
+  return dates.reduce((a, b) => (a > b ? a : b));
+}
+
 /** Absolute URL helper — canonical + Open Graph tags must never be relative. */
 export function absoluteUrl(path = "/"): string {
   return new URL(path, SITE.url).toString();
