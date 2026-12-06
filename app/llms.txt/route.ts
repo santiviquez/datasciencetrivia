@@ -45,6 +45,8 @@ export function GET() {
       "",
       category.intro,
       "",
+      `Play these as flashcards: ${SITE.url}/categories/${category.slug}`,
+      "",
     );
     for (const q of items) {
       lines.push(`### ${q.question}`);

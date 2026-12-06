@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE, CONTENT_UPDATED, ABOUT_UPDATED, HOME_UPDATED, latestDate } from "@/lib/site";
+import { SITE, CONTENT_UPDATED, ABOUT_UPDATED, HOME_UPDATED, HUBS_UPDATED, latestDate } from "@/lib/site";
 import { CATEGORIES, CATEGORY_KEYS, deckUpdated, getAllQuestions, isIndexable } from "@/lib/questions";
 import { QUIZ_SLUGS } from "@/lib/quiz";
 import { TOOLS, TOOLS_UPDATED } from "@/lib/tools";
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...CATEGORY_KEYS.map((k) => ({
       url: `${SITE.url}/categories/${CATEGORIES[k].slug}`,
-      lastModified: new Date(deckUpdated(k)),
+      lastModified: new Date(latestDate([HUBS_UPDATED, deckUpdated(k)])),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),

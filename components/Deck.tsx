@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import TriviaCard from "./TriviaCard";
 import { Arrow, RateButton, RevealButton } from "./DeckControls";
 import { CATEGORIES, CATEGORY_KEYS, type CategoryKey } from "@/lib/questions";
@@ -62,9 +63,15 @@ interface DeckProps {
    * arriving from search lands you in the same game rather than a second UI.
    */
   focus?: DeckCard;
+  /**
+   * Set on a category page, whose deck holds that category only: the category
+   * row then links to the other decks instead of filtering this one, so each
+   * deck has an address of its own.
+   */
+  category?: CategoryKey;
 }
 
-export default function Deck({ questions, focus }: DeckProps) {
+export default function Deck({ questions, focus, category }: DeckProps) {
   const initial = useMemo(
     () => (focus ? [focus, ...questions.filter((q) => q.slug !== focus.slug)] : questions),
     [questions, focus],
@@ -143,14 +150,19 @@ export default function Deck({ questions, focus }: DeckProps) {
     <div className="flex h-full w-full flex-col items-center">
       {/* Category browsing, kept quiet so it doesn't crowd the card. */}
       <div className="mb-4 flex shrink-0 flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px]">
-        <CategoryLink active={filter === "all"} onClick={() => { setFilter("all"); setIndex(0); }}>
+        <CategoryLink
+          active={!category && filter === "all"}
+          href={category && "/"}
+          onClick={() => { setFilter("all"); setIndex(0); }}
+        >
           All
         </CategoryLink>
         {CATEGORY_KEYS.map((key) => (
           <CategoryLink
             key={key}
-            active={filter === key}
+            active={category ? category === key : filter === key}
             color={CATEGORIES[key].color}
+            href={category && `/categories/${CATEGORIES[key].slug}`}
             onClick={() => { setFilter(key); setIndex(0); }}
           >
             {CATEGORIES[key].name}
@@ -196,22 +208,29 @@ export default function Deck({ questions, focus }: DeckProps) {
 function CategoryLink({
   active,
   color,
+  href,
   onClick,
   children,
 }: {
   active: boolean;
   color?: string;
+  /** Where the deck for this category lives; without it the row filters in place. */
+  href?: string;
   onClick: () => void;
   children: React.ReactNode;
 }) {
+  const className = `border-b-2 pb-0.5 transition ${active ? "text-[#1a202c]" : "border-transparent text-[var(--muted)] hover:text-[#1a202c]"}`;
+  const style = active ? { borderColor: color ?? "#1a202c" } : undefined;
+
+  if (href) {
+    return (
+      <Link href={href} aria-current={active ? "page" : undefined} className={className} style={style}>
+        {children}
+      </Link>
+    );
+  }
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`border-b-2 pb-0.5 transition ${active ? "text-[#1a202c]" : "border-transparent text-[var(--muted)] hover:text-[#1a202c]"}`}
-      style={active ? { borderColor: color ?? "#1a202c" } : undefined}
-    >
+    <button type="button" onClick={onClick} aria-pressed={active} className={className} style={style}>
       {children}
     </button>
   );
