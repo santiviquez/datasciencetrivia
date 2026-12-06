@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import GameScreen from "@/components/GameScreen";
 import BelowFold from "@/components/BelowFold";
-import { SITE, CONTENT_UPDATED, absoluteUrl } from "@/lib/site";
+import { SITE, HOME_UPDATED, absoluteUrl, latestDate } from "@/lib/site";
 import { PERSON_NODE, WEBSITE_NODE, SCHEMA_ID, ref } from "@/lib/schema";
-import { CATEGORIES, CATEGORY_KEYS, QUESTION_COUNT, getAllQuestions } from "@/lib/questions";
+import { CATEGORIES, CATEGORY_KEYS, QUESTION_COUNT, deckUpdated, getAllQuestions } from "@/lib/questions";
+import { TOOLS_UPDATED } from "@/lib/tools";
 
 export const metadata: Metadata = {
   // Leads with the phrase people actually search; the brand tagline lives on
@@ -30,7 +31,7 @@ export default function HomePage() {
         isPartOf: ref(SCHEMA_ID.website),
         author: ref(SCHEMA_ID.person),
         publisher: ref(SCHEMA_ID.person),
-        dateModified: CONTENT_UPDATED,
+        dateModified: latestDate([HOME_UPDATED, TOOLS_UPDATED, deckUpdated()]),
         inLanguage: "en",
         isAccessibleForFree: true,
         learningResourceType: "Flashcards",

@@ -1,15 +1,19 @@
 import type { MetadataRoute } from "next";
-import { SITE, CONTENT_UPDATED, ABOUT_UPDATED } from "@/lib/site";
-import { CATEGORIES, CATEGORY_KEYS, getAllQuestions, isIndexable } from "@/lib/questions";
+import { SITE, CONTENT_UPDATED, ABOUT_UPDATED, HOME_UPDATED, latestDate } from "@/lib/site";
+import { CATEGORIES, CATEGORY_KEYS, deckUpdated, getAllQuestions, isIndexable } from "@/lib/questions";
 import { QUIZ_SLUGS } from "@/lib/quiz";
 import { TOOLS, TOOLS_UPDATED } from "@/lib/tools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(CONTENT_UPDATED);
+  // Pages that list cards changed when their cards last did; the homepage
+  // also lists the calculators. A stale date tells a crawler not to come back.
+  const deck = deckUpdated();
+  const home = latestDate([HOME_UPDATED, TOOLS_UPDATED, deck]);
 
   return [
-    { url: `${SITE.url}/`, lastModified, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE.url}/questions`, lastModified, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE.url}/`, lastModified: new Date(home), changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE.url}/questions`, lastModified: new Date(deck), changeFrequency: "weekly", priority: 0.9 },
     {
       url: `${SITE.url}/about`,
       lastModified: new Date(ABOUT_UPDATED),
@@ -33,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...CATEGORY_KEYS.map((k) => ({
       url: `${SITE.url}/categories/${CATEGORIES[k].slug}`,
-      lastModified,
+      lastModified: new Date(deckUpdated(k)),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
