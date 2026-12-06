@@ -34,6 +34,9 @@ export const ABOUT_UPDATED = "2026-10-11";
  */
 export const HOME_UPDATED = "2026-12-06";
 
+/** Date the category pages' own layout last changed, as HOME_UPDATED for the homepage. */
+export const HUBS_UPDATED = "2026-12-06";
+
 /** The latest of some YYYY-MM-DD dates. */
 export function latestDate(dates: string[]): string {
   return dates.reduce((a, b) => (a > b ? a : b));

@@ -1,7 +1,7 @@
 import Deck, { type DeckCard } from "./Deck";
 import Author from "./Author";
 import Keymaps from "./Keymaps";
-import type { QuestionWithSlug } from "@/lib/questions";
+import type { CategoryKey, QuestionWithSlug } from "@/lib/questions";
 
 function toDeckCard(q: QuestionWithSlug): DeckCard {
   return { id: q.id, slug: q.slug, category: q.category, question: q.question, answer: q.answer, proposedBy: q.proposedBy };
@@ -15,6 +15,7 @@ function toDeckCard(q: QuestionWithSlug): DeckCard {
 export default function GameScreen({
   questions,
   focus,
+  category,
   heading,
   game,
   keys,
@@ -22,6 +23,8 @@ export default function GameScreen({
 }: {
   questions?: QuestionWithSlug[];
   focus?: QuestionWithSlug;
+  /** Set on a category page: `questions` is that category's deck. */
+  category?: CategoryKey;
   /**
    * The page's h1. On a permalink the card itself is the heading, so this is
    * omitted there. It is visually hidden: the game has no room for a title bar
@@ -41,7 +44,11 @@ export default function GameScreen({
         <main id="main" className="flex min-h-0 flex-1 flex-col items-center justify-center">
           {heading ? <h1 className="sr-only">{heading}</h1> : null}
           {game ?? (
-            <Deck questions={(questions ?? []).map(toDeckCard)} focus={focus && toDeckCard(focus)} />
+            <Deck
+              questions={(questions ?? []).map(toDeckCard)}
+              focus={focus && toDeckCard(focus)}
+              category={category}
+            />
           )}
         </main>
 
