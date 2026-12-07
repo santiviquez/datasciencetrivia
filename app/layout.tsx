@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Dela_Gothic_One, Maven_Pro, Poppins } from "next/font/google";
-import { SITE, absoluteUrl } from "@/lib/site";
+import { SITE, absoluteUrl, homeDescription } from "@/lib/site";
 import { QUESTION_COUNT } from "@/lib/questions";
 import "./globals.css";
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     default: `${SITE.name} — ${SITE.tagline}`,
     template: `%s — ${SITE.name}`,
   },
-  description: `Free data science flashcards. ${QUESTION_COUNT} questions and answers on machine learning, statistics, deep learning, LLMs, MLOps and the history of AI — practise for interviews or just test yourself.`,
+  description: homeDescription(QUESTION_COUNT),
   applicationName: SITE.name,
   authors: [{ name: SITE.author.name, url: SITE.author.x }],
   creator: SITE.author.name,

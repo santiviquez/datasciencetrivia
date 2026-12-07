@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import TriviaCard from "./TriviaCard";
 import { Arrow, RateButton, RevealButton } from "./DeckControls";
 import { LinkedInIcon, XIcon } from "./SocialIcons";
@@ -39,6 +39,17 @@ function draw(pool: readonly QuizCard[], n: number): QuizCard[] {
   return out.slice(0, n);
 }
 
+/**
+ * The next round: cards not played yet in this visit, so the rounds work
+ * through the whole pool before any card comes back. When fewer than a round
+ * are left, the rest of the round is drawn from the cards already played.
+ */
+function nextRun(pool: readonly QuizCard[], seen: ReadonlySet<string>, n: number): QuizCard[] {
+  const fresh = draw(pool.filter((q) => !seen.has(q.id)), n);
+  const ids = new Set(fresh.map((q) => q.id));
+  return [...fresh, ...draw(pool.filter((q) => !ids.has(q.id)), n - fresh.length)];
+}
+
 function verdict(score: number, total: number): string {
   const share = score / total;
   if (share === 1) return "Perfect run. Share it before it goes to your head.";
@@ -58,6 +69,7 @@ export default function Quiz({ name, url, initial, pool }: QuizProps) {
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [marks, setMarks] = useState<Record<string, Mark>>({});
+  const seen = useRef(new Set(initial.map((q) => q.id)));
 
   const total = run.length;
   const score = run.filter((q) => marks[q.id] === "got").length;
@@ -97,7 +109,11 @@ export default function Quiz({ name, url, initial, pool }: QuizProps) {
   );
 
   const restart = useCallback(() => {
-    setRun(draw(pool, initial.length));
+    const next = nextRun(pool, seen.current, initial.length);
+    // A repeat means the pool ran out: start counting again from this round.
+    if (next.some((q) => seen.current.has(q.id))) seen.current = new Set();
+    for (const q of next) seen.current.add(q.id);
+    setRun(next);
     setMarks({});
     setIndex(0);
     setRevealed(false);
