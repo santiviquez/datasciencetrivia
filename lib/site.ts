@@ -4,7 +4,7 @@ export const SITE = {
   tagline: "Learn Data Science The Fun Way",
   repo: "https://github.com/santiviquez/datasciencetrivia",
   description:
-    "Free data science flashcards. Test your knowledge and prepare for interviews with questions on machine learning, statistics, deep learning, LLMs, MLOps and the history of AI.",
+    "Free data science quiz and flashcards. Test your knowledge and prepare for interviews with questions on machine learning, statistics, deep learning, LLMs, MLOps and the history of AI.",
   author: {
     name: "Santiago Víquez",
     handle: "santiviquez",
@@ -28,14 +28,19 @@ export const CONTENT_UPDATED = "2026-10-25";
 export const ABOUT_UPDATED = "2026-10-11";
 
 /**
- * Date the homepage's own layout last changed (what it lists and links to).
- * The deck and the calculators carry their own dates; the homepage's <lastmod>
- * is the latest of the three.
+ * Date the homepage's own layout or title last changed. The deck and the
+ * calculators carry their own dates; the homepage's <lastmod> is the latest
+ * of the three.
  */
-export const HOME_UPDATED = "2026-12-06";
+export const HOME_UPDATED = "2026-12-07";
 
 /** Date the category pages' own layout last changed, as HOME_UPDATED for the homepage. */
 export const HUBS_UPDATED = "2026-12-06";
+
+/** The homepage's meta description, and the default for pages without their own. */
+export function homeDescription(count: number): string {
+  return `Free data science quiz and flashcards. ${count} questions and answers on machine learning, statistics, deep learning, LLMs, MLOps and the history of AI. Test yourself or practise for interviews, no sign-up.`;
+}
 
 /** The latest of some YYYY-MM-DD dates. */
 export function latestDate(dates: string[]): string {

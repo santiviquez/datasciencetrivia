@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE, CONTENT_UPDATED, ABOUT_UPDATED, HOME_UPDATED, HUBS_UPDATED, latestDate } from "@/lib/site";
 import { CATEGORIES, CATEGORY_KEYS, deckUpdated, getAllQuestions, isIndexable } from "@/lib/questions";
-import { QUIZ_SLUGS } from "@/lib/quiz";
+import { QUIZ_SLUGS, quizUpdated } from "@/lib/quiz";
 import { TOOLS, TOOLS_UPDATED } from "@/lib/tools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     { url: `${SITE.url}/ai-history`, lastModified, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE.url}/quiz`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE.url}/quiz`, lastModified: new Date(quizUpdated()), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/tools`, lastModified: new Date(TOOLS_UPDATED), changeFrequency: "monthly", priority: 0.8 },
     ...TOOLS.map((t) => ({
       url: `${SITE.url}/tools/${t.slug}`,
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...QUIZ_SLUGS.map((s) => ({
       url: `${SITE.url}/quiz/${s}`,
-      lastModified,
+      lastModified: new Date(quizUpdated(s)),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

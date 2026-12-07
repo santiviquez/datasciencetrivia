@@ -5,8 +5,8 @@ import { absoluteUrl } from "@/lib/site";
 import { CATEGORIES } from "@/lib/questions";
 import { QUESTIONS_PER_QUIZ, QUIZZES, QUIZ_SLUGS, getQuizPool } from "@/lib/quiz";
 
-const TITLE = "Data Science, Machine Learning and AI Quizzes with Answers";
-const DESCRIPTION = `Free ${QUESTIONS_PER_QUIZ}-question quizzes on machine learning, data science, deep learning, statistics, LLMs and the history of AI. Reveal each answer, mark yourself and share your score.`;
+const TITLE = "Free Data Science, Machine Learning and AI Quizzes with Answers";
+const DESCRIPTION = `Free quizzes to test your knowledge of machine learning, data science, deep learning, statistics, LLMs and the history of AI. ${QUESTIONS_PER_QUIZ} questions a round, with answers and a score. No sign-up.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -39,10 +39,10 @@ export default function QuizIndexPage() {
             <Link href="/" className="underline underline-offset-2 hover:text-[var(--fg)]">Home</Link>
           </nav>
 
-          <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl">Quizzes</h1>
+          <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl">Data science and AI quizzes</h1>
           <p className="mt-4 max-w-xl leading-relaxed">
-            Short quizzes drawn from the deck: {QUESTIONS_PER_QUIZ} questions a run, answers included.
-            Answer in your head, reveal, mark yourself, and share the score if it is a good one.
+            {QUESTIONS_PER_QUIZ} questions a round, answers included, score at the end. Free,{" "}
+            <span className="whitespace-nowrap">no sign-up</span>.
           </p>
 
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -59,7 +59,7 @@ export default function QuizIndexPage() {
                       <span className="font-[family-name:var(--font-card)] text-sm font-bold uppercase">{quiz.name}</span>
                     </span>
                     <span className="text-sm text-[var(--muted)]">{quiz.blurb}</span>
-                    <span className="text-xs text-[var(--muted)]">{getQuizPool(s).length} questions in the pool</span>
+                    <span className="text-xs text-[var(--muted)]">{getQuizPool(s).length} questions</span>
                   </Link>
                 </li>
               );

@@ -5,7 +5,7 @@ import GameScreen from "@/components/GameScreen";
 import Quiz, { type QuizCard } from "@/components/Quiz";
 import { SITE, absoluteUrl } from "@/lib/site";
 import { SCHEMA_ID } from "@/lib/schema";
-import { CATEGORIES, inSentence, type QuestionWithSlug } from "@/lib/questions";
+import { CATEGORIES, getCategoryTopics, inSentence, type QuestionWithSlug } from "@/lib/questions";
 import {
   QUESTIONS_PER_QUIZ,
   QUIZ_KEYS,
@@ -14,6 +14,10 @@ import {
   getInitialRun,
   getQuizPool,
   isQuizSlug,
+  quizFacts,
+  quizTitle,
+  quizUpdated,
+  type QuizSlug,
 } from "@/lib/quiz";
 
 type Params = { slug: string };
@@ -28,6 +32,11 @@ function toCard(q: QuestionWithSlug): QuizCard {
   return { id: q.id, category: q.category, question: q.question, answer: q.answer, proposedBy: q.proposedBy };
 }
 
+function quizDescription(slug: QuizSlug): string {
+  const quiz = QUIZZES[slug];
+  return `A free ${inSentence(quiz.name)} to test your knowledge: ${quizFacts(slug)} ${quiz.blurb}`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -35,9 +44,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   if (!isQuizSlug(slug)) return {};
-  const quiz = QUIZZES[slug];
-  const title = `${quiz.name}: ${QUESTIONS_PER_QUIZ} Questions with Answers`;
-  const description = `A free ${inSentence(quiz.name)} with answers. ${quiz.blurb} Reveal each answer, mark yourself and share your score.`;
+  const title = quizTitle(slug);
+  const description = quizDescription(slug);
 
   return {
     title: { absolute: title },
@@ -55,6 +63,8 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
   const pool = getQuizPool(slug);
   const initial = getInitialRun(slug);
   const url = absoluteUrl(`/quiz/${slug}`);
+  // What a one-category quiz covers, as links into that category's sections.
+  const topics = quiz.categories.length === 1 ? getCategoryTopics(quiz.categories[0]) : null;
 
   // Google's education Q&A markup: a Quiz made of flashcard Questions.
   const jsonLd = {
@@ -62,9 +72,12 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
     "@type": "Quiz",
     "@id": `${url}#quiz`,
     name: quiz.name,
-    description: quiz.blurb,
+    description: quizDescription(slug),
     url,
     educationalLevel: "intermediate",
+    isAccessibleForFree: true,
+    inLanguage: "en",
+    dateModified: quizUpdated(slug),
     about: quiz.categories.map((c) => ({ "@type": "Thing", name: CATEGORIES[c].name })),
     author: { "@type": "Person", "@id": SCHEMA_ID.person, name: SITE.author.name },
     isPartOf: { "@type": "WebSite", "@id": SCHEMA_ID.website },
@@ -93,7 +106,7 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
 
       <GameScreen
-        heading={quiz.name}
+        heading={`Free ${inSentence(quiz.name)}: ${pool.length} questions with answers`}
         keys={QUIZ_KEYS}
         game={<Quiz name={quiz.name} url={url} initial={initial.map(toCard)} pool={pool.map(toCard)} />}
       >
@@ -112,7 +125,8 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
             </h2>
             <p className="mt-4 leading-relaxed">{quiz.intro}</p>
             <p className="mt-3 text-sm text-[var(--muted)]">
-              {QUESTIONS_PER_QUIZ} questions per run, drawn from {pool.length}. Free, no sign-up.
+              {pool.length} questions, {QUESTIONS_PER_QUIZ} a round, score at the end. Free,{" "}
+              <span className="whitespace-nowrap">no sign-up</span>.
               Every question comes from the{" "}
               {quiz.categories.map((c, i) => (
                 <span key={c}>
@@ -131,6 +145,19 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
               ) : null}
               .
             </p>
+            {topics ? (
+              <nav aria-label="Topics in this quiz" className="mt-6 flex flex-wrap gap-3">
+                {topics.map((t) => (
+                  <Link
+                    key={t.slug}
+                    href={`/categories/${CATEGORIES[quiz.categories[0]].slug}#${t.slug}`}
+                    className="border-2 border-black px-3 py-1.5 text-xs font-semibold transition hover:bg-black hover:text-white"
+                  >
+                    {t.name} <span className="font-normal">{t.questions.length}</span>
+                  </Link>
+                ))}
+              </nav>
+            ) : null}
           </section>
 
           {/*
