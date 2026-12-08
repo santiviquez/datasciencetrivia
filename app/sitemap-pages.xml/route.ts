@@ -3,10 +3,10 @@ import { pageEntries } from "@/lib/sitemap";
 export const dynamic = "force-static";
 
 /**
- * A second sitemap with only the pages that are not question cards. A crawler
- * that reads robots.txt finds it there as a sitemap it has not fetched before,
- * which /sitemap.xml cannot be: Google last downloaded that one on 2026-11-17,
- * before the calculators existed.
+ * A second sitemap with only the pages that are not question cards: the
+ * calculators, quizzes, decks and guides. robots.txt lists it beside
+ * /sitemap.xml, so a crawler that is slow to refetch the full sitemap still
+ * meets these pages in a file it has not read before.
  */
 export function GET() {
   const urls = pageEntries().map((e) => {
