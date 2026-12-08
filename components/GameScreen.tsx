@@ -19,6 +19,7 @@ export default function GameScreen({
   heading,
   game,
   keys,
+  tall,
   children,
 }: {
   questions?: QuestionWithSlug[];
@@ -36,11 +37,21 @@ export default function GameScreen({
   game?: React.ReactNode;
   /** Shortcut hints for `game`; the deck's own are the default. */
   keys?: [string, string][];
+  /**
+   * For a game that needs more height than the deck, such as a card with four
+   * options under it: on a short screen the frame grows and the page scrolls,
+   * where the deck would still fit.
+   */
+  tall?: boolean;
   children?: React.ReactNode;
 }) {
   return (
     <>
-      <div className="deck-frame flex h-dvh flex-col border-[10px] px-4 py-5 sm:border-[15px] sm:px-6">
+      <div
+        className={`deck-frame flex h-dvh flex-col border-[10px] px-4 py-5 sm:border-[15px] sm:px-6 ${
+          tall ? "[@media(max-height:659px)]:h-auto [@media(max-height:659px)]:min-h-dvh" : ""
+        }`}
+      >
         <main id="main" className="flex min-h-0 flex-1 flex-col items-center justify-center">
           {heading ? <h1 className="sr-only">{heading}</h1> : null}
           {game ?? (

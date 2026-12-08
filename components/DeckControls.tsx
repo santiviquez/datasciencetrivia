@@ -4,23 +4,38 @@
  * quizzes so both read as the same game.
  */
 
+const UNDER_CARD =
+  "shrink-0 rounded-md bg-[#edf2f7] px-4 py-2 text-sm font-semibold text-[#1a202c] transition hover:bg-[#e2e8f0]";
+
 export function RevealButton({
   revealed,
   onClick,
-  children,
 }: {
   revealed: boolean;
   onClick: () => void;
-  children?: React.ReactNode;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-expanded={revealed}
-      className="mt-6 shrink-0 rounded-md bg-[#edf2f7] px-4 py-2 text-sm font-semibold text-[#1a202c] transition hover:bg-[#e2e8f0]"
-    >
-      {children ?? (revealed ? "Hide Answer" : "Show Answer")}
+    <button type="button" onClick={onClick} aria-expanded={revealed} className={`mt-6 ${UNDER_CARD}`}>
+      {revealed ? "Hide Answer" : "Show Answer"}
+    </button>
+  );
+}
+
+/** The same button where it moves the game on instead of revealing anything. */
+export function ActionButton({
+  onClick,
+  className = "mt-6",
+  ref,
+  children,
+}: {
+  onClick: () => void;
+  className?: string;
+  ref?: React.Ref<HTMLButtonElement>;
+  children: React.ReactNode;
+}) {
+  return (
+    <button ref={ref} type="button" onClick={onClick} className={`${className} ${UNDER_CARD}`}>
+      {children}
     </button>
   );
 }

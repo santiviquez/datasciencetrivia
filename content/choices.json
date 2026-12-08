@@ -1,0 +1,550 @@
+{
+  "ml-3": {
+    "right": "Learning from examples labeled with the correct output",
+    "wrong": [
+      "Finding structure, such as clusters, in data that has no labels at all",
+      "Learning by trial and error, guided by rewards and penalties",
+      "Training a model on its own earlier predictions"
+    ]
+  },
+  "ml-5": {
+    "right": "ROC curve",
+    "wrong": [
+      "Precision-recall curve",
+      "Calibration curve",
+      "Learning curve"
+    ]
+  },
+  "ml-6": {
+    "right": "Linear, polynomial and RBF",
+    "wrong": [
+      "Gini, entropy and log loss",
+      "ReLU, softmax and GELU",
+      "Euclidean, Manhattan and cosine"
+    ]
+  },
+  "ml-7": {
+    "right": "Cutting back branches that add little predictive power",
+    "wrong": [
+      "Growing the tree until every leaf holds examples of a single class only",
+      "Choosing the best feature and threshold for each new split",
+      "Averaging the predictions of many trees"
+    ]
+  },
+  "ml-8": {
+    "right": "Combining several models into one better predictor",
+    "wrong": [
+      "Training one model on several datasets, one after another",
+      "Tuning a single model's hyperparameters by grid search",
+      "Keeping only the single best model found by cross-validation and tuning"
+    ]
+  },
+  "ml-9": {
+    "right": "No: use time-ordered splits, so training never sees the future",
+    "wrong": [
+      "Yes: shuffled folds give the least biased estimate",
+      "Yes, as long as every fold is stratified by the target variable",
+      "No: time series models cannot be cross-validated"
+    ]
+  },
+  "ml-10": {
+    "right": "Regularization",
+    "wrong": [
+      "Normalization",
+      "Gradient clipping",
+      "Cross-validation"
+    ]
+  },
+  "ml-11": {
+    "right": "Replacing each category with how often it appears in the data",
+    "wrong": [
+      "Replacing each category with the mean of the target for that category",
+      "Giving each category its own binary column",
+      "Numbering the categories in alphabetical order"
+    ]
+  },
+  "ml-12": {
+    "right": "Giving each category its own binary column of 0s and 1s",
+    "wrong": [
+      "Replacing each category with how often it appears in the data",
+      "Mapping each category to an integer according to its rank",
+      "Replacing each category with the mean of the target for that category"
+    ]
+  },
+  "ml-13": {
+    "right": "Replacing each category with the target's mean for it",
+    "wrong": [
+      "Replacing each category with its count",
+      "Giving each category its own binary column",
+      "Encoding the target variable as integers"
+    ]
+  },
+  "ml-14": {
+    "right": "The model trains on data it won't have at prediction time",
+    "wrong": [
+      "Rows of training data are silently lost when the dataset is split in two",
+      "The model gradually forgets old data as new data arrives",
+      "One class in the data heavily outnumbers all of the others"
+    ]
+  },
+  "ml-15": {
+    "right": "Neither: tree splits don't depend on feature scale",
+    "wrong": [
+      "The scaled one: its splits are more balanced",
+      "The original, because scaling loses information",
+      "The scaled one, but only for deep trees"
+    ]
+  },
+  "ml-16": {
+    "right": "L1 penalizes absolute weights and zeroes some; L2 penalizes squares",
+    "wrong": [
+      "L1 penalizes squared weights and zeroes some; L2 penalizes absolutes",
+      "L1 applies to the bias term; L2 applies to the weights",
+      "L1 is for classification; L2 is for regression"
+    ]
+  },
+  "ml-17": {
+    "right": "A table of predicted classes against actual classes",
+    "wrong": [
+      "A matrix of correlations between the features",
+      "A plot of recall against false positive rate",
+      "A table of feature importances for each class"
+    ]
+  },
+  "ml-18": {
+    "right": "Supervised: it compares predictions with true labels",
+    "wrong": [
+      "Unsupervised: it shows how clusters overlap",
+      "Both: it needs no labels",
+      "Reinforcement learning: it tallies rewards per action"
+    ]
+  },
+  "ml-19": {
+    "right": "Training weak learners in turn, each fixing the last one's errors",
+    "wrong": [
+      "Training models independently on bootstrap samples, then averaging them",
+      "Raising the learning rate each time the training loss stops falling",
+      "Duplicating minority-class examples until the classes are balanced"
+    ]
+  },
+  "ml-20": {
+    "right": "Turning a continuous feature into bins based on value ranges",
+    "wrong": [
+      "Clipping extreme values to a fixed percentile",
+      "Replacing missing values with the column's median",
+      "Splitting the data into training, validation and test sets by row"
+    ]
+  },
+  "ml-21": {
+    "right": "3",
+    "wrong": [
+      "2",
+      "9",
+      "One per data point"
+    ]
+  },
+  "ml-22": {
+    "right": "Dense: mostly non-zero values. Sparse: mostly zero or missing",
+    "wrong": [
+      "Dense: strongly predictive. Sparse: weakly predictive",
+      "Dense: values packed in a narrow range. Sparse: values spread widely",
+      "Dense: highly correlated. Sparse: uncorrelated"
+    ]
+  },
+  "ml-23": {
+    "right": "Training on a smaller share of the majority class",
+    "wrong": [
+      "Duplicating minority-class examples until classes balance",
+      "Lowering the resolution of the inputs to speed up training",
+      "Dropping the features that have the lowest variance"
+    ]
+  },
+  "ml-24": {
+    "right": "Ending training when validation loss starts to rise",
+    "wrong": [
+      "Ending training once training loss reaches zero",
+      "Cutting the learning rate when validation loss plateaus",
+      "Halting a hyperparameter search after a time budget"
+    ]
+  },
+  "ml-25": {
+    "right": "No: its target is a category, not a number",
+    "wrong": [
+      "Yes: its output can be any real number, like linear regression's",
+      "Yes, once the target variable has been standardized",
+      "No: it only accepts categorical input features"
+    ]
+  },
+  "ml-26": {
+    "right": "Overfitting",
+    "wrong": [
+      "Underfitting",
+      "Data drift",
+      "Regularization"
+    ]
+  },
+  "ml-27": {
+    "right": "Many trees, each on a bootstrap sample with random features, voting",
+    "wrong": [
+      "One deep tree grown on randomly shuffled data",
+      "Trees trained one after another, each fixing the previous one's errors",
+      "A single tree whose features and split thresholds are picked at random"
+    ]
+  },
+  "ml-28": {
+    "right": "Random rows per tree and random features per split",
+    "wrong": [
+      "Randomly initialized weights for every tree",
+      "A randomly chosen depth for every tree in the forest",
+      "A prediction picked at random from one of the trees in the forest"
+    ]
+  },
+  "ml-30": {
+    "right": "Underfitting",
+    "wrong": [
+      "Overfitting",
+      "Data leakage",
+      "High variance"
+    ]
+  },
+  "ml-31": {
+    "right": "Precision: TP / (TP + FP). Recall: TP / (TP + FN)",
+    "wrong": [
+      "Precision: TP / (TP + FN). Recall: TP / (TP + FP)",
+      "Precision: TN / (TN + FP). Recall: TP / (TP + FN)",
+      "Precision: (TP + TN) / all. Recall: TP / (TP + FP)"
+    ]
+  },
+  "ml-33": {
+    "right": "The harmonic mean of precision and recall",
+    "wrong": [
+      "The arithmetic mean of precision and recall",
+      "The share of all predictions that are correct",
+      "The area under the ROC curve"
+    ]
+  },
+  "ml-40": {
+    "right": "A penalty that combines L1 (lasso) and L2 (ridge)",
+    "wrong": [
+      "Dropout combined with early stopping",
+      "A penalty on the count of non-zero weights",
+      "L2 with a different strength for each layer"
+    ]
+  },
+  "ml-41": {
+    "right": "Finding structure in data that has no labels",
+    "wrong": [
+      "Learning from examples paired with the correct output",
+      "Learning from rewards for actions in an environment",
+      "Training a model without a validation set"
+    ]
+  },
+  "ml-42": {
+    "right": "No: fewer features usually reduce overfitting",
+    "wrong": [
+      "Yes: removing features always adds variance",
+      "Yes: the model memorizes the features that are kept",
+      "It has no effect on overfitting either way"
+    ]
+  },
+  "ml-43": {
+    "right": "Regression models",
+    "wrong": [
+      "Classification models",
+      "Clustering models",
+      "Ranking models"
+    ]
+  },
+  "ml-46": {
+    "right": "Classification models",
+    "wrong": [
+      "Regression models",
+      "Clustering models",
+      "Forecasting models"
+    ]
+  },
+  "ml-47": {
+    "right": "It assumes features are independent given the class",
+    "wrong": [
+      "It assumes every class is equally likely before seeing the data",
+      "It ignores the prior probabilities of the classes entirely",
+      "It can only handle binary features"
+    ]
+  },
+  "ml-48": {
+    "right": "No: it is supervised and predicts from labeled neighbors",
+    "wrong": [
+      "Yes: it repeatedly assigns each point to the nearest of k cluster centers",
+      "Yes: KNN is simply another name for the k-means algorithm",
+      "No: it is a method for reducing the number of dimensions"
+    ]
+  },
+  "ml-49": {
+    "right": "Random forest bags independent trees; boosting builds them in sequence",
+    "wrong": [
+      "Random forest builds trees in sequence; boosting bags them",
+      "Random forest uses linear models; boosting uses trees",
+      "Random forest is for regression; boosting is for classification"
+    ]
+  },
+  "ml-50": {
+    "right": "Yes: a single neuron with no activation function",
+    "wrong": [
+      "No: neural networks can only solve classification problems",
+      "No: a network always needs a nonlinear activation",
+      "Yes, but only if the network has at least one hidden layer with ReLU"
+    ]
+  },
+  "ml-51": {
+    "right": "None: it would make underfitting worse",
+    "wrong": [
+      "L1, to zero out the features that add noise",
+      "L2, to shrink the weights toward zero",
+      "Dropout, to add noise during training"
+    ]
+  },
+  "ml-52": {
+    "right": "No, but it speeds up convergence and keeps penalties even",
+    "wrong": [
+      "Yes: the model fails on unscaled features",
+      "Yes: the sigmoid only accepts inputs between 0 and 1",
+      "No, and it never changes anything"
+    ]
+  },
+  "ml-53": {
+    "right": "Batch trains on all data at once; online updates as data arrives",
+    "wrong": [
+      "Batch trains on GPUs in parallel; online trains on a single CPU",
+      "Batch needs labeled data; online learns from unlabeled data",
+      "Batch trains in the cloud; online trains on the user's own device"
+    ]
+  },
+  "ml-54": {
+    "right": "Training models on bootstrap samples and averaging them",
+    "wrong": [
+      "Training weak learners in sequence, each on the previous one's errors",
+      "Stacking different model types under a trained meta-model",
+      "Grouping the values of a continuous feature into a few bins"
+    ]
+  },
+  "ml-55": {
+    "right": "Bagging: parallel, cuts variance. Boosting: sequential, cuts bias",
+    "wrong": [
+      "Bagging: sequential, cuts bias. Boosting: parallel, cuts variance",
+      "Bagging uses trees; boosting uses linear models",
+      "Bagging samples features; boosting samples rows"
+    ]
+  },
+  "ml-56": {
+    "right": "True",
+    "wrong": [
+      "False"
+    ]
+  },
+  "ml-57": {
+    "right": "True",
+    "wrong": [
+      "False"
+    ]
+  },
+  "ml-58": {
+    "right": "Error from sensitivity to small changes in the training set",
+    "wrong": [
+      "Error from a model that is too simple to capture the real pattern",
+      "Noise in the data that no model can remove",
+      "The share of a model's predictions that are wrong"
+    ]
+  },
+  "ml-59": {
+    "right": "Lowering a model's bias tends to raise its variance",
+    "wrong": [
+      "More training data lowers bias but raises variance, so you cap the data",
+      "A model that predicts faster is always a less accurate one",
+      "Raising a model's precision always lowers its recall"
+    ]
+  },
+  "ml-60": {
+    "right": "The coefficients are no longer unique",
+    "wrong": [
+      "Nothing: least squares still finds one unique solution",
+      "The predictions become biased",
+      "The model overfits because z leaks the target"
+    ]
+  },
+  "ml-61": {
+    "right": "Yes: the log-odds are linear in the inputs",
+    "wrong": [
+      "No: the sigmoid makes the decision boundary curved",
+      "No: it outputs probabilities, not numbers",
+      "Yes: it fits a straight line to the 0 and 1 labels"
+    ]
+  },
+  "ml-62": {
+    "right": "A word's count in a document, scaled down if it is common overall",
+    "wrong": [
+      "A count of how many documents in the whole corpus contain each word",
+      "A dense vector that a neural network learns for every word in a corpus",
+      "The share of a document's words that are stop words"
+    ]
+  },
+  "ml-63": {
+    "right": "Strong on training data, weak on new data: the model fit the noise",
+    "wrong": [
+      "Weak on training and new data alike: the model is too simple",
+      "Strong on new data, weak on training data",
+      "Training stopped before the loss had converged"
+    ]
+  },
+  "ml-64": {
+    "right": "Precision against recall, one point per classification threshold",
+    "wrong": [
+      "True positive rate against false positive rate, per threshold",
+      "Precision and recall against the number of training epochs",
+      "Observed frequency against predicted probability"
+    ]
+  },
+  "ml-65": {
+    "right": "Yes: it drives weak features' coefficients to exactly zero",
+    "wrong": [
+      "No: it only shrinks coefficients toward zero",
+      "No: it only works for neural networks",
+      "Yes: it ranks features by correlation with the target"
+    ]
+  },
+  "ml-66": {
+    "right": "Text as word counts, with word order ignored",
+    "wrong": [
+      "Text as a sequence of word embeddings, kept in their original order",
+      "The list of stop words to strip out of a text",
+      "A vocabulary of subword tokens learned from a corpus"
+    ]
+  },
+  "ml-67": {
+    "right": "Grouping similar points without using labels",
+    "wrong": [
+      "Predicting a category for new points from labeled examples",
+      "Reducing the number of features while keeping the signal",
+      "Ranking items by their relevance to a search query"
+    ]
+  },
+  "ml-68": {
+    "right": "Observations ordered in time, often at regular intervals",
+    "wrong": [
+      "Any dataset whose rows include a date or a time column",
+      "Independent samples drawn at randomly chosen moments in time",
+      "A model that predicts future values"
+    ]
+  },
+  "ml-69": {
+    "right": "No: use the training split only, or test data leaks in",
+    "wrong": [
+      "Yes: a larger vocabulary always makes for a better model",
+      "Yes, as long as the labels of the test set are never used",
+      "No: a vocabulary must always be taken from a pretrained language model"
+    ]
+  },
+  "ml-70": {
+    "right": "Directed acyclic graphs",
+    "wrong": [
+      "Decision trees",
+      "Markov chains",
+      "Correlation matrices"
+    ]
+  },
+  "ml-217": {
+    "right": "Sensitivity: TP / (TP + FN). Specificity: TN / (TN + FP)",
+    "wrong": [
+      "Sensitivity: TP / (TP + FP). Specificity: TN / (TN + FN)",
+      "Sensitivity: TN / (TN + FP). Specificity: TP / (TP + FN)",
+      "Sensitivity: TP / (TP + FN). Specificity: TP / (TP + FP)"
+    ]
+  },
+  "ml-218": {
+    "right": "Its predicted probabilities match the observed frequencies",
+    "wrong": [
+      "Its accuracy is the same on the training set and on the test set",
+      "It predicts each class about equally often across the test set",
+      "Its decision threshold is set at 0.5"
+    ]
+  },
+  "ml-219": {
+    "right": "Mean squared error of the predicted probabilities",
+    "wrong": [
+      "Share of predictions whose predicted class differs from the actual outcome",
+      "Average negative log of the probability given to the true class",
+      "The area under the classifier's precision-recall curve"
+    ]
+  },
+  "ml-220": {
+    "right": "Average negative log-probability of the true class",
+    "wrong": [
+      "Mean squared difference between predicted probabilities and outcomes",
+      "The logarithm of the number of misclassified examples",
+      "The sum of the logarithms of all the model's weights"
+    ]
+  },
+  "ml-221": {
+    "right": "max(0, 1 − y·f(x)), the loss behind support vector machines",
+    "wrong": [
+      "−log(p) of the true class, the loss of logistic regression",
+      "(y − f(x))², the loss behind least squares",
+      "|y − f(x)|, the loss behind median regression"
+    ]
+  },
+  "ml-222": {
+    "right": "Squared for small errors and linear for large ones",
+    "wrong": [
+      "Linear for small errors and squared for large ones",
+      "Squared error plus an L2 penalty on the weights",
+      "Zero inside a margin and squared outside it"
+    ]
+  },
+  "ml-223": {
+    "right": "The loss for predicting a quantile rather than a mean",
+    "wrong": [
+      "A loss that ignores errors smaller than a margin and is linear beyond it",
+      "A ranking loss that discounts results by position",
+      "Squared error averaged over bootstrap samples"
+    ]
+  },
+  "ml-224": {
+    "right": "Mean absolute percentage error: the average of |error| / |actual|",
+    "wrong": [
+      "Maximum absolute percentage error: the largest |error| / |actual|",
+      "Median absolute percentage error: the median of |error| / |actual|",
+      "Total |error| divided by total |actual|"
+    ]
+  },
+  "ml-225": {
+    "right": "Total absolute error divided by total actual volume",
+    "wrong": [
+      "The plain average of each period's |error| / |actual|",
+      "Absolute error weighted by the length of the forecast horizon",
+      "The square root of the mean squared percentage error"
+    ]
+  },
+  "ml-227": {
+    "right": "A ranking metric: discounted gain over the ideal ordering's gain",
+    "wrong": [
+      "A clustering metric: how tight and well separated the clusters are",
+      "A regression metric: error divided by the target's range",
+      "A classification metric: correct predictions over all predictions"
+    ]
+  },
+  "ml-228": {
+    "right": "Agreement between two raters, corrected for chance",
+    "wrong": [
+      "The linear correlation between two continuous variables",
+      "The share of cases on which the two raters give the same answer",
+      "A test of whether two samples have the same mean value"
+    ]
+  },
+  "ml-229": {
+    "right": "The correlation between predicted and actual classes",
+    "wrong": [
+      "The harmonic mean of a classifier's precision and recall",
+      "The correlation between a model's precision and its recall",
+      "The share of all predictions that are correct"
+    ]
+  }
+}

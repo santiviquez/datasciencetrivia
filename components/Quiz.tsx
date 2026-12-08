@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import TriviaCard from "./TriviaCard";
-import { Arrow, RateButton, RevealButton } from "./DeckControls";
+import QuizOptions from "./QuizOptions";
+import { ActionButton, Arrow, RateButton, RevealButton } from "./DeckControls";
 import { LinkedInIcon, XIcon } from "./SocialIcons";
 import type { CategoryKey } from "@/lib/questions";
 
@@ -12,6 +13,8 @@ export interface QuizCard {
   question: string;
   answer: string;
   proposedBy?: string;
+  /** Options that make the card multiple choice; without them you mark yourself. */
+  choices?: { options: string[]; correct: number };
 }
 
 type Mark = "got" | "missed";
@@ -50,6 +53,17 @@ function nextRun(pool: readonly QuizCard[], seen: ReadonlySet<string>, n: number
   return [...fresh, ...draw(pool.filter((q) => !ids.has(q.id)), n - fresh.length)];
 }
 
+/**
+ * Where to go once a card is answered: the next open card, wrapping back to
+ * any that were skipped, and the score when none is left.
+ */
+function nextStop(run: readonly QuizCard[], marks: Record<string, Mark>, index: number): number {
+  const open = (from: number) => run.findIndex((q, i) => i >= from && !marks[q.id]);
+  const after = open(index + 1);
+  const stop = after === -1 ? open(0) : after;
+  return stop === -1 ? run.length : stop;
+}
+
 function verdict(score: number, total: number): string {
   const share = score / total;
   if (share === 1) return "Perfect run. Share it before it goes to your head.";
@@ -59,17 +73,21 @@ function verdict(score: number, total: number): string {
 }
 
 /**
- * The deck, played as a quiz: the same card, arrows and buttons, with the face
- * buttons answering "did you get it?" instead of "how hard was it?". After the
- * last card, one more card holds the score. Cards have free-text answers, so
- * you mark yourself; multiple choice would mean inventing wrong answers.
+ * The deck, played as a quiz: the same card and arrows. A card with options
+ * is multiple choice: pick one and the card shows its answer as the
+ * explanation. A card without them is self-marked, with the face buttons
+ * answering "did you get it?" instead of "how hard was it?". After the last
+ * card, one more card holds the score.
  */
 export default function Quiz({ name, url, initial, pool }: QuizProps) {
   const [run, setRun] = useState(initial);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [marks, setMarks] = useState<Record<string, Mark>>({});
+  const [picks, setPicks] = useState<Record<string, number>>({});
   const seen = useRef(new Set(initial.map((q) => q.id)));
+  const nextButton = useRef<HTMLButtonElement>(null);
+  const focusNext = useRef(false);
 
   const total = run.length;
   const score = run.filter((q) => marks[q.id] === "got").length;
@@ -78,6 +96,7 @@ export default function Quiz({ name, url, initial, pool }: QuizProps) {
   const last = done ? total : total - 1;
   const onScore = done && index === total;
   const current = onScore ? undefined : run[index];
+  const multipleChoice = Boolean(current?.choices);
 
   const go = useCallback(
     (delta: number) => {
@@ -87,26 +106,55 @@ export default function Quiz({ name, url, initial, pool }: QuizProps) {
     [last],
   );
 
+  const report = useCallback(
+    (next: Record<string, Mark>) => {
+      if (run.some((q) => !next[q.id])) return;
+      window.plausible?.("Quiz completed", {
+        props: { quiz: name, score: run.filter((q) => next[q.id] === "got").length },
+      });
+    },
+    [run, name],
+  );
+
   const mark = useCallback(
     (m: Mark) => {
-      if (!current || !revealed) return;
+      if (!current || current.choices || !revealed) return;
       const next = { ...marks, [current.id]: m };
       setMarks(next);
       setRevealed(false);
-      const firstOpen = run.findIndex((q) => !next[q.id]);
-      if (firstOpen === -1) {
-        setIndex(total);
-        window.plausible?.("Quiz completed", {
-          props: { quiz: name, score: run.filter((q) => next[q.id] === "got").length },
-        });
-      } else {
-        // Carry on from here, or wrap back to a card that was skipped.
-        const after = run.findIndex((q, i) => i > index && !next[q.id]);
-        setIndex(after === -1 ? firstOpen : after);
-      }
+      setIndex(nextStop(run, next, index));
+      report(next);
     },
-    [current, revealed, marks, run, index, total, name],
+    [current, revealed, marks, run, index, report],
   );
+
+  // Picking an option marks the card and stays on it, so the explanation can
+  // be read; the button under the options moves on.
+  const pick = useCallback(
+    (option: number) => {
+      const choices = current?.choices;
+      if (!current || !choices || marks[current.id] || option >= choices.options.length) return;
+      const next = { ...marks, [current.id]: option === choices.correct ? ("got" as const) : ("missed" as const) };
+      setMarks(next);
+      setPicks((p) => ({ ...p, [current.id]: option }));
+      focusNext.current = true;
+      report(next);
+    },
+    [current, marks, report],
+  );
+
+  const advance = useCallback(() => {
+    setIndex(nextStop(run, marks, index));
+    setRevealed(false);
+  }, [run, marks, index]);
+
+  // After a pick, Enter moves on: the button to do so only exists once the
+  // pick has rendered, so it is focused here.
+  useEffect(() => {
+    if (!focusNext.current) return;
+    focusNext.current = false;
+    nextButton.current?.focus({ preventScroll: true });
+  });
 
   const restart = useCallback(() => {
     const next = nextRun(pool, seen.current, initial.length);
@@ -115,6 +163,7 @@ export default function Quiz({ name, url, initial, pool }: QuizProps) {
     for (const q of next) seen.current.add(q.id);
     setRun(next);
     setMarks({});
+    setPicks({});
     setIndex(0);
     setRevealed(false);
   }, [pool, initial.length]);
@@ -125,7 +174,15 @@ export default function Quiz({ name, url, initial, pool }: QuizProps) {
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
-      switch (e.key.toLowerCase()) {
+      const key = e.key.toLowerCase();
+      // On a multiple-choice card a to d, or 1 to 4, pick an option.
+      const option = Math.max("abcd".indexOf(key), "1234".indexOf(key));
+      if (multipleChoice && key.length === 1 && option !== -1) {
+        pick(option);
+        return;
+      }
+
+      switch (key) {
         case "arrowright": e.preventDefault(); go(1); break;
         case "arrowleft": e.preventDefault(); go(-1); break;
         case "a": setRevealed((r) => !r); break;
@@ -135,7 +192,7 @@ export default function Quiz({ name, url, initial, pool }: QuizProps) {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, mark]);
+  }, [go, mark, pick, multipleChoice]);
 
   const shareText = `I scored ${score}/${total} on the ${name} at Data Science Trivia. Can you beat it?`;
   const xShare = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`;
@@ -173,7 +230,25 @@ export default function Quiz({ name, url, initial, pool }: QuizProps) {
         <Arrow dir="right" label="Next card" onClick={() => go(1)} disabled={index >= last} />
       </div>
 
-      {current ? (
+      {current?.choices ? (
+        <>
+          <QuizOptions
+            key={current.id}
+            options={current.choices.options}
+            correct={current.choices.correct}
+            picked={picks[current.id]}
+            onPick={pick}
+          />
+          {/* Kept in the layout on a wide screen so the card does not resize on a pick. */}
+          <ActionButton
+            ref={nextButton}
+            onClick={advance}
+            className={`mt-3 ${m ? "" : "hidden sm:invisible sm:inline-block"}`}
+          >
+            {done ? "See your score" : "Next question"}
+          </ActionButton>
+        </>
+      ) : current ? (
         <>
           {m ? (
             <p className="mt-6 shrink-0 py-2 text-sm text-[var(--muted)]">
@@ -193,9 +268,7 @@ export default function Quiz({ name, url, initial, pool }: QuizProps) {
         </>
       ) : (
         <>
-          <RevealButton revealed onClick={restart}>
-            New quiz
-          </RevealButton>
+          <ActionButton onClick={restart}>New quiz</ActionButton>
           <div className="mt-4 flex shrink-0 items-center gap-2">
             <ShareButton href={xShare} text={shareText} url={url} className="bg-black">
               <XIcon size={14} />
