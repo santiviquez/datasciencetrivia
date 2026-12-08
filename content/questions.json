@@ -791,13 +791,13 @@
     "id": "ml-69",
     "category": "ml",
     "question": "When building your vocabulary, is it OK to use the tokens from the entire dataset to shrink your out-of-vocabulary list?",
-    "answer": "False. Build the vocabulary from the training split only (or from an external corpus, such as a pretrained model's vocabulary); tokens seen only in validation or test data map to UNK, or are split into known subword pieces by a subword tokenizer.",
+    "answer": "No. Build the vocabulary from the training split only (or from an external corpus, such as a pretrained model's vocabulary); tokens seen only in validation or test data map to UNK, or are split into known subword pieces by a subword tokenizer.",
     "explanation": [
-      "False. Build the vocabulary from the training split only. A token that appears only in validation or test data maps to the unknown token, UNK, exactly as a new word would in production. Building it from the full dataset is data leakage: preprocessing is fit on the data the model will be judged on.",
+      "No. Build the vocabulary from the training split only. A token that appears only in validation or test data maps to the unknown token, UNK, exactly as a new word would in production. Building it from the full dataset is data leakage: preprocessing is fit on the data the model will be judged on.",
       "Shrinking the out-of-vocabulary list this way gains nothing real. Suppose \"chargeback\" appears only in the test set. Given its own ID, its embedding row never receives a gradient and keeps its random initial values, so the model reads noise instead of UNK. The evaluation also hides a real problem: production text will contain unseen words, and the test set no longer measures how the model copes.",
       "In practice, also map rare training tokens, such as those seen only once, to UNK so the UNK embedding is actually learned. Fit frequency cutoffs and TF-IDF weights on training data too. Subword tokenizers such as BPE and WordPiece shrink the problem by splitting unseen words into known pieces."
     ],
-    "updated": "2026-10-15",
+    "updated": "2026-12-08",
     "proposedBy": "@GokuMohandas",
     "slug": "when-building-your-vocabulary-set-its-ok-to-use-the-tokens-from-the-entire-dataset-to"
   },

@@ -208,6 +208,33 @@ for (const [id, names] of Object.entries(linkTerms)) {
 }
 
 /**
+ * content/choices.json gives a card the options that turn it into a
+ * multiple-choice question: the right one and up to three wrong ones. A quiz
+ * is played as multiple choice only when every card in it has options, so a
+ * broken entry would show a question with no right answer to pick.
+ */
+const MAX_OPTION = 80;
+const choices = JSON.parse(readFileSync(join(here, "..", "content", "choices.json"), "utf8"));
+for (const [id, entry] of Object.entries(choices)) {
+  const at = `content/choices.json: "${id}"`;
+  if (!seenIds.has(id)) errors.push(`${at} is not a question id`);
+  const options = [entry?.right, ...(Array.isArray(entry?.wrong) ? entry.wrong : [])];
+  if (!Array.isArray(entry?.wrong) || entry.wrong.length < 1 || entry.wrong.length > 3) {
+    errors.push(`${at} needs one to three "wrong" options`);
+  }
+  if (options.some((o) => typeof o !== "string" || !o.trim())) {
+    errors.push(`${at} has a missing or empty option`);
+    continue;
+  }
+  if (new Set(options.map((o) => o.trim().toLowerCase())).size !== options.length) {
+    errors.push(`${at} lists the same option twice`);
+  }
+  for (const o of options) {
+    if (o.length > MAX_OPTION) errors.push(`${at}: "${o}" is ${o.length} characters; keep options to ${MAX_OPTION}`);
+  }
+}
+
+/**
  * A redirect from a merged card must land on a live card, and must not shadow
  * one: Next applies redirects before routing, so a "from" that is still a live
  * slug would make that card unreachable.
@@ -252,5 +279,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `content OK — ${raw.length} questions, ${seenSlugs.size} unique slugs, ${starterLists.length} starter lists, ${topicOf.size} cards in topics, ${linkedBy.size} link phrases, ${redirects.length} redirects, ${markdown.size} Markdown files`,
+  `content OK — ${raw.length} questions, ${seenSlugs.size} unique slugs, ${starterLists.length} starter lists, ${topicOf.size} cards in topics, ${linkedBy.size} link phrases, ${Object.keys(choices).length} cards with choices, ${redirects.length} redirects, ${markdown.size} Markdown files`,
 );

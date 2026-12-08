@@ -7,14 +7,18 @@ import { SITE, absoluteUrl } from "@/lib/site";
 import { SCHEMA_ID } from "@/lib/schema";
 import { CATEGORIES, getCategoryTopics, inSentence, type QuestionWithSlug } from "@/lib/questions";
 import {
+  CHOICE_KEYS,
   QUESTIONS_PER_QUIZ,
   QUIZ_KEYS,
   QUIZZES,
   QUIZ_SLUGS,
+  getChoices,
   getInitialRun,
   getQuizPool,
+  isMultipleChoice,
   isQuizSlug,
   quizFacts,
+  quizSize,
   quizTitle,
   quizUpdated,
   type QuizSlug,
@@ -28,8 +32,17 @@ export function generateStaticParams(): Params[] {
 
 export const dynamicParams = false;
 
-function toCard(q: QuestionWithSlug): QuizCard {
-  return { id: q.id, category: q.category, question: q.question, answer: q.answer, proposedBy: q.proposedBy };
+const LETTERS = ["A", "B", "C", "D"];
+
+function toCard(q: QuestionWithSlug, choice: boolean): QuizCard {
+  return {
+    id: q.id,
+    category: q.category,
+    question: q.question,
+    answer: q.answer,
+    proposedBy: q.proposedBy,
+    choices: choice ? getChoices(q.id) : undefined,
+  };
 }
 
 function quizDescription(slug: QuizSlug): string {
@@ -61,12 +74,14 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
 
   const quiz = QUIZZES[slug];
   const pool = getQuizPool(slug);
-  const initial = getInitialRun(slug);
+  const choice = isMultipleChoice(slug);
+  const initial = getInitialRun(slug).map((q) => ({ ...q, choices: choice ? getChoices(q.id) : undefined }));
   const url = absoluteUrl(`/quiz/${slug}`);
   // What a one-category quiz covers, as links into that category's sections.
   const topics = quiz.categories.length === 1 ? getCategoryTopics(quiz.categories[0]) : null;
 
-  // Google's education Q&A markup: a Quiz made of flashcard Questions.
+  // schema.org's education markup: a Quiz made of Questions, each either a
+  // flashcard or a multiple-choice question with its options.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Quiz",
@@ -81,13 +96,21 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
     about: quiz.categories.map((c) => ({ "@type": "Thing", name: CATEGORIES[c].name })),
     author: { "@type": "Person", "@id": SCHEMA_ID.person, name: SITE.author.name },
     isPartOf: { "@type": "WebSite", "@id": SCHEMA_ID.website },
-    hasPart: initial.map((q) => ({
-      "@type": "Question",
-      eduQuestionType: "Flashcard",
-      text: q.question,
-      url: absoluteUrl(`/questions/${q.slug}`),
-      acceptedAnswer: { "@type": "Answer", text: q.answer },
-    })),
+    hasPart: initial.map((q) => {
+      const question = { "@type": "Question", text: q.question, url: absoluteUrl(`/questions/${q.slug}`) };
+      if (!q.choices) {
+        return { ...question, eduQuestionType: "Flashcard", acceptedAnswer: { "@type": "Answer", text: q.answer } };
+      }
+      const { options, correct } = q.choices;
+      const answers = options.map((text, i) => ({ "@type": "Answer", position: i, text }));
+      return {
+        ...question,
+        eduQuestionType: "Multiple choice",
+        learningResourceType: "Practice problem",
+        suggestedAnswer: answers.filter((_, i) => i !== correct),
+        acceptedAnswer: { ...answers[correct], answerExplanation: { "@type": "Comment", text: q.answer } },
+      };
+    }),
   };
 
   const breadcrumbs = {
@@ -106,9 +129,17 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
 
       <GameScreen
-        heading={`Free ${inSentence(quiz.name)}: ${pool.length} questions with answers`}
-        keys={QUIZ_KEYS}
-        game={<Quiz name={quiz.name} url={url} initial={initial.map(toCard)} pool={pool.map(toCard)} />}
+        heading={`Free ${inSentence(quiz.name)}: ${quizSize(slug)} with answers`}
+        keys={choice ? CHOICE_KEYS : QUIZ_KEYS}
+        tall={choice}
+        game={
+          <Quiz
+            name={quiz.name}
+            url={url}
+            initial={initial.map((q) => toCard(q, choice))}
+            pool={pool.map((q) => toCard(q, choice))}
+          />
+        }
       >
         <div className="mx-auto w-full max-w-4xl px-6 py-16">
           <nav aria-label="Breadcrumb" className="mb-10 text-xs text-[var(--muted)]">
@@ -125,7 +156,7 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
             </h2>
             <p className="mt-4 leading-relaxed">{quiz.intro}</p>
             <p className="mt-3 text-sm text-[var(--muted)]">
-              {pool.length} questions, {QUESTIONS_PER_QUIZ} a round, score at the end. Free,{" "}
+              {quizSize(slug)}, {QUESTIONS_PER_QUIZ} a round, score at the end. Free,{" "}
               <span className="whitespace-nowrap">no sign-up</span>.
               Every question comes from the{" "}
               {quiz.categories.map((c, i) => (
@@ -173,30 +204,69 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
               The {QUESTIONS_PER_QUIZ} questions this quiz opens with. Play first, then open one to check your answer.
             </p>
             <ol className="mt-6 space-y-5">
-              {initial.map((q, i) => (
-                <li key={q.id} className="border-l-[3px] pl-4" style={{ borderColor: CATEGORIES[q.category].color }}>
-                  <details className="group">
-                    <summary className="cursor-pointer list-none leading-snug [&::-webkit-details-marker]:hidden">
-                      <span className="mr-2 font-[family-name:var(--font-card)] text-xs text-[var(--muted)]" aria-hidden="true">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-medium">{q.question}</span>{" "}
-                      <span className="whitespace-nowrap text-xs text-[var(--muted)] underline underline-offset-2 group-open:hidden">
-                        Show answer
-                      </span>
-                    </summary>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
-                      {q.answer}{" "}
-                      <Link
-                        href={`/questions/${q.slug}`}
-                        className="whitespace-nowrap underline decoration-[var(--rule)] underline-offset-2 hover:decoration-current"
-                      >
-                        Longer answer
-                      </Link>
-                    </p>
-                  </details>
-                </li>
-              ))}
+              {initial.map((q, i) => {
+                const number = (
+                  <span className="mr-2 font-[family-name:var(--font-card)] text-xs text-[var(--muted)]" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                );
+                const longer = (
+                  <Link
+                    href={`/questions/${q.slug}`}
+                    className="whitespace-nowrap underline decoration-[var(--rule)] underline-offset-2 hover:decoration-current"
+                  >
+                    Longer answer
+                  </Link>
+                );
+
+                return (
+                  <li key={q.id} className="border-l-[3px] pl-4" style={{ borderColor: CATEGORIES[q.category].color }}>
+                    {q.choices ? (
+                      <>
+                        <p className="leading-snug">
+                          {number}
+                          <span className="font-medium">{q.question}</span>
+                        </p>
+                        <ol className="mt-2 space-y-1 text-sm">
+                          {q.choices.options.map((option, o) => (
+                            <li key={option} className="flex gap-2">
+                              <span className="font-[family-name:var(--font-card)] text-xs leading-5 text-[var(--muted)]">
+                                {LETTERS[o]}
+                              </span>
+                              {option}
+                            </li>
+                          ))}
+                        </ol>
+                        <details className="group mt-2">
+                          <summary className="cursor-pointer list-none text-xs text-[var(--muted)] underline underline-offset-2 [&::-webkit-details-marker]:hidden">
+                            <span className="group-open:hidden">Show answer</span>
+                            <span className="hidden group-open:inline">Hide answer</span>
+                          </summary>
+                          <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
+                            <span className="font-medium text-[var(--fg)]">
+                              {LETTERS[q.choices.correct]}. {q.choices.options[q.choices.correct]}.
+                            </span>{" "}
+                            {q.answer} {longer}
+                          </p>
+                        </details>
+                      </>
+                    ) : (
+                      <details className="group">
+                        <summary className="cursor-pointer list-none leading-snug [&::-webkit-details-marker]:hidden">
+                          {number}
+                          <span className="font-medium">{q.question}</span>{" "}
+                          <span className="whitespace-nowrap text-xs text-[var(--muted)] underline underline-offset-2 group-open:hidden">
+                            Show answer
+                          </span>
+                        </summary>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
+                          {q.answer} {longer}
+                        </p>
+                      </details>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
           </section>
 

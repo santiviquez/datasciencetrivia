@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Author from "@/components/Author";
 import { absoluteUrl } from "@/lib/site";
 import { CATEGORIES } from "@/lib/questions";
-import { QUESTIONS_PER_QUIZ, QUIZZES, QUIZ_SLUGS, getQuizPool } from "@/lib/quiz";
+import { QUESTIONS_PER_QUIZ, QUIZZES, QUIZ_SLUGS, quizSize } from "@/lib/quiz";
 
 const TITLE = "Free Data Science, Machine Learning and AI Quizzes with Answers";
 const DESCRIPTION = `Free quizzes to test your knowledge of machine learning, data science, deep learning, statistics, LLMs and the history of AI. ${QUESTIONS_PER_QUIZ} questions a round, with answers and a score. No sign-up.`;
@@ -59,7 +59,7 @@ export default function QuizIndexPage() {
                       <span className="font-[family-name:var(--font-card)] text-sm font-bold uppercase">{quiz.name}</span>
                     </span>
                     <span className="text-sm text-[var(--muted)]">{quiz.blurb}</span>
-                    <span className="text-xs text-[var(--muted)]">{getQuizPool(s).length} questions</span>
+                    <span className="text-xs text-[var(--muted)]">{quizSize(s)}</span>
                   </Link>
                 </li>
               );

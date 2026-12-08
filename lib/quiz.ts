@@ -6,6 +6,7 @@ import {
   type QuestionWithSlug,
 } from "./questions";
 import { latestDate } from "./site";
+import choiceList from "../content/choices.json";
 
 /**
  * Quiz landing pages under /quiz. Each draws a short run of cards from one or
@@ -15,7 +16,7 @@ import { latestDate } from "./site";
 export const QUESTIONS_PER_QUIZ = 10;
 
 /** Date the quiz pages' own layout or titles last changed. */
-export const QUIZ_UPDATED = "2026-12-07";
+export const QUIZ_UPDATED = "2026-12-08";
 
 /** Shortcut hints shown beside a quiz, in place of the deck's. */
 export const QUIZ_KEYS: [string, string][] = [
@@ -24,6 +25,13 @@ export const QUIZ_KEYS: [string, string][] = [
   ["a", "Show answer"],
   ["g", "Got it"],
   ["m", "Missed it"],
+];
+
+/** The same, for a quiz played as multiple choice. */
+export const CHOICE_KEYS: [string, string][] = [
+  ["a–d", "Pick an answer"],
+  ["→", "Next card"],
+  ["←", "Previous card"],
 ];
 
 interface QuizDef {
@@ -42,7 +50,7 @@ export const QUIZZES = {
     categories: ["ml"],
     blurb: "Bias and variance, regularization, metrics, ensembles and encodings.",
     intro:
-      "Ten questions on the machine learning fundamentals interviews keep coming back to: the bias-variance tradeoff, regularization, picking a metric, cross-validation, ensembles and feature encoding. Answer in your head, reveal the answer, and be honest about whether you got it.",
+      "Ten questions on the machine learning fundamentals interviews keep coming back to: the bias-variance tradeoff, regularization, picking a metric, cross-validation, ensembles and feature encoding. Multiple choice, and each answer comes with its explanation.",
   },
   "data-science": {
     name: "Data Science Quiz",
@@ -99,13 +107,72 @@ export function getQuizPool(slug: QuizSlug): QuestionWithSlug[] {
   return QUIZZES[slug].categories.flatMap((c) => getQuestionsByCategory(c));
 }
 
+/** A deterministic random source, so the server and the browser shuffle alike. */
+function seededRandom(text: string): () => number {
+  let seed = [...text].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  return () => {
+    // mulberry32
+    seed = (seed + 0x6d2b79f5) >>> 0;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffled<T>(items: readonly T[], rand: () => number): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+const CHOICES: Record<string, { right: string; wrong: string[] } | undefined> = choiceList;
+
+export interface Choices {
+  options: string[];
+  /** Index in `options` of the right one. */
+  correct: number;
+}
+
 /**
- * A quiz's page title and h1. Says "free" and gives the size of the pool, not
- * of one round: people ask for a "free machine learning quiz", and what they
- * are sent to is the quiz with the most questions.
+ * A card's options in the order they are shown, from content/choices.json.
+ * The order is shuffled once per card, not per visit, so the page and the
+ * game agree on which option is A. True comes before False.
+ */
+export function getChoices(id: string): Choices | undefined {
+  const entry = CHOICES[id];
+  if (!entry) return undefined;
+  const all = [entry.right, ...entry.wrong];
+  const options = all.includes("True") && all.includes("False") ? ["True", "False"] : shuffled(all, seededRandom(id));
+  return { options, correct: options.indexOf(entry.right) };
+}
+
+/**
+ * A quiz is played as multiple choice once every card in it has options;
+ * until then its cards are self-marked, so one round never mixes the two.
+ */
+export function isMultipleChoice(slug: QuizSlug): boolean {
+  return getQuizPool(slug).every((q) => CHOICES[q.id]);
+}
+
+/**
+ * A quiz's page title. Says "free" and gives the size of the pool, not of one
+ * round: people ask for a "free machine learning quiz", and what they are
+ * sent to is the quiz with the most questions.
  */
 export function quizTitle(slug: QuizSlug): string {
-  return `Free ${QUIZZES[slug].name}: ${getQuizPool(slug).length} Questions with Answers`;
+  const n = getQuizPool(slug).length;
+  return isMultipleChoice(slug)
+    ? `Free ${QUIZZES[slug].name}: ${n} Multiple-Choice Questions`
+    : `Free ${QUIZZES[slug].name}: ${n} Questions with Answers`;
+}
+
+/** How a quiz's questions are counted in a sentence: "69 multiple-choice questions". */
+export function quizSize(slug: QuizSlug): string {
+  return `${getQuizPool(slug).length} ${isMultipleChoice(slug) ? "multiple-choice questions" : "questions"}`;
 }
 
 /** When a quiz page last changed: its layout, or any card in its pool. */
@@ -116,7 +183,8 @@ export function quizUpdated(slug?: QuizSlug): string {
 
 /** One line of facts about a quiz, for its meta description and llms.txt. */
 export function quizFacts(slug: QuizSlug): string {
-  return `${getQuizPool(slug).length} questions, ${QUESTIONS_PER_QUIZ} a round, with answers and a score. No sign-up.`;
+  const answers = isMultipleChoice(slug) ? "each answer explained, with a score" : "with answers and a score";
+  return `${quizSize(slug)}, ${QUESTIONS_PER_QUIZ} a round, ${answers}. No sign-up.`;
 }
 
 /**
@@ -129,25 +197,9 @@ export function quizFacts(slug: QuizSlug): string {
  * named for; later rounds draw from the rest of the pool.
  */
 export function getInitialRun(slug: QuizSlug): QuestionWithSlug[] {
-  let seed = [...slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
-  const rand = () => {
-    // mulberry32
-    seed = (seed + 0x6d2b79f5) >>> 0;
-    let t = seed;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const shuffled = (cards: QuestionWithSlug[]) => {
-    const out = [...cards];
-    for (let i = out.length - 1; i > 0; i--) {
-      const j = Math.floor(rand() * (i + 1));
-      [out[i], out[j]] = [out[j], out[i]];
-    }
-    return out;
-  };
-  const starters = shuffled(QUIZZES[slug].categories.flatMap((c) => getCategoryStarters(c)));
+  const rand = seededRandom(slug);
+  const starters = shuffled(QUIZZES[slug].categories.flatMap((c) => getCategoryStarters(c)), rand);
   const first = new Set(starters.map((q) => q.id));
-  const rest = shuffled(getQuizPool(slug).filter((q) => !first.has(q.id)));
-  return shuffled([...starters, ...rest].slice(0, QUESTIONS_PER_QUIZ));
+  const rest = shuffled(getQuizPool(slug).filter((q) => !first.has(q.id)), rand);
+  return shuffled([...starters, ...rest].slice(0, QUESTIONS_PER_QUIZ), rand);
 }
