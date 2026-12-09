@@ -16,7 +16,7 @@ import choiceList from "../content/choices.json";
 export const QUESTIONS_PER_QUIZ = 10;
 
 /** Date the quiz pages' own layout or titles last changed. */
-export const QUIZ_UPDATED = "2026-12-08";
+export const QUIZ_UPDATED = "2026-12-09";
 
 /** Shortcut hints shown beside a quiz, in place of the deck's. */
 export const QUIZ_KEYS: [string, string][] = [
@@ -50,7 +50,7 @@ export const QUIZZES = {
     categories: ["ml"],
     blurb: "Bias and variance, regularization, metrics, ensembles and encodings.",
     intro:
-      "Ten questions on the machine learning fundamentals interviews keep coming back to: the bias-variance tradeoff, regularization, picking a metric, cross-validation, ensembles and feature encoding. Multiple choice, and each answer comes with its explanation.",
+      "Ten questions on the machine learning fundamentals interviews keep coming back to: the bias-variance tradeoff, regularization, picking a metric, cross-validation, ensembles and feature encoding.",
   },
   "data-science": {
     name: "Data Science Quiz",

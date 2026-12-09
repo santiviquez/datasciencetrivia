@@ -1306,13 +1306,13 @@
     "id": "stats-96",
     "category": "stats",
     "question": "Is it possible to capture the correlation between a continuous and a categorical variable?",
-    "answer": "Yes. Use the point-biserial correlation when the category has two levels, or one-way ANOVA with eta squared (the correlation ratio) for more levels; Kruskal-Wallis if the data are skewed. ANCOVA answers a different question: it compares group means while adjusting for a continuous covariate.",
+    "answer": "Yes. Use the point-biserial correlation when the category has two levels, or one-way ANOVA with eta squared (the squared correlation ratio) for more levels; Kruskal-Wallis if the data are skewed. ANCOVA answers a different question: it compares group means while adjusting for a continuous covariate.",
     "explanation": [
       "Yes, but ANCOVA is not the usual tool. Use the point-biserial correlation when the categorical variable has two levels, and one-way ANOVA with eta squared (η²) when it has more. ANCOVA compares group means of an outcome while adjusting for a continuous covariate, which is a different question.",
       "The point-biserial correlation is Pearson's r with the groups coded 0 and 1; its significance test is equivalent to Student's two-sample t-test. For several groups, η² = SS_between / SS_total, the share of the continuous variable's variance explained by group; its square root η is the correlation ratio. Example: exam scores with SS_total = 1200 and SS_between = 300 across three teaching methods give η² = 0.25.",
       "Do not feed arbitrary codes like 1, 2, 3 into Pearson's r: the result changes with the coding. For skewed groups, use Kruskal-Wallis. Interviewers often ask about other pairings: Pearson or Spearman for two continuous variables, Cramér's V for two categorical ones, and mutual information for any mix."
     ],
-    "updated": "2026-10-12",
+    "updated": "2026-12-09",
     "slug": "is-it-possible-capture-the-correlation-between-continuous-and-categorical-variable"
   },
   {
@@ -1914,7 +1914,7 @@
     "category": "stats",
     "question": "What does it mean for a result to be statistically significant?",
     "title": "What is statistical significance, and what p-value counts as significant?",
-    "answer": "That the result would be unlikely if there were no real effect: its p-value is below a threshold, the significance level α, chosen before the test, usually 0.05. It says the effect is probably not zero, not that it is large or important.",
+    "answer": "That the result would be unlikely if there were no real effect: its p-value is below a threshold, the significance level α, chosen before the test, usually 0.05. It does not mean the effect is large, important or certain.",
     "explanation": [
       "A result is statistically significant when its p-value is below a threshold chosen in advance, the significance level α. It means data this far from \"no effect\" would be rare if there were no effect. It does not mean the effect is large, important or certain.",
       "The significance level α is the error rate you accept when there is no effect. Run a test at α = 0.05 on a change that does nothing, and 5% of the time it will come out significant anyway, a Type I error. 0.05 is the convention in most fields, 0.01 or lower where a false alarm is costly, and 0.10 sometimes in exploratory work. Choose it before looking at the data.",
@@ -1928,7 +1928,7 @@
       "Report more than the verdict: the effect size, its confidence interval and the exact p-value. \"0.8 minutes longer, 95% CI 0.0 to 1.6, p = 0.0496\" shows how big the effect might be and how sure you are. \"Significant\" alone hides both.",
       "Interview follow-ups: one-sided vs two-sided tests (choose before seeing the data), what to do with p = 0.06 (report it with the interval, since it is nearly the same evidence as 0.04), why stopping an A/B test as soon as it turns significant inflates false positives, and how a Bayesian would answer instead, with the probability that the effect is positive."
     ],
-    "updated": "2026-11-29",
+    "updated": "2026-12-09",
     "slug": "what-does-it-mean-for-a-result-to-be-statistically-significant"
   },
   {

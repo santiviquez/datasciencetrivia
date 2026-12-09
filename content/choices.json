@@ -546,5 +546,573 @@
       "The correlation between a model's precision and its recall",
       "The share of all predictions that are correct"
     ]
+  },
+  "stats-71": {
+    "right": "The quantile",
+    "wrong": [
+      "The mode",
+      "The harmonic mean",
+      "The interquartile range"
+    ]
+  },
+  "stats-72": {
+    "right": "Wide: one row per subject. Long: one row per observation",
+    "wrong": [
+      "Wide: one row per observation. Long: one row per subject",
+      "Wide: numeric columns only. Long: text columns only",
+      "Wide: before aggregation. Long: after aggregation"
+    ]
+  },
+  "stats-73": {
+    "right": "Cluster sampling",
+    "wrong": [
+      "Stratified sampling",
+      "Systematic sampling",
+      "Simple random sampling"
+    ]
+  },
+  "stats-74": {
+    "right": "Type I: a false positive. Type II: a false negative",
+    "wrong": [
+      "Type I: a false negative. Type II: a false positive",
+      "Type I: an error in the data. Type II: an error in the model",
+      "Type I: a random error. Type II: a systematic error"
+    ]
+  },
+  "stats-75": {
+    "right": "Its mean and its standard deviation",
+    "wrong": [
+      "Its median and its range",
+      "Its minimum and its maximum",
+      "Its skewness and its kurtosis"
+    ]
+  },
+  "stats-76": {
+    "right": "The mean",
+    "wrong": [
+      "The standard deviation",
+      "The variance",
+      "The kurtosis"
+    ]
+  },
+  "stats-77": {
+    "right": "The standard deviation",
+    "wrong": [
+      "The mean",
+      "The degrees of freedom",
+      "The coefficient of skewness"
+    ]
+  },
+  "stats-78": {
+    "right": "Nominal categories have no order; ordinal categories do",
+    "wrong": [
+      "Nominal categories have an order; ordinal categories do not",
+      "Nominal features are text; ordinal features are numbers",
+      "Nominal features have two values; ordinal features have more"
+    ]
+  },
+  "stats-79": {
+    "right": "High: many distinct values. Low: few distinct values",
+    "wrong": [
+      "High: many columns in the table. Low: few columns in the table",
+      "High: values with a wide range. Low: values with a narrow range",
+      "High: many missing values. Low: few missing values"
+    ]
+  },
+  "stats-80": {
+    "right": "The share of the target's variance that the model explains",
+    "wrong": [
+      "The squared correlation between two of the input features",
+      "The average squared difference between predictions and targets",
+      "The share of predictions that fall within one standard deviation"
+    ]
+  },
+  "stats-81": {
+    "right": "The observed value minus the model's predicted value",
+    "wrong": [
+      "The predicted value minus the mean of the target",
+      "The model's intercept when every feature is zero",
+      "A data point that lies far from all of the others"
+    ]
+  },
+  "stats-82": {
+    "right": "Representing the data with fewer variables",
+    "wrong": [
+      "Removing rows until the dataset fits in memory",
+      "Rounding numeric values to fewer decimal places",
+      "Grouping similar data points into a small number of clusters"
+    ]
+  },
+  "stats-84": {
+    "right": "FP: a negative called positive. FN: a positive called negative",
+    "wrong": [
+      "FP: a positive called negative. FN: a negative called positive",
+      "FP: a correct positive. FN: a correct negative",
+      "FP: an error in training. FN: an error in testing"
+    ]
+  },
+  "stats-85": {
+    "right": "Outliers",
+    "wrong": [
+      "Residuals",
+      "Quantiles",
+      "Centroids"
+    ]
+  },
+  "stats-86": {
+    "right": "True positives over all predicted positives",
+    "wrong": [
+      "True positives over all actual positives",
+      "Correct predictions over all predictions",
+      "True negatives over all actual negatives"
+    ]
+  },
+  "stats-87": {
+    "right": "Its distribution stays the same, usually over time",
+    "wrong": [
+      "Its values never change from one row to the next",
+      "Its features have all been scaled to the same range",
+      "Its rows were all collected at the same place"
+    ]
+  },
+  "stats-88": {
+    "right": "The Central Limit Theorem",
+    "wrong": [
+      "The Law of Large Numbers",
+      "Bayes' theorem",
+      "The Gauss-Markov theorem"
+    ]
+  },
+  "stats-92": {
+    "right": "Variance",
+    "wrong": [
+      "Covariance",
+      "Skewness",
+      "Expected value"
+    ]
+  },
+  "stats-93": {
+    "right": "The median, the quartiles, the whisker ends and any outliers",
+    "wrong": [
+      "The mean, the standard deviation and the total number of points",
+      "The mode, the variance and the number of observations",
+      "The mean, the median, the mode and the full histogram"
+    ]
+  },
+  "stats-94": {
+    "right": "No: PCA is itself a rotation; a further one is optional",
+    "wrong": [
+      "Yes: without varimax the components are not orthogonal",
+      "Yes: rotation is what centers and scales the data",
+      "No: PCA components can never be rotated"
+    ]
+  },
+  "stats-95": {
+    "right": "Correlation is covariance scaled to a unitless range of −1 to 1",
+    "wrong": [
+      "Covariance is correlation scaled to a unitless range of 0 to 1",
+      "Correlation measures causation; covariance measures association",
+      "Covariance is for samples; correlation is for populations"
+    ]
+  },
+  "stats-96": {
+    "right": "Yes: point-biserial correlation, or eta squared from ANOVA",
+    "wrong": [
+      "No: correlation is only defined for two continuous variables",
+      "Yes: with the Durbin-Watson statistic",
+      "Only after binning the continuous variable into categories"
+    ]
+  },
+  "stats-97": {
+    "right": "No: it only rules out a linear relationship",
+    "wrong": [
+      "Yes: zero correlation means the variables are independent",
+      "No: Pearson correlation cannot be exactly zero",
+      "Yes, as long as both variables are continuous"
+    ]
+  },
+  "stats-98": {
+    "right": "No: each column is filled in on its own",
+    "wrong": [
+      "Yes: it uses the most correlated feature's mean",
+      "Yes, but only for numeric features",
+      "No: it drops the correlated features first"
+    ]
+  },
+  "stats-99": {
+    "right": "Deletion, mean imputation, model-based imputation",
+    "wrong": [
+      "Min-max scaling, standardization, log transformation",
+      "Bagging, boosting and stacking several models",
+      "One-hot encoding, count encoding, target encoding"
+    ]
+  },
+  "stats-100": {
+    "right": "The average of many independent trials nears the expected value",
+    "wrong": [
+      "The mean of many independent draws is approximately normal in shape",
+      "A run of tails makes heads more likely, so results even out",
+      "Larger datasets always produce more accurate models"
+    ]
+  },
+  "stats-101": {
+    "right": "Drawing conclusions only from the cases that passed a filter",
+    "wrong": [
+      "Favoring evidence that confirms what you already believe",
+      "Giving too much weight to the most recent observations",
+      "Trusting the first number you see when estimating a value"
+    ]
+  },
+  "stats-102": {
+    "right": "A variable that influences both the cause and the outcome",
+    "wrong": [
+      "A variable on the causal path between cause and outcome",
+      "A variable that is affected by both the cause and the outcome",
+      "A variable with too many missing values to be used"
+    ]
+  },
+  "stats-103": {
+    "right": "Q3 − Q1",
+    "wrong": [
+      "Q2 − Q1",
+      "Maximum − minimum",
+      "(Q1 + Q3) / 2"
+    ]
+  },
+  "stats-104": {
+    "right": "The correlation of a series with a lagged copy of itself",
+    "wrong": [
+      "The correlation between two different features",
+      "The correlation between predictions and their residuals",
+      "The correlation of a feature with the target variable"
+    ]
+  },
+  "stats-105": {
+    "right": "The average of the squared prediction errors",
+    "wrong": [
+      "The average of the absolute prediction errors",
+      "The square root of the average squared error",
+      "The largest single prediction error in the dataset"
+    ]
+  },
+  "stats-106": {
+    "right": "The square root of the mean squared error",
+    "wrong": [
+      "The mean of the square roots of the errors",
+      "The mean squared error divided by the variance",
+      "The squared value of the mean absolute error"
+    ]
+  },
+  "stats-107": {
+    "right": "Use the elbow method or the silhouette score",
+    "wrong": [
+      "Set k to the number of features in the dataset",
+      "Pick whichever k gives the lowest inertia",
+      "Let gradient descent learn k along with the centroids"
+    ]
+  },
+  "stats-108": {
+    "right": "Precision and recall computed on the top k ranked results",
+    "wrong": [
+      "Precision and recall averaged over k cross-validation folds",
+      "Precision and recall of a k-nearest-neighbors classifier",
+      "Precision and recall after k training epochs"
+    ]
+  },
+  "stats-198": {
+    "right": "An asymmetric measure of how one distribution differs from another",
+    "wrong": [
+      "A symmetric distance between two distributions, bounded by 1",
+      "The largest vertical gap between two cumulative distribution functions",
+      "The correlation between two probability distributions"
+    ]
+  },
+  "stats-199": {
+    "right": "A symmetric, bounded version of KL divergence",
+    "wrong": [
+      "An asymmetric divergence that is infinite when supports differ",
+      "A test statistic for comparing two sample means",
+      "The KL divergence with its two arguments swapped"
+    ]
+  },
+  "stats-200": {
+    "right": "A test comparing two cumulative distribution functions",
+    "wrong": [
+      "A test of whether two groups have the same mean",
+      "A test of independence between two categorical variables",
+      "A test for whether a regression's residuals are autocorrelated"
+    ]
+  },
+  "stats-201": {
+    "right": "The probability of data at least this extreme if the null is true",
+    "wrong": [
+      "The probability that the null hypothesis is true, given the data",
+      "The probability that the result will replicate",
+      "The probability that the observed effect is due to chance alone"
+    ]
+  },
+  "stats-202": {
+    "right": "A range built so that 95% of such ranges contain the true value",
+    "wrong": [
+      "A range that contains 95% of the values in the sample",
+      "A range that has a 95% chance of containing the next observation",
+      "The range between the smallest and the largest value in the sample"
+    ]
+  },
+  "stats-203": {
+    "right": "The spread of a regression's errors changes across the inputs",
+    "wrong": [
+      "The regression's errors are correlated with one another over time",
+      "Two or more of the predictors are strongly correlated",
+      "The errors do not follow a normal distribution"
+    ]
+  },
+  "stats-204": {
+    "right": "The number of independent events in a fixed interval",
+    "wrong": [
+      "The number of successes in n independent yes/no trials",
+      "The waiting time between two consecutive events",
+      "The sum of many independent random variables"
+    ]
+  },
+  "stats-205": {
+    "right": "The number of successes in n independent trials",
+    "wrong": [
+      "The number of events in a fixed interval of time",
+      "The number of trials needed to get the first success",
+      "The number of successes in n draws without replacement"
+    ]
+  },
+  "stats-206": {
+    "right": "A confounder or reverse causation can produce a correlation",
+    "wrong": [
+      "Correlation coefficients become unreliable in large samples",
+      "A real causal effect would give a correlation close to 1",
+      "Correlation picks up non-linear links but misses linear ones"
+    ]
+  },
+  "stats-207": {
+    "right": "A trend in each subgroup reverses once they are pooled",
+    "wrong": [
+      "A larger sample gives a less accurate estimate",
+      "Two variables correlate although neither causes the other",
+      "The average of a sample drifts away from the expected value"
+    ]
+  },
+  "stats-208": {
+    "right": "Skewness: asymmetry. Kurtosis: how heavy the tails are",
+    "wrong": [
+      "Skewness: tail weight. Kurtosis: asymmetry",
+      "Skewness: spread. Kurtosis: central tendency",
+      "Skewness: the number of peaks. Kurtosis: the width of each peak"
+    ]
+  },
+  "stats-209": {
+    "right": "A sample made unrepresentative by how units got into it",
+    "wrong": [
+      "A model that favors the features chosen first",
+      "An observer whose expectations shape what gets recorded",
+      "A survey question worded to push people toward one answer"
+    ]
+  },
+  "stats-210": {
+    "right": "A curve whose area over an interval gives the probability",
+    "wrong": [
+      "A function giving the probability that X is at most x",
+      "A function giving the probability of each discrete value",
+      "A table of how often each value occurred in a sample"
+    ]
+  },
+  "stats-211": {
+    "right": "Picking the parameters under which the data is most probable",
+    "wrong": [
+      "Picking the parameters with the highest prior probability",
+      "Picking the parameters that keep the fewest features in the model",
+      "Picking the most likely class for each new observation"
+    ]
+  },
+  "stats-212": {
+    "right": "The probability of detecting a real effect",
+    "wrong": [
+      "The probability of rejecting a null hypothesis that is true",
+      "The probability that the null hypothesis is false",
+      "The size of the effect divided by its standard error"
+    ]
+  },
+  "stats-213": {
+    "right": "A test of whether a mean differs from a value, or two means differ",
+    "wrong": [
+      "A test of whether two categorical variables are independent",
+      "A test of whether a sample follows a given distribution",
+      "A test of whether three or more variances are equal"
+    ]
+  },
+  "stats-214": {
+    "right": "Compare each of m p-values with α / m instead of α",
+    "wrong": [
+      "Multiply the significance level by the number of tests",
+      "Report only the smallest of the m p-values",
+      "Average the m p-values before comparing with α"
+    ]
+  },
+  "stats-215": {
+    "right": "Predictors that are strongly correlated with one another",
+    "wrong": [
+      "Errors that are correlated with one another over time",
+      "Predictors that are strongly correlated with the target",
+      "A target with several columns instead of one"
+    ]
+  },
+  "stats-216": {
+    "right": "Frequentists fix the parameters; Bayesians put a prior on them",
+    "wrong": [
+      "Bayesians fix the parameters; frequentists put a prior on them",
+      "Frequentists need large samples; Bayesians need none at all",
+      "Bayesians use probability; frequentists avoid it"
+    ]
+  },
+  "stats-226": {
+    "right": "R-squared penalized for the number of predictors",
+    "wrong": [
+      "R-squared computed on the test set instead of the training set",
+      "R-squared after outliers have been removed",
+      "R-squared rescaled so that it lies between −1 and 1"
+    ]
+  },
+  "stats-232": {
+    "right": "A test comparing observed counts with expected counts",
+    "wrong": [
+      "A test comparing the means of two small independent samples",
+      "A test comparing the means of three or more groups",
+      "A test comparing the medians of paired samples"
+    ]
+  },
+  "stats-233": {
+    "right": "A test of whether several group means are equal",
+    "wrong": [
+      "A test of whether two categorical variables are independent",
+      "A test of whether a sample comes from a normal distribution",
+      "A test of whether two paired samples share a median"
+    ]
+  },
+  "stats-234": {
+    "right": "A rank-based test comparing two independent groups",
+    "wrong": [
+      "A rank-based test for paired before-and-after data",
+      "A test of association between two categorical variables",
+      "A test comparing the means of three or more groups"
+    ]
+  },
+  "stats-235": {
+    "right": "A rank-based test for paired data",
+    "wrong": [
+      "A rank-based test for two independent groups",
+      "An exact test for a 2 × 2 table of counts",
+      "A test of normality based on ordered values"
+    ]
+  },
+  "stats-236": {
+    "right": "An exact test of association in a 2 × 2 table of counts",
+    "wrong": [
+      "A rank-based test for comparing two medians",
+      "A test of equal variances across several groups",
+      "An exact test of whether a proportion equals a given value"
+    ]
+  },
+  "stats-237": {
+    "right": "A test whose statistic is standard normal under the null",
+    "wrong": [
+      "A test whose statistic follows a chi-square distribution",
+      "A rank-based test that makes no use of the raw values",
+      "A test that compares the medians of two skewed samples"
+    ]
+  },
+  "stats-238": {
+    "right": "Its p-value is below the chosen threshold α",
+    "wrong": [
+      "The effect is large enough to matter in practice",
+      "The result is certain to hold up in a replication",
+      "The null hypothesis has been proven false"
+    ]
+  },
+  "stats-239": {
+    "right": "The probability of A given that B has happened",
+    "wrong": [
+      "The probability that A and B both happen together",
+      "The probability that at least one of A and B happens",
+      "The probability of A before anything about B is known"
+    ]
+  },
+  "stats-240": {
+    "right": "P(A) is the sum of P(A | Bᵢ) P(Bᵢ) over a partition Bᵢ",
+    "wrong": [
+      "P(A | B) equals P(B | A) P(A) / P(B)",
+      "P(A and B) equals P(A) P(B) for any two events",
+      "P(A or B) equals P(A) + P(B) − P(A and B)"
+    ]
+  },
+  "stats-241": {
+    "right": "P(A | B) = P(B | A) P(A) / P(B)",
+    "wrong": [
+      "P(A | B) = P(B | A) P(B) / P(A)",
+      "P(A | B) = P(A) P(B)",
+      "P(A | B) = 1 − P(B | A)"
+    ]
+  },
+  "stats-242": {
+    "right": "Resampling the data with replacement",
+    "wrong": [
+      "Training models in sequence, each on the previous one's errors",
+      "Splitting the data into k folds to estimate test error",
+      "Starting a model from pretrained weights"
+    ]
+  },
+  "stats-243": {
+    "right": "A correction that controls the false discovery rate",
+    "wrong": [
+      "A correction that divides α by the number of tests",
+      "A method for choosing the sample size before an experiment",
+      "A test for whether two samples have equal variances"
+    ]
+  },
+  "stats-244": {
+    "right": "Trying many analyses and reporting only the significant ones",
+    "wrong": [
+      "Rounding every p-value to two decimal places",
+      "Computing p-values with a fast approximation instead of exactly",
+      "Adjusting each p-value for the total number of tests that were run"
+    ]
+  },
+  "stats-245": {
+    "right": "Reducing variance with pre-experiment data",
+    "wrong": [
+      "Stopping an experiment early once the result is significant",
+      "Splitting traffic unevenly between control and treatment",
+      "Correcting p-values when many metrics are tested at once"
+    ]
+  },
+  "stats-246": {
+    "right": "Comparing the change over time in treated and control groups",
+    "wrong": [
+      "Comparing users just above and just below an assignment cutoff",
+      "Comparing two models by the difference in their error rates",
+      "Differencing a time series twice to make it stationary"
+    ]
+  },
+  "stats-247": {
+    "right": "A variable that affects the outcome only through the treatment",
+    "wrong": [
+      "A variable that directly affects both the treatment and the outcome",
+      "A variable that is caused by both the treatment and the outcome",
+      "A variable that the treatment changes on the way to the outcome"
+    ]
+  },
+  "stats-248": {
+    "right": "Comparing units just above and just below an assignment cutoff",
+    "wrong": [
+      "Comparing changes over time in treated and untreated groups",
+      "Fitting separate regressions to each cluster of the data",
+      "Removing the rows where the regression line has a break"
+    ]
   }
 }
