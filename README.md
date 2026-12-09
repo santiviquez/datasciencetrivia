@@ -66,8 +66,10 @@ And around the deck:
   per category, if you would rather read or search than flip cards.
 - **[Quizzes](https://www.datasciencetrivia.com/quiz)**: ten cards on one
   topic, scored, with a result you can share. The
-  [machine learning quiz](https://www.datasciencetrivia.com/quiz/machine-learning)
-  is multiple choice.
+  [machine learning](https://www.datasciencetrivia.com/quiz/machine-learning),
+  [statistics](https://www.datasciencetrivia.com/quiz/statistics) and
+  [data science](https://www.datasciencetrivia.com/quiz/data-science) quizzes
+  are multiple choice.
 - **[The history of AI](https://www.datasciencetrivia.com/ai-history)** as a
   timeline, each milestone with a card to test yourself.
 - **[Free calculators](https://www.datasciencetrivia.com/tools)** that show

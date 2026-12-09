@@ -154,7 +154,10 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
             <h2 id="about-quiz" className="font-[family-name:var(--font-display)] text-lg">
               About the {inSentence(quiz.name)}
             </h2>
-            <p className="mt-4 leading-relaxed">{quiz.intro}</p>
+            <p className="mt-4 leading-relaxed">
+              {quiz.intro}
+              {choice ? " Multiple choice, and each answer comes with its explanation." : null}
+            </p>
             <p className="mt-3 text-sm text-[var(--muted)]">
               {quizSize(slug)}, {QUESTIONS_PER_QUIZ} a round, score at the end. Free,{" "}
               <span className="whitespace-nowrap">no sign-up</span>.
