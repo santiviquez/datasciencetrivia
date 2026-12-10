@@ -67,6 +67,7 @@ And around the deck:
 - **[Quizzes](https://www.datasciencetrivia.com/quiz)**: ten cards on one
   topic, scored, with a result you can share. The
   [machine learning](https://www.datasciencetrivia.com/quiz/machine-learning),
+  [deep learning](https://www.datasciencetrivia.com/quiz/deep-learning),
   [statistics](https://www.datasciencetrivia.com/quiz/statistics) and
   [data science](https://www.datasciencetrivia.com/quiz/data-science) quizzes
   are multiple choice.

@@ -142,7 +142,7 @@ It saturates: for large positive or negative inputs its gradient is nearly zero,
 
 ### Sigmoid squishes values to be between?
 
-0 and 1, which is what makes it the right output layer for a binary probability. Inside a deep network it is a poor choice: gradients vanish once inputs saturate at either tail, and its output is not zero-centred, so ReLU-family activations replaced it in hidden layers.
+0 and 1, which is what makes it the right output layer for a binary probability. Inside a deep network it is a poor choice: gradients vanish once inputs saturate at either tail, and its output is not zero-centered, so ReLU-family activations replaced it in hidden layers.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/sigmoid-squishes-values-to-be-between)
 
@@ -150,7 +150,7 @@ It saturates: for large positive or negative inputs its gradient is nearly zero,
 
 > **Flashcard:** Explain what a softmax function does.
 
-Provides probabilities for each possible class in a multi-class classification model. The probabilities add up to exactly 1.0
+Provides probabilities for each possible class in a multi-class classification model. The probabilities add up to exactly 1.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/explain-what-a-softmax-function-does)
 
@@ -200,7 +200,7 @@ False
 
 > **Flashcard:** Batch Normalization is an efficient backpropagation technique that allows neural networks to learn.
 
-False — it is a normalization layer, not a backpropagation technique. It standardises each activation across the mini-batch, then rescales with learned parameters, which smooths optimisation and allows higher learning rates. Batch statistics also add noise, so it regularises mildly.
+False: it is a normalization layer, not a backpropagation technique. It standardizes each activation across the mini-batch, then rescales with learned parameters, which smooths optimization and allows higher learning rates. Batch statistics also add noise, so it regularizes mildly.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/batch-normalization-is-an-efficient-backpropagation-technique-that-allows-neural-networks)
 
@@ -212,9 +212,9 @@ True
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/as-the-number-of-hidden-layers-increases-in-a-neural-network-its-capacity-also-increases)
 
-### Can a neural network with a single layer approximate any function?
+### Can a neural network with a single hidden layer approximate any function?
 
-> **Flashcard:** A neural network with a single layer is capable of approximating any function.
+> **Flashcard:** A neural network with a single hidden layer is capable of approximating any function.
 
 True with conditions: by the universal approximation theorem, one hidden layer with enough units and a non-polynomial activation can approximate any continuous function on a closed, bounded domain. With no hidden layer, a network only draws linear boundaries and can't even fit XOR.
 
@@ -230,7 +230,7 @@ Convolutional filter and a slice of an input matrix.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/which-ones-are-two-actors-in-a-convolutional-operation)
 
-### What’s pooling in CNN? Why do we need it?
+### What’s pooling in a CNN? Why do we need it?
 
 Pooling downsamples each feature map by summarizing small windows, usually with the max or the average. It reduces spatial size and computation, lets deeper layers cover a larger part of the input, and makes features somewhat robust to small shifts. It has no learned weights.
 
@@ -362,7 +362,7 @@ True
 
 ### Is one-hot encoding good for high-cardinality categorical features?
 
-> **Flashcard:** One hot encoding is an excellent solution to transform categorical features with high cardinality.
+> **Flashcard:** One-hot encoding is an excellent solution to transform categorical features with high cardinality.
 
 False
 
@@ -370,7 +370,7 @@ False
 
 ### Is giving each input exactly one class called multi-class classification?
 
-> **Flashcard:** The type of problem where you need to classify the input into a single class is called multi class classification.
+> **Flashcard:** The type of problem where you need to classify the input into a single class is called multi-class classification.
 
 True, when there are three or more classes: each input gets exactly one label. With two classes it's binary classification; when an input can carry several labels at once, it's multi-label classification.
 

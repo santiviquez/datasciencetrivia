@@ -1114,5 +1114,373 @@
       "Fitting separate regressions to each cluster of the data",
       "Removing the rows where the regression line has a break"
     ]
+  },
+  "dl-144": {
+    "right": "How many examples each weight update uses",
+    "wrong": [
+      "How the learning rate changes over the course of training",
+      "How many layers are updated at each step",
+      "How the weights are initialized before training"
+    ]
+  },
+  "dl-147": {
+    "right": "PyTorch, TensorFlow and JAX",
+    "wrong": [
+      "NumPy, pandas and Matplotlib",
+      "scikit-learn, XGBoost and LightGBM",
+      "Docker, Kubernetes and Airflow"
+    ]
+  },
+  "dl-148": {
+    "right": "An optimizer that gives each parameter its own learning rate",
+    "wrong": [
+      "An optimizer that adds a momentum term to plain gradient descent",
+      "A regularizer that randomly drops units during each training step",
+      "A scheduler that halves the learning rate every epoch"
+    ]
+  },
+  "dl-149": {
+    "right": "A filter and a slice of the input matrix",
+    "wrong": [
+      "A pooling window and the feature map under it",
+      "A hidden state and the input at the current step",
+      "A query vector and a key vector"
+    ]
+  },
+  "dl-150": {
+    "right": "Each unit is zeroed at random during training",
+    "wrong": [
+      "The smallest weights are permanently removed after training",
+      "Each layer's activations are standardized over the mini-batch",
+      "Training stops when the validation loss stops improving"
+    ]
+  },
+  "dl-151": {
+    "right": "One full pass over the entire training set",
+    "wrong": [
+      "One weight update computed from a single mini-batch",
+      "One forward pass through a single layer of the network",
+      "One complete round of hyperparameter tuning"
+    ]
+  },
+  "dl-152": {
+    "right": "The examples processed together for one weight update",
+    "wrong": [
+      "A full pass over the entire training set",
+      "The examples held out to tune the hyperparameters",
+      "A group of layers that share the same weights"
+    ]
+  },
+  "dl-153": {
+    "right": "A generator and a discriminator",
+    "wrong": [
+      "An encoder and a decoder",
+      "An actor and a critic",
+      "A teacher and a student"
+    ]
+  },
+  "dl-154": {
+    "right": "It creates new examples from random noise",
+    "wrong": [
+      "It labels each example as real or generated",
+      "It compresses examples into a small code",
+      "It adds noise to real examples step by step"
+    ]
+  },
+  "dl-155": {
+    "right": "It tells real examples from generated ones",
+    "wrong": [
+      "It creates new examples from random noise",
+      "It picks the training examples the generator sees",
+      "It measures the distance between two embeddings"
+    ]
+  },
+  "dl-156": {
+    "right": "The loss function",
+    "wrong": [
+      "The learning rate",
+      "The number of weights",
+      "The training time"
+    ]
+  },
+  "dl-157": {
+    "right": "ReLU",
+    "wrong": [
+      "Sigmoid",
+      "Tanh",
+      "Softmax"
+    ]
+  },
+  "dl-158": {
+    "right": "Turns scores into class probabilities that sum to 1",
+    "wrong": [
+      "Squashes each score independently into the range 0 to 1",
+      "Sets negative scores to zero and keeps positive ones",
+      "Returns the index of the largest score"
+    ]
+  },
+  "dl-159": {
+    "right": "The step size of each gradient descent update",
+    "wrong": [
+      "The number of examples used in each update",
+      "The fraction of the previous update carried into the next one",
+      "The number of passes over the training set"
+    ]
+  },
+  "dl-160": {
+    "right": "A recurrent network with a cell state and three gates",
+    "wrong": [
+      "A recurrent network cell with two gates and no cell state",
+      "A convolutional network with skip connections",
+      "A feed-forward network that attends over all tokens at once"
+    ]
+  },
+  "dl-162": {
+    "right": "0 and 1",
+    "wrong": [
+      "−1 and 1",
+      "0 and infinity",
+      "−1 and 0"
+    ]
+  },
+  "dl-163": {
+    "right": "A recurrent cell with two gates and no separate cell state",
+    "wrong": [
+      "A recurrent cell with three gates and a separate cell state",
+      "A convolutional block with a residual connection",
+      "An attention layer with several heads run in parallel"
+    ]
+  },
+  "dl-166": {
+    "right": "The units in each layer all learn the same thing",
+    "wrong": [
+      "The network trains normally, only a little more slowly",
+      "The gradients explode within the first few updates",
+      "The network memorizes the training set right away"
+    ]
+  },
+  "dl-169": {
+    "right": "Without them, stacked layers collapse into one linear map",
+    "wrong": [
+      "Without them, the gradients could not be computed at all",
+      "Without them, the weights would grow without bound",
+      "Without them, the network could not process batches"
+    ]
+  },
+  "dl-170": {
+    "right": "It saturates at both ends, so gradients vanish",
+    "wrong": [
+      "It outputs zero for all negative inputs, so units can die",
+      "It is unbounded, so activations explode in deep networks",
+      "It is not differentiable, so backpropagation cannot use it"
+    ]
+  },
+  "dl-171": {
+    "right": "max(0, x): no saturation for positive inputs, and cheap to compute",
+    "wrong": [
+      "max(0, x): bounded between 0 and 1, so outputs act as probabilities",
+      "max(0, x): zero-centered outputs, so training converges faster",
+      "max(0, x): differentiable everywhere, unlike sigmoid"
+    ]
+  },
+  "dl-172": {
+    "right": "Downsampling feature maps by summarizing small windows",
+    "wrong": [
+      "Sliding a learned filter across the input",
+      "Padding the input so that filters fit at the borders",
+      "Flattening the feature maps into one long vector"
+    ]
+  },
+  "dl-173": {
+    "right": "Because of the residual connections",
+    "wrong": [
+      "Because of the softmax in the attention weights",
+      "Because of the dropout applied to each sub-layer",
+      "Because of the fixed length of the input"
+    ]
+  },
+  "dl-177": {
+    "right": "False",
+    "wrong": [
+      "True"
+    ]
+  },
+  "dl-179": {
+    "right": "True",
+    "wrong": [
+      "False"
+    ]
+  },
+  "dl-180": {
+    "right": "False",
+    "wrong": [
+      "True"
+    ]
+  },
+  "dl-181": {
+    "right": "False",
+    "wrong": [
+      "True"
+    ]
+  },
+  "dl-182": {
+    "right": "True: each update needs only one example or one small batch",
+    "wrong": [
+      "True: it compresses the dataset until it fits in memory",
+      "False: each update still needs the gradient over the full dataset",
+      "False: it must load the full dataset to shuffle it each epoch"
+    ]
+  },
+  "dl-183": {
+    "right": "False",
+    "wrong": [
+      "True"
+    ]
+  },
+  "dl-184": {
+    "right": "False",
+    "wrong": [
+      "True"
+    ]
+  },
+  "dl-175": {
+    "right": "True",
+    "wrong": [
+      "False"
+    ]
+  },
+  "dl-176": {
+    "right": "True",
+    "wrong": [
+      "False"
+    ]
+  },
+  "dl-186": {
+    "right": "False",
+    "wrong": [
+      "True"
+    ]
+  },
+  "dl-187": {
+    "right": "False: its essential role is to add nonlinearity",
+    "wrong": [
+      "False: its essential role is to keep outputs between 0 and 1",
+      "True: each unit either fires fully or stays silent",
+      "True: the firing decision is what lets gradient descent work"
+    ]
+  },
+  "dl-189": {
+    "right": "False",
+    "wrong": [
+      "True"
+    ]
+  },
+  "dl-191": {
+    "right": "False: convolution is translation equivariant, not invariant",
+    "wrong": [
+      "True: the feature maps stay the same when the object moves",
+      "True: weight sharing strips position information from the features",
+      "False: CNNs are invariant to rotation, not to translation"
+    ]
+  },
+  "dl-192": {
+    "right": "A network that learns to reproduce its input through a small code",
+    "wrong": [
+      "A network that generates samples to fool a discriminator",
+      "A network that predicts the next token from earlier ones",
+      "A network that translates text from one language into another"
+    ]
+  },
+  "dl-193": {
+    "right": "True: each input gets exactly one of three or more classes",
+    "wrong": [
+      "False: one class per input is multi-label classification",
+      "False: one class per input is called one-vs-rest classification",
+      "True: though each input may also receive several classes"
+    ]
+  },
+  "dl-194": {
+    "right": "False",
+    "wrong": [
+      "True"
+    ]
+  },
+  "dl-195": {
+    "right": "True: for continuous functions, given a wide enough hidden layer",
+    "wrong": [
+      "True: for any function, given a hidden layer as wide as the input",
+      "False: universal approximation needs two or more hidden layers",
+      "False: a network with one hidden layer cannot represent XOR"
+    ]
+  },
+  "dl-174": {
+    "right": "True",
+    "wrong": [
+      "False"
+    ]
+  },
+  "dl-230": {
+    "right": "Area of overlap divided by area of union",
+    "wrong": [
+      "Area of overlap divided by area of the prediction",
+      "Area of union divided by area of overlap",
+      "Distance between the centers of the two boxes"
+    ]
+  },
+  "dl-231": {
+    "right": "Cross-entropy that down-weights easy examples",
+    "wrong": [
+      "Cross-entropy that up-weights easy examples",
+      "Cross-entropy averaged over the classes instead of the examples",
+      "Squared error that turns linear for large errors"
+    ]
+  },
+  "dl-249": {
+    "right": "Each token is rebuilt as a weighted mix of every token's values",
+    "wrong": [
+      "Each token is updated from the previous hidden state only",
+      "Each token is combined with its nearest neighbors by a filter",
+      "Each token is replaced by the plain average of all tokens"
+    ]
+  },
+  "dl-250": {
+    "right": "Several attention operations run in parallel, then combined",
+    "wrong": [
+      "Several attention layers stacked one after another",
+      "One attention operation applied to several sequences",
+      "Several copies of the model whose outputs are averaged"
+    ]
+  },
+  "dl-251": {
+    "right": "Information about each token's position in the sequence",
+    "wrong": [
+      "Information about which sentence each token belongs to",
+      "A mask that hides later tokens from each position",
+      "Information about each token's position in the vocabulary"
+    ]
+  },
+  "dl-252": {
+    "right": "Decoding that keeps the k best partial sequences at each step",
+    "wrong": [
+      "Decoding that picks the single most probable token at each step",
+      "Decoding that samples from the k most probable tokens",
+      "Decoding that samples from the smallest set with probability p"
+    ]
+  },
+  "dl-253": {
+    "right": "Pulling related pairs together and pushing unrelated ones apart",
+    "wrong": [
+      "Training a small student model to match a larger teacher's outputs",
+      "Rebuilding the input from a compressed code",
+      "Predicting masked tokens from their context"
+    ]
+  },
+  "dl-254": {
+    "right": "Training a small student to match a larger teacher's outputs",
+    "wrong": [
+      "Removing the weights with the smallest magnitudes",
+      "Fine-tuning a pretrained model on a new task",
+      "Storing each weight with fewer bits"
+    ]
   }
 }
