@@ -2549,10 +2549,10 @@
     "answer": "PyTorch, TensorFlow and JAX. Keras is a popular high-level API that runs on top of them; older frameworks include Caffe and Theano.",
     "explanation": [
       "Three widely used deep learning frameworks are PyTorch, TensorFlow and JAX. Keras is often named too, though it is a high-level API that runs on top of a backend engine. A framework provides GPU and TPU tensors, automatic differentiation, and building blocks such as layers, losses and optimizers.",
-      "PyTorch, created at Facebook (now Meta) and run by the PyTorch Foundation since 2022, is the most common choice in research. Google released TensorFlow in 2015, and it is known for production tools such as TensorFlow Lite. JAX, also from Google, offers NumPy-style code with transformations such as grad, jit and vmap. Keras 3 runs on any of the three. Caffe and Theano mattered early on but are rarely used now.",
+      "PyTorch, created at Facebook (now Meta) and run by the PyTorch Foundation since 2022, is the most common choice in research. Google released TensorFlow in 2015, and it is known for production tools such as TensorFlow Lite (now LiteRT). JAX, also from Google, offers NumPy-style code with transformations such as grad, jit and vmap. Keras 3 runs on any of the three. Caffe and Theano mattered early on but are rarely used now.",
       "A common follow-up is static versus dynamic graphs. TensorFlow 1.x had you define a graph and then run it in a session; PyTorch builds the graph as the code runs, which makes debugging easy. TensorFlow 2.0 made eager execution the default and PyTorch 2.0 added torch.compile, so the gap has narrowed."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-10",
     "slug": "name-three-different-deep-learning-frameworks"
   },
   {
@@ -2668,9 +2668,9 @@
     "explanation": [
       "Gradient descent minimizes a loss function, also called a cost or objective function: one number measuring how badly the model fits the training data, as a function of its parameters. Examples are mean squared error for regression and cross-entropy for classification.",
       "Each step moves the parameters against the gradient, downhill. Example: fit y = w·x to the point x = 2, y = 6 with L(w) = (2w − 6)², whose derivative is 4(2w − 6). At w = 0 the gradient is −24, so a learning rate of 0.05 moves w to 1.2 and the loss falls from 36 to about 13. Further steps approach the minimum at w = 3.",
-      "A common follow-up: why not minimize accuracy? It is not differentiable, so classifiers minimize cross-entropy as a smooth stand-in. The loss often adds a regularization term, and mini-batch variants estimate the gradient from a few examples. For convex losses such as linear regression's, every local minimum is global; neural network losses are non-convex, with no such guarantee."
+      "A common follow-up: why not optimize accuracy directly? It is piecewise constant, so its gradient is zero almost everywhere, and classifiers minimize cross-entropy as a smooth stand-in. The loss often adds a regularization term, and mini-batch variants estimate the gradient from a few examples. For convex losses such as linear regression's, every local minimum is global; neural network losses are non-convex, with no such guarantee."
     ],
-    "updated": "2026-10-13",
+    "updated": "2026-12-10",
     "slug": "what-does-gradient-descent-tries-to-minimize"
   },
   {
@@ -2692,13 +2692,13 @@
     "category": "dl",
     "question": "Explain what a softmax function does.",
     "title": "What does the softmax function do?",
-    "answer": "Provides probabilities for each possible class in a multi-class classification model. The probabilities add up to exactly 1.0",
+    "answer": "Provides probabilities for each possible class in a multi-class classification model. The probabilities add up to exactly 1.",
     "explanation": [
       "The softmax function turns a vector of raw scores, called logits, into a probability distribution: each output lies between 0 and 1 and the outputs sum to exactly 1. It is the usual output layer of a multi-class classifier: softmax(z)ᵢ = e^(zᵢ) / Σⱼ e^(zⱼ).",
       "Example: logits [2, 1, 0.1] exponentiate to about 7.39, 2.72 and 1.11, which sum to about 11.21, giving probabilities of about 0.66, 0.24 and 0.10. The exponential keeps every output positive and stretches the gaps, so the largest logit takes most of the probability, a smooth version of argmax. Adding the same constant to every logit changes nothing, so implementations subtract the maximum first to avoid overflow.",
       "Softmax is usually paired with cross-entropy loss, and the gradient of the pair with respect to the logits is simply p − y, the predicted probabilities minus the one-hot label. Interviewers also ask when not to use it: for multi-label problems, use one sigmoid per class. With two classes, softmax reduces to the sigmoid of the logit difference."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-10",
     "slug": "explain-what-a-softmax-function-does"
   },
   {
@@ -2736,14 +2736,14 @@
     "id": "dl-162",
     "category": "dl",
     "question": "Sigmoid squishes values to be between?",
-    "answer": "0 and 1, which is what makes it the right output layer for a binary probability. Inside a deep network it is a poor choice: gradients vanish once inputs saturate at either tail, and its output is not zero-centred, so ReLU-family activations replaced it in hidden layers.",
+    "answer": "0 and 1, which is what makes it the right output layer for a binary probability. Inside a deep network it is a poor choice: gradients vanish once inputs saturate at either tail, and its output is not zero-centered, so ReLU-family activations replaced it in hidden layers.",
     "noindex": true,
     "explanation": [
       "Between 0 and 1. The sigmoid, or logistic, function σ(x) = 1 / (1 + e^(−x)) maps any real number into the open interval (0, 1), approaching 1 for large positive inputs and 0 for large negative ones without ever reaching either. That is why its output can be read as a probability in a binary classifier's output layer.",
       "Some values: σ(0) = 0.5, σ(2) ≈ 0.88, σ(−2) ≈ 0.12 and σ(5) ≈ 0.993. The curve is symmetric, σ(−x) = 1 − σ(x), and its inverse is the logit, log(p / (1 − p)). Its relative tanh(x) = 2σ(2x) − 1 has the same S-shape but maps to (−1, 1).",
       "In practice the limits do arrive, through rounding: in 32-bit floats σ(x) evaluates to exactly 1.0 once x passes about 17, and a confident wrong prediction then puts log 0 into the binary cross-entropy. That is why frameworks offer losses that take the raw score, such as PyTorch's BCEWithLogitsLoss. In hidden layers, saturation shrinks gradients, so ReLU replaced sigmoid there."
     ],
-    "updated": "2026-10-13",
+    "updated": "2026-12-10",
     "slug": "sigmoid-squishes-values-to-be-between"
   },
   {
@@ -2824,14 +2824,14 @@
   {
     "id": "dl-172",
     "category": "dl",
-    "question": "What’s pooling in CNN? Why do we need it?",
+    "question": "What’s pooling in a CNN? Why do we need it?",
     "answer": "Pooling downsamples each feature map by summarizing small windows, usually with the max or the average. It reduces spatial size and computation, lets deeper layers cover a larger part of the input, and makes features somewhat robust to small shifts. It has no learned weights.",
     "explanation": [
       "Pooling is a CNN layer that downsamples each feature map by summarizing small windows, usually with their max or mean. We need it to cut spatial size and computation, let later layers see more of the image, and make features somewhat robust to small shifts. It has no learned weights.",
       "Example: 2 × 2 max pooling with stride 2 on the 4 × 4 map with rows [1 3 2 0], [4 2 1 5], [0 1 3 2], [2 6 1 1] keeps each block's largest value: [4 5] and [6 3]. Average pooling gives [2.5 2] and [2.25 1.75]. VGG uses five such layers to shrink a 224 × 224 input to 7 × 7 maps.",
       "The convolutions, not pooling, learn the feature hierarchy of edges early and shapes deeper; pooling helps by enlarging receptive fields. Follow-ups: max pooling sends the gradient only to the winning position, global average pooling (Network in Network, 2013) replaces fully connected heads, and many modern networks downsample with strided convolutions."
     ],
-    "updated": "2026-10-14",
+    "updated": "2026-12-10",
     "proposedBy": "@Al_Grigor",
     "slug": "whats-pooling-in-cnn-why-do-we-need-it"
   },
@@ -2853,7 +2853,7 @@
   {
     "id": "dl-177",
     "category": "dl",
-    "question": "One hot encoding is an excellent solution to transform categorical features with high cardinality.",
+    "question": "One-hot encoding is an excellent solution to transform categorical features with high cardinality.",
     "title": "Is one-hot encoding good for high-cardinality categorical features?",
     "answer": "False",
     "explanation": [
@@ -2861,7 +2861,7 @@
       "Take a product_id column with 50,000 values, many seen only a few times. Feeding 50,000 one-hot columns into a 128-unit dense layer means 6.4 million weights, and those for a rare product are learned from a handful of rows, so they mostly fit noise. A product first seen at prediction time becomes an all-zero row. Trees suffer too, since each split isolates one product.",
       "Better options: an embedding layer, a short learned dense vector per category (16 numbers per product is 800,000 weights), out-of-fold target encoding, hashing, or one catch-all category for rare values. An embedding is mathematically a one-hot vector times a weight matrix, computed as a lookup. Very wide one-hot features do work in sparse linear models trained on huge data, as in ad click prediction."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-10",
     "proposedBy": "@svpino",
     "slug": "one-hot-encoding-is-an-excellent-solution-to-transform-categorical-features-with-high"
   },
@@ -2932,13 +2932,13 @@
     "category": "dl",
     "question": "Batch Normalization is an efficient backpropagation technique that allows neural networks to learn.",
     "title": "Is batch normalization a backpropagation technique?",
-    "answer": "False — it is a normalization layer, not a backpropagation technique. It standardises each activation across the mini-batch, then rescales with learned parameters, which smooths optimisation and allows higher learning rates. Batch statistics also add noise, so it regularises mildly.",
+    "answer": "False: it is a normalization layer, not a backpropagation technique. It standardizes each activation across the mini-batch, then rescales with learned parameters, which smooths optimization and allows higher learning rates. Batch statistics also add noise, so it regularizes mildly.",
     "explanation": [
       "False. Batch normalization is a layer, not a backpropagation technique: backpropagation computes gradients through it like any other layer. It standardizes each feature with the mini-batch mean and variance, then applies a learned scale γ and shift β. Sergey Ioffe and Christian Szegedy introduced it in 2015.",
       "Example: a unit outputs 2, 4, 6 and 8 across a batch of four. Mean and variance are both 5, so x̂ = (x − μ)/√(σ² + ε) gives about −1.34, −0.45, 0.45 and 1.34; with γ = 2 and β = 1, y = γx̂ + β gives −1.68, 0.11, 1.89 and 3.68. Learned γ and β can undo this if useful, and batch noise adds mild regularization.",
       "At inference the layer instead uses running averages of mean and variance collected during training. Small batches make the statistics noisy, one reason transformers use layer normalization. The paper credited reduced internal covariate shift; Santurkar et al. (2018) argued the benefit is a smoother loss landscape, which allows higher learning rates."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-10",
     "proposedBy": "@svpino",
     "slug": "batch-normalization-is-an-efficient-backpropagation-technique-that-allows-neural-networks"
   },
@@ -3069,7 +3069,7 @@
   {
     "id": "dl-193",
     "category": "dl",
-    "question": "The type of problem where you need to classify the input into a single class is called multi class classification.",
+    "question": "The type of problem where you need to classify the input into a single class is called multi-class classification.",
     "title": "Is giving each input exactly one class called multi-class classification?",
     "answer": "True, when there are three or more classes: each input gets exactly one label. With two classes it's binary classification; when an input can carry several labels at once, it's multi-label classification.",
     "explanation": [
@@ -3077,7 +3077,7 @@
       "The difference changes the output layer. A multi-class network ends in K softmax units trained with categorical cross-entropy and predicts the argmax: scores for cat, dog and bird might be 0.7, 0.2 and 0.1, summing to 1. A multi-label model tagging a photo of a cat and a dog uses K independent sigmoids with binary cross-entropy and thresholds each, so outputs like 0.9, 0.8 and 0.1 need not sum to 1.",
       "A common follow-up is how to apply binary classifiers to multi-class data. One-vs-rest trains K classifiers, one per class; one-vs-one trains one per pair, K(K − 1)/2, so 45 for 10 classes. Per-class metrics are then combined by macro or micro averaging."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-10",
     "proposedBy": "@svpino",
     "slug": "the-type-of-problem-where-you-need-to-classify-the-input-into-a-single-class-is-called"
   },
@@ -3100,15 +3100,15 @@
   {
     "id": "dl-195",
     "category": "dl",
-    "question": "A neural network with a single layer is capable of approximating any function.",
-    "title": "Can a neural network with a single layer approximate any function?",
+    "question": "A neural network with a single hidden layer is capable of approximating any function.",
+    "title": "Can a neural network with a single hidden layer approximate any function?",
     "answer": "True with conditions: by the universal approximation theorem, one hidden layer with enough units and a non-polynomial activation can approximate any continuous function on a closed, bounded domain. With no hidden layer, a network only draws linear boundaries and can't even fit XOR.",
     "explanation": [
       "True, with conditions. The universal approximation theorem says a network with one hidden layer, enough units and a non-polynomial activation such as sigmoid or ReLU can approximate any continuous function on a closed, bounded region to any accuracy. With no hidden layer, it draws only linear boundaries and fails even on XOR.",
       "Example: f(x) = x² on [0, 1]. Ten ReLU units, 0.1·ReLU(x) plus 0.2·ReLU(x − k/10) for k = 1 to 9, join the curve's points at 0, 0.1, …, 1 with straight lines, with maximum error 0.0025; a hundred units give 0.000025. Cybenko, and separately Hornik, Stinchcombe and White, proved versions in 1989; Leshno and colleagues showed in 1993 that essentially any non-polynomial activation works.",
       "Past x = 1 the network continues as a straight line, predicting 2.9 at x = 2 instead of 4. The theorem says good weights exist, not that gradient descent finds them or that they generalize, and the units needed can grow exponentially with the input dimension, one reason practitioners add depth."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-10",
     "proposedBy": "@svpino",
     "slug": "a-neural-network-with-a-single-layer-is-capable-of-approximating-any-function"
   },
@@ -3186,10 +3186,10 @@
     "answer": "Information about each token's position, added to or mixed into its representation, because self-attention on its own treats the input as an unordered set. The original Transformer added fixed sine and cosine waves of different frequencies; most current LLMs use rotary position embeddings (RoPE) instead.",
     "explanation": [
       "Without positions, attention would see \"dog bites man\" and \"man bites dog\" as the same input. The sinusoidal encoding sets dimension 2i of position pos to sin(pos / 10000^(2i/d)) and dimension 2i + 1 to the matching cosine. Fixed encodings work at any position; learned position embeddings, as in BERT and GPT-2, stop at the longest position seen in training, 512 and 1,024 tokens.",
-      "Example: with d = 512, the first pair of dimensions repeats every 2π ≈ 6.3 positions and the last pair only every 60,000 or so, so together the waves give each position a distinct pattern, fine near the start and coarse further out. RoPE (Su and colleagues, 2021) instead rotates each pair of query and key dimensions by an angle proportional to the position, so the attention score between two tokens depends only on how far apart they are.",
+      "Example: with d = 512, the first pair of dimensions repeats every 2π ≈ 6.3 positions and the last pair only every 60,000 or so, so together the waves give each position a distinct pattern, fast-changing in the first dimensions and slow in the last. RoPE (Su and colleagues, 2021) instead rotates each pair of query and key dimensions by an angle proportional to the position, so position enters the attention score only through how far apart the two tokens are.",
       "Follow-ups: ALiBi drops position embeddings and subtracts a penalty proportional to distance from the attention scores; models struggle with sequences longer than those seen in training, which is why methods such as position interpolation and YaRN rescale RoPE to extend the context window."
     ],
-    "updated": "2026-10-24",
+    "updated": "2026-12-10",
     "slug": "what-is-positional-encoding-in-transformers"
   },
   {
