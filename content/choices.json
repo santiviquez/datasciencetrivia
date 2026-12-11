@@ -1482,5 +1482,485 @@
       "Fine-tuning a pretrained model on a new task",
       "Storing each weight with fewer bits"
     ]
+  },
+  "history-109": {
+    "right": "Ian Goodfellow",
+    "wrong": [
+      "Yann LeCun",
+      "Diederik Kingma",
+      "Alex Krizhevsky"
+    ]
+  },
+  "history-110": {
+    "right": "MNIST",
+    "wrong": [
+      "CIFAR-10",
+      "SVHN",
+      "USPS"
+    ]
+  },
+  "history-111": {
+    "right": "Adrien-Marie Legendre",
+    "wrong": [
+      "Pierre-Simon Laplace",
+      "Carl Friedrich Gauss",
+      "Augustin-Louis Cauchy"
+    ]
+  },
+  "history-112": {
+    "right": "Bayes' theorem",
+    "wrong": [
+      "Gauss-Markov theorem",
+      "Slutsky's theorem",
+      "Rao-Blackwell theorem"
+    ]
+  },
+  "history-113": {
+    "right": "False: the chains date from 1906; the poem study came in 1913",
+    "wrong": [
+      "True: the chains first appear in his 1913 study of the poem",
+      "False: the poem study was Shannon's, in 1948, not Markov's",
+      "True: the poem study of 1906 was his first paper on the chains"
+    ]
+  },
+  "history-114": {
+    "right": "SNARC",
+    "wrong": [
+      "ENIAC",
+      "ADALINE",
+      "Mark I Perceptron"
+    ]
+  },
+  "history-115": {
+    "right": "Frank Rosenblatt",
+    "wrong": [
+      "Marvin Minsky",
+      "Bernard Widrow",
+      "John von Neumann"
+    ]
+  },
+  "history-116": {
+    "right": "Backpropagation",
+    "wrong": [
+      "Stochastic gradient descent",
+      "Dropout",
+      "Batch normalization"
+    ]
+  },
+  "history-117": {
+    "right": "The 1990s",
+    "wrong": [
+      "The 1970s",
+      "The 1980s",
+      "The 2000s"
+    ]
+  },
+  "history-118": {
+    "right": "Support vector machines",
+    "wrong": [
+      "Random forests",
+      "Gradient boosting",
+      "AdaBoost"
+    ]
+  },
+  "history-119": {
+    "right": "Deep Blue",
+    "wrong": [
+      "Deep Thought",
+      "AlphaZero",
+      "Stockfish"
+    ]
+  },
+  "history-120": {
+    "right": "Sepp Hochreiter and Jürgen Schmidhuber",
+    "wrong": [
+      "Kyunghyun Cho and Yoshua Bengio",
+      "David Rumelhart and Geoffrey Hinton",
+      "Jeffrey Elman and Michael Jordan"
+    ]
+  },
+  "history-121": {
+    "right": "2002",
+    "wrong": [
+      "1997",
+      "2007",
+      "2015"
+    ]
+  },
+  "history-122": {
+    "right": "Fei-Fei Li",
+    "wrong": [
+      "Andrew Ng",
+      "Alex Krizhevsky",
+      "Yann LeCun"
+    ]
+  },
+  "history-123": {
+    "right": "AlphaGo",
+    "wrong": [
+      "AlphaZero",
+      "Deep Blue",
+      "Crazy Stone"
+    ]
+  },
+  "history-124": {
+    "right": "Geoffrey Hinton, Yann LeCun and Yoshua Bengio",
+    "wrong": [
+      "Andrew Ng, Fei-Fei Li and Demis Hassabis",
+      "Ian Goodfellow, Ilya Sutskever and Andrej Karpathy",
+      "Jürgen Schmidhuber, Sepp Hochreiter and Alex Graves"
+    ]
+  },
+  "history-125": {
+    "right": "1951, in a report by Fix and Hodges",
+    "wrong": [
+      "1967, in a paper by Cover and Hart",
+      "1936, in a paper by Ronald Fisher",
+      "1957, in a report by Frank Rosenblatt"
+    ]
+  },
+  "history-126": {
+    "right": "1950",
+    "wrong": [
+      "1936",
+      "1943",
+      "1956"
+    ]
+  },
+  "history-127": {
+    "right": "Geoffrey Hinton",
+    "wrong": [
+      "Yann LeCun",
+      "Andrew Ng",
+      "Jürgen Schmidhuber"
+    ]
+  },
+  "history-128": {
+    "right": "2015",
+    "wrong": [
+      "2011",
+      "2013",
+      "2017"
+    ]
+  },
+  "history-129": {
+    "right": "François Chollet",
+    "wrong": [
+      "Soumith Chintala",
+      "Jeff Dean",
+      "Yangqing Jia"
+    ]
+  },
+  "history-130": {
+    "right": "Facebook",
+    "wrong": [
+      "Google",
+      "Microsoft",
+      "NVIDIA"
+    ]
+  },
+  "history-131": {
+    "right": "Yes: by two statisticians at the University of Auckland",
+    "wrong": [
+      "Yes: by a committee of the American Statistical Association",
+      "No: by computer scientists at Bell Labs, as a successor to S",
+      "No: by physicists at CERN, to process collider data"
+    ]
+  },
+  "history-132": {
+    "right": "Ross Ihaka and Robert Gentleman",
+    "wrong": [
+      "John Chambers and Rick Becker",
+      "Guido van Rossum and Travis Oliphant",
+      "Hadley Wickham and Yihui Xie"
+    ]
+  },
+  "history-133": {
+    "right": "Q-learning",
+    "wrong": [
+      "Temporal-difference learning",
+      "Policy gradients",
+      "Monte Carlo tree search"
+    ]
+  },
+  "history-134": {
+    "right": "Yann LeCun",
+    "wrong": [
+      "Geoffrey Hinton",
+      "Alex Krizhevsky",
+      "Andrew Ng"
+    ]
+  },
+  "history-136": {
+    "right": "Yes: Richard Price presented it two years later, in 1763",
+    "wrong": [
+      "Yes: Laplace found it among his papers and published it in 1812",
+      "No: Bayes read it to the Royal Society himself in 1755",
+      "No: it appeared in his 1736 book defending Newton's calculus"
+    ]
+  },
+  "history-137": {
+    "right": "A cake",
+    "wrong": [
+      "An onion",
+      "A pyramid",
+      "An iceberg"
+    ]
+  },
+  "history-138": {
+    "right": "Theano",
+    "wrong": [
+      "Caffe",
+      "Torch",
+      "Chainer"
+    ]
+  },
+  "history-139": {
+    "right": "CUDA and C++",
+    "wrong": [
+      "Lua and Torch7",
+      "MATLAB and C",
+      "Python and Theano"
+    ]
+  },
+  "history-140": {
+    "right": "4-1 to AlphaGo",
+    "wrong": [
+      "5-0 to AlphaGo",
+      "3-2 to AlphaGo",
+      "4-1 to Lee Sedol"
+    ]
+  },
+  "history-141": {
+    "right": "Geoffrey Hinton",
+    "wrong": [
+      "Yoshua Bengio",
+      "Andrew Ng",
+      "Michael Jordan"
+    ]
+  },
+  "history-142": {
+    "right": "512",
+    "wrong": [
+      "256",
+      "768",
+      "2048"
+    ]
+  },
+  "history-143": {
+    "right": "Tensor Processing Units (TPUs)",
+    "wrong": [
+      "Field-programmable gate arrays (FPGAs)",
+      "Quantum processing units (QPUs)",
+      "Digital signal processors (DSPs)"
+    ]
+  },
+  "genai-1": {
+    "right": "How the next token is sampled",
+    "wrong": [
+      "How many tokens fit in one prompt",
+      "How fast the weights change in fine-tuning",
+      "How many reasoning steps the model takes"
+    ]
+  },
+  "genai-2": {
+    "right": "When the model lacks facts that change or are private",
+    "wrong": [
+      "When the model must adopt a fixed tone or a strict output format",
+      "When the model needs lower latency on every request",
+      "When the model must run without any external data store"
+    ]
+  },
+  "genai-3": {
+    "right": "Small chunks are precise but lose context; large ones blur the match",
+    "wrong": [
+      "Small chunks keep context but match loosely; large ones match precisely",
+      "Small chunks suit long documents; large ones suit short documents",
+      "Small chunks need no overlap; large ones must overlap by half"
+    ]
+  },
+  "genai-4": {
+    "right": "Embeddings match paraphrase; keywords match rare exact strings",
+    "wrong": [
+      "Embeddings match exact strings; keywords match paraphrase",
+      "Embeddings only work in English; keywords cover other languages",
+      "Embeddings cannot rank results; keywords supply the ordering"
+    ]
+  },
+  "genai-5": {
+    "right": "Score retrieval and generation separately",
+    "wrong": [
+      "Score only the fluency of the final answer",
+      "Score the index by how many documents it holds",
+      "Score the model's perplexity on the retrieved documents"
+    ]
+  },
+  "genai-6": {
+    "right": "Grounding answers in retrieved sources and tool results",
+    "wrong": [
+      "Instructing the model firmly not to make anything up",
+      "Raising the temperature so the model explores more answers",
+      "Lengthening the system prompt with a list of banned topics"
+    ]
+  },
+  "genai-7": {
+    "right": "Tokens cost money and latency, and mid-prompt details get missed",
+    "wrong": [
+      "Models with large windows cannot call tools or use retrieval",
+      "Long prompts make the model forget what it learned in training",
+      "Providers silently truncate any prompt beyond a few thousand tokens"
+    ]
+  },
+  "genai-8": {
+    "right": "System: durable rules. User: the request. Tools: schemas it can call",
+    "wrong": [
+      "System: the request. User: durable rules. Tools: code the model runs",
+      "System: model weights. User: training data. Tools: fine-tuning jobs",
+      "System: hidden reasoning. User: the request. Tools: stored memories"
+    ]
+  },
+  "genai-9": {
+    "right": "Attention links any two tokens directly and trains in parallel",
+    "wrong": [
+      "Transformers need far less training data than RNNs",
+      "Attention costs less than recurrence as sequences get longer",
+      "Transformers have no fixed context limit, unlike RNNs"
+    ]
+  },
+  "genai-10": {
+    "right": "BERT is a bidirectional encoder; GPT is a left-to-right decoder",
+    "wrong": [
+      "BERT is a left-to-right decoder; GPT is a bidirectional encoder",
+      "BERT is trained on images and text; GPT is trained on text only",
+      "BERT predicts the next token; GPT fills in masked tokens"
+    ]
+  },
+  "genai-11": {
+    "right": "When the steps are known ahead of time",
+    "wrong": [
+      "When the next step depends on intermediate results",
+      "When the task needs more than one tool",
+      "When the model has no access to the internet"
+    ]
+  },
+  "genai-12": {
+    "right": "A fixed-length vector placed so that similar meanings are close",
+    "wrong": [
+      "A token id that indexes a word in the model's vocabulary",
+      "A compressed copy of a document that can be decoded back to text",
+      "A probability distribution over the next token"
+    ]
+  },
+  "genai-13": {
+    "right": "When the pattern is easier to show than to describe",
+    "wrong": [
+      "When the model's weights need updating for a new domain",
+      "When the prompt has to stay as short and cheap as possible",
+      "When the answer must be the same on every call"
+    ]
+  },
+  "genai-14": {
+    "right": "Its behaviour, steered toward what human raters prefer",
+    "wrong": [
+      "Its knowledge, by adding facts published after training",
+      "Its context window, which grows with each round of feedback",
+      "Its tokenizer, retrained on text written by human raters"
+    ]
+  },
+  "genai-15": {
+    "right": "It repeatedly merges the most frequent adjacent pair",
+    "wrong": [
+      "It splits text on whitespace and keeps the most common words",
+      "It maps every character to one token, with no merging at all",
+      "It hashes each word into one of a fixed number of buckets"
+    ]
+  },
+  "genai-16": {
+    "right": "Saved attention keys and values per request; they fill GPU memory",
+    "wrong": [
+      "Saved key-value pairs of prompts and replies; they fill the database",
+      "Saved embeddings of retrieved documents; they fill the index",
+      "Saved model weights per request; they fill the disk"
+    ]
+  },
+  "genai-17": {
+    "right": "Preference fine-tuning with no separate reward model",
+    "wrong": [
+      "Prompt compression that drops the least useful tokens",
+      "Preference fine-tuning with a reward model and PPO",
+      "Distillation of a large policy into a smaller one"
+    ]
+  },
+  "genai-18": {
+    "right": "Fine-tuning that freezes the weights and learns a low-rank update",
+    "wrong": [
+      "Fine-tuning that updates every weight at a low learning rate",
+      "Quantization that stores each weight at a lower precision",
+      "Retrieval that adds matching documents to the prompt"
+    ]
+  },
+  "genai-19": {
+    "right": "A small model drafts tokens and the large model verifies them",
+    "wrong": [
+      "The model generates several answers and a judge picks the best",
+      "The model predicts the user's next question and caches the answer",
+      "A large model drafts tokens and a small model corrects them"
+    ]
+  },
+  "genai-20": {
+    "right": "Using a strong model to grade other models' outputs",
+    "wrong": [
+      "Using a model to decide which tool an agent should call",
+      "Using human raters to grade a model's outputs",
+      "Using a classifier to block unsafe prompts before they run"
+    ]
+  },
+  "genai-21": {
+    "right": "Asking the model to write out its reasoning before the answer",
+    "wrong": [
+      "Feeding one model's answer into another model as its prompt",
+      "Giving the model a few solved examples of the output format",
+      "Letting the model call tools in a loop until the task is done"
+    ]
+  },
+  "genai-22": {
+    "right": "Model size and training tokens should grow in equal proportion",
+    "wrong": [
+      "Model size should grow much faster than the training tokens",
+      "Model size should stay fixed while training tokens grow",
+      "Model size and learning rate should grow in equal proportion"
+    ]
+  },
+  "genai-23": {
+    "right": "A router sends each token to a few of many expert sub-networks",
+    "wrong": [
+      "Several expert models each answer and their outputs are averaged",
+      "A small model drafts and a large one checks the draft",
+      "One fine-tuned model per task, chosen by a keyword in the prompt"
+    ]
+  },
+  "genai-24": {
+    "right": "Exact attention computed in tiles, never storing the full matrix",
+    "wrong": [
+      "Approximate attention that only looks at a window of nearby tokens",
+      "Exact attention with keys and values shared across groups of heads",
+      "Attention results cached so earlier tokens are not recomputed"
+    ]
+  },
+  "genai-25": {
+    "right": "Groups of query heads share one key head and one value head",
+    "wrong": [
+      "Queries are batched together so they share one forward pass",
+      "Each head attends only to a fixed group of nearby tokens",
+      "All heads share a single query projection but keep their own keys"
+    ]
+  },
+  "genai-26": {
+    "right": "N-gram overlap metrics: BLEU leans on precision, ROUGE on recall",
+    "wrong": [
+      "N-gram overlap metrics: BLEU leans on recall, ROUGE on precision",
+      "Embedding similarity metrics: BLEU for code, ROUGE for prose",
+      "Human rating scales: BLEU for fluency, ROUGE for faithfulness"
+    ]
   }
 }

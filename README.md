@@ -65,12 +65,11 @@ And around the deck:
 - **[All questions and answers in Markdown](interview-questions/)**, one file
   per category, if you would rather read or search than flip cards.
 - **[Quizzes](https://www.datasciencetrivia.com/quiz)**: ten cards on one
-  topic, scored, with a result you can share. The
-  [machine learning](https://www.datasciencetrivia.com/quiz/machine-learning),
-  [deep learning](https://www.datasciencetrivia.com/quiz/deep-learning),
-  [statistics](https://www.datasciencetrivia.com/quiz/statistics) and
-  [data science](https://www.datasciencetrivia.com/quiz/data-science) quizzes
-  are multiple choice.
+  topic, scored, with a result you can share. All seven are multiple choice,
+  from [machine learning](https://www.datasciencetrivia.com/quiz/machine-learning)
+  and [statistics](https://www.datasciencetrivia.com/quiz/statistics) to
+  [generative AI](https://www.datasciencetrivia.com/quiz/generative-ai) and
+  [AI history](https://www.datasciencetrivia.com/quiz/ai-history).
 - **[The history of AI](https://www.datasciencetrivia.com/ai-history)** as a
   timeline, each milestone with a card to test yourself.
 - **[Free calculators](https://www.datasciencetrivia.com/tools)** that show

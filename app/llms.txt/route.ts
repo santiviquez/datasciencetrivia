@@ -1,6 +1,6 @@
 import { SITE } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
-import { QUIZZES, QUIZ_SLUGS, quizFacts } from "@/lib/quiz";
+import { ALL_MULTIPLE_CHOICE, QUIZZES, QUIZ_CARD_COUNT, QUIZ_SLUGS, quizFacts } from "@/lib/quiz";
 import {
   CATEGORIES,
   CATEGORY_KEYS,
@@ -28,7 +28,7 @@ export function GET() {
     `All questions, grouped by topic: ${SITE.url}/questions`,
     `Who made it and how it works: ${SITE.url}/about`,
     `Timeline of the history of AI: ${SITE.url}/ai-history`,
-    `Free quizzes: ${SITE.url}/quiz`,
+    `Free quizzes${ALL_MULTIPLE_CHOICE ? `, all multiple choice, ${QUIZ_CARD_COUNT} questions in total` : ""}: ${SITE.url}/quiz`,
     ...QUIZ_SLUGS.map((s) => `- ${QUIZZES[s].name}: ${SITE.url}/quiz/${s} (${quizFacts(s)} ${QUIZZES[s].blurb})`),
     `Free calculators: ${SITE.url}/tools`,
     ...TOOLS.map((t) => `- ${t.name}: ${SITE.url}/tools/${t.slug} (${t.blurb})`),

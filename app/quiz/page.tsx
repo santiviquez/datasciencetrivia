@@ -3,10 +3,14 @@ import type { Metadata } from "next";
 import Author from "@/components/Author";
 import { absoluteUrl } from "@/lib/site";
 import { CATEGORIES } from "@/lib/questions";
-import { QUESTIONS_PER_QUIZ, QUIZZES, QUIZ_SLUGS, quizSize } from "@/lib/quiz";
+import { ALL_MULTIPLE_CHOICE, QUESTIONS_PER_QUIZ, QUIZZES, QUIZ_CARD_COUNT, QUIZ_SLUGS, quizSize } from "@/lib/quiz";
 
-const TITLE = "Free Data Science, Machine Learning and AI Quizzes with Answers";
-const DESCRIPTION = `Free quizzes to test your knowledge of machine learning, data science, deep learning, statistics, LLMs and the history of AI. ${QUESTIONS_PER_QUIZ} questions a round, with answers and a score. No sign-up.`;
+const TITLE = ALL_MULTIPLE_CHOICE
+  ? `Free Data Science and AI Quizzes: ${QUIZ_CARD_COUNT} Multiple-Choice Questions`
+  : "Free Data Science, Machine Learning and AI Quizzes with Answers";
+const DESCRIPTION = ALL_MULTIPLE_CHOICE
+  ? `Free multiple-choice quizzes on machine learning, data science, deep learning, statistics, LLMs and the history of AI. ${QUIZ_CARD_COUNT} questions, ${QUESTIONS_PER_QUIZ} a round, each answer explained, with a score. No sign-up.`
+  : `Free quizzes to test your knowledge of machine learning, data science, deep learning, statistics, LLMs and the history of AI. ${QUESTIONS_PER_QUIZ} questions a round, with answers and a score. No sign-up.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -41,7 +45,8 @@ export default function QuizIndexPage() {
 
           <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl">Data science and AI quizzes</h1>
           <p className="mt-4 max-w-xl leading-relaxed">
-            {QUESTIONS_PER_QUIZ} questions a round, answers included, score at the end. Free,{" "}
+            {QUESTIONS_PER_QUIZ} {ALL_MULTIPLE_CHOICE ? "multiple-choice questions" : "questions"} a round,{" "}
+            {ALL_MULTIPLE_CHOICE ? "each answer explained" : "answers included"}, score at the end. Free,{" "}
             <span className="whitespace-nowrap">no sign-up</span>.
           </p>
 
