@@ -38,9 +38,9 @@ Bayes' theorem, which Laplace had found independently in 1774 and set out here a
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/in-1812-laplace-published-theorie-analytique-des-probabilites-in-which-he-defines-a)
 
-### Andrey Markov first described the techniques he used to analyse a poem, and these techniques later became known as Markov chains. True or false?
+### Markov chains were first described in Andrey Markov's analysis of a poem. True or false?
 
-False as stated. Markov introduced the chains in a 1906 paper on the law of large numbers for dependent variables. His 1913 study of vowel and consonant sequences in the first 20,000 letters of Pushkin's Eugene Onegin was their first application to real data, not their origin.
+False. Markov introduced the chains in a 1906 paper on the law of large numbers for dependent variables. His 1913 study of vowel and consonant sequences in the first 20,000 letters of Pushkin's Eugene Onegin was their first application to real data, not their origin.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/andrey-markov-first-describes-techniques-he-used-to-analyse-a-poem-later-this-techniques)
 
@@ -54,7 +54,7 @@ From Turing's test in 1950 and the first neural network machine a year later, th
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-turing-test-created)
 
-### When was the nearest neighbor algorithm created?
+### When was the nearest neighbor algorithm first described?
 
 1951: Evelyn Fix and Joseph Hodges introduced nearest neighbor classification in a US Air Force report. The often-quoted 1967 is Thomas Cover and Peter Hart's paper proving that 1-NN's error is at most twice the Bayes error.
 
@@ -82,7 +82,7 @@ Backpropagation — reverse-mode automatic differentiation, which gets the gradi
 
 ### Who is known as the founding father of convolutional nets?
 
-Yann LeCun, who at AT&T Bell Labs in 1989 first trained convolutional networks end to end with backpropagation (later LeNet). The architecture builds on Kunihiko Fukushima's 1980 neocognitron.
+Yann LeCun, who at AT&T Bell Labs in 1989 trained convolutional networks end to end with backpropagation to read handwritten zip codes (later LeNet). The architecture builds on Kunihiko Fukushima's 1980 neocognitron.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/who-is-known-of-the-founding-father-of-convolutional-nets)
 
@@ -130,7 +130,7 @@ Sepp Hochreiter and Jürgen Schmidhuber in 1997.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/who-invented-the-lstm-architecture-in-deep-learning)
 
-### What was the name of the first computer to beat a reigning world chess champion?
+### What was the name of the first computer to beat a reigning world chess champion under tournament time controls?
 
 Deep Blue, built by IBM. It won a game against Garry Kasparov in 1996 but lost that match, then won the 1997 rematch 3½-2½.
 
@@ -148,7 +148,7 @@ MNIST dataset.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/when-was-torch-released)
 
-### Who coined the term deep learning in 2006?
+### Who is usually credited with coining the term deep learning in 2006?
 
 Geoffrey Hinton is usually credited: his 2006 deep belief net paper with Osindero and Teh made the term popular. Strictly, he didn't coin it. Rina Dechter used "deep learning" in 1986, and Igor Aizenberg and colleagues applied it to neural networks in 2000.
 
@@ -200,7 +200,7 @@ Facebook.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/pytorch-was-primarily-developed-by-which-company)
 
-### What is the name of the computer program that first beat a professional Go player without a handicap?
+### What is the name of the computer program that first beat a professional Go player on a full-size board without a handicap?
 
 AlphaGo, by Google DeepMind. It beat European champion Fan Hui 5-0 in October 2015, the first win by a computer over a professional on a full 19 × 19 board without handicap.
 
@@ -212,7 +212,7 @@ AlphaGo, by Google DeepMind. It beat European champion Fan Hui 5-0 in October 20
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-final-score-of-the-2016-match-between-google-deepminds-alphago-and-go)
 
-### In 2016 Google’s AlphaGo won four out of five games of Go against Lee Sedol, a professional Go player from South Korea (9 dan rank). What hardware powered the AlphaGo software to victory?
+### What hardware ran AlphaGo's neural networks in its 2016 match against Lee Sedol?
 
 Tensor Processing Unit (TPU).
 

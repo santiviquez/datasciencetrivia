@@ -2122,15 +2122,15 @@
   {
     "id": "history-113",
     "category": "history",
-    "question": "Andrey Markov first described the techniques he used to analyse a poem, and these techniques later became known as Markov chains. True or false?",
-    "answer": "False as stated. Markov introduced the chains in a 1906 paper on the law of large numbers for dependent variables. His 1913 study of vowel and consonant sequences in the first 20,000 letters of Pushkin's Eugene Onegin was their first application to real data, not their origin.",
+    "question": "Markov chains were first described in Andrey Markov's analysis of a poem. True or false?",
+    "answer": "False. Markov introduced the chains in a 1906 paper on the law of large numbers for dependent variables. His 1913 study of vowel and consonant sequences in the first 20,000 letters of Pushkin's Eugene Onegin was their first application to real data, not their origin.",
     "noindex": true,
     "explanation": [
-      "False as stated, though it is a popular telling. Markov introduced his chains in a purely mathematical paper in 1906. In 1913 he applied them to Alexander Pushkin's verse novel Eugene Onegin, the first use of a Markov chain on real data. A Markov chain is a sequence of random states in which the next depends only on the current one.",
+      "False, though it is a popular telling. Markov introduced his chains in a purely mathematical paper in 1906. In 1913 he applied them to Alexander Pushkin's verse novel Eugene Onegin, the first use of a Markov chain on real data. A Markov chain is a sequence of random states in which the next depends only on the current one.",
       "He presented the study to the Imperial Academy of Sciences in St. Petersburg on 23 January 1913 (Julian calendar). He labeled the first 20,000 letters as vowels or consonants and counted which followed which. Vowels were 43.2% of the letters, yet after a vowel the chance of another vowel was only about 0.128, while after a consonant the chance of a vowel was about 0.663. The letters were not independent, and a two-state chain captured the alternation.",
       "The 1906 paper answered Pavel Nekrasov, who claimed the law of large numbers requires independence. The idea later fed Claude Shannon's 1948 models of English, n-gram language models and hidden Markov models."
     ],
-    "updated": "2026-10-14",
+    "updated": "2026-12-11",
     "slug": "andrey-markov-first-describes-techniques-he-used-to-analyse-a-poem-later-this-techniques"
   },
   {
@@ -2203,14 +2203,14 @@
   {
     "id": "history-119",
     "category": "history",
-    "question": "What was the name of the first computer to beat a reigning world chess champion?",
+    "question": "What was the name of the first computer to beat a reigning world chess champion under tournament time controls?",
     "answer": "Deep Blue, built by IBM. It won a game against Garry Kasparov in 1996 but lost that match, then won the 1997 rematch 3½-2½.",
     "explanation": [
       "Deep Blue, IBM's chess computer, was the first to beat a reigning world champion, Garry Kasparov, under standard tournament time controls. It won a game in 1996 but lost that match, then won the 1997 rematch.",
       "In Philadelphia on 10 February 1996, Deep Blue won game 1, but Kasparov answered with three wins and two draws to take the match 4 to 2. An upgraded machine, nicknamed Deeper Blue, met him in New York in May 1997. Kasparov won game 1, Deep Blue game 2, games 3 to 5 were drawn, and on 11 May Kasparov resigned game 6 after 19 moves, losing 3½ to 2½. The 1997 machine paired a 30-node RS/6000 SP computer with 480 custom chess chips, searching about 200 million positions per second.",
       "Deep Blue grew out of Feng-hsiung Hsu's ChipTest and Deep Thought projects at Carnegie Mellon, and Hsu and Murray Campbell led the IBM team. It relied on brute-force search and a hand-crafted evaluation function, not learning, the usual contrast with AlphaGo."
     ],
-    "updated": "2026-10-15",
+    "updated": "2026-12-11",
     "slug": "what-was-the-name-of-the-first-computer-that-beat-against-the-the-world-champion-at-chess"
   },
   {
@@ -2255,14 +2255,14 @@
   {
     "id": "history-123",
     "category": "history",
-    "question": "What is the name of the computer program that first beat a professional Go player without a handicap?",
+    "question": "What is the name of the computer program that first beat a professional Go player on a full-size board without a handicap?",
     "answer": "AlphaGo, by Google DeepMind. It beat European champion Fan Hui 5-0 in October 2015, the first win by a computer over a professional on a full 19 × 19 board without handicap.",
     "explanation": [
       "AlphaGo, a program built by Google DeepMind. In October 2015 it beat Fan Hui, the reigning European champion and a 2-dan professional, 5 games to 0 in London. It was the first time a computer had beaten a professional Go player in an even game, with no handicap stones, on the full 19 × 19 board.",
       "DeepMind announced the result on 27 January 2016 with a Nature paper, \"Mastering the game of Go with deep neural networks and tree search\". Go had resisted the brute-force search that beat chess, with about 250 legal moves per turn against roughly 35. Earlier programs beat professionals only with a head start: Crazy Stone beat the 9-dan Ishida Yoshio in 2013 with four handicap stones.",
       "AlphaGo paired Monte Carlo tree search with two networks: a policy network that proposes moves, trained on 30 million positions from expert games, and a value network that judges positions, trained on self-play games. The better-known 4 to 1 win over Lee Sedol, a 9-dan, came later, in March 2016."
     ],
-    "updated": "2026-10-15",
+    "updated": "2026-12-11",
     "slug": "what-is-the-name-of-the-computer-that-beat-a-professional-player-at-go"
   },
   {
@@ -2283,14 +2283,14 @@
   {
     "id": "history-125",
     "category": "history",
-    "question": "When was the nearest neighbor algorithm created?",
+    "question": "When was the nearest neighbor algorithm first described?",
     "answer": "1951: Evelyn Fix and Joseph Hodges introduced nearest neighbor classification in a US Air Force report. The often-quoted 1967 is Thomas Cover and Peter Hart's paper proving that 1-NN's error is at most twice the Bayes error.",
     "explanation": [
       "The nearest neighbor rule dates to 1951, not 1967. Evelyn Fix and Joseph Hodges, statisticians at the University of California, Berkeley, introduced it in a February 1951 technical report for the US Air Force School of Aviation Medicine, \"Discriminatory Analysis. Nonparametric Discrimination: Consistency Properties\". The rule classifies a new point by the labels of the training points closest to it.",
       "Fix and Hodges proposed the k-nearest neighbor rule and proved it consistent: as the sample grows, with k growing too but more slowly, its error approaches the best achievable. The report went unpublished until International Statistical Review reprinted it in 1989. The 1967 date comes from Thomas Cover and Peter Hart's paper \"Nearest neighbor pattern classification\" in IEEE Transactions on Information Theory.",
       "Their result is a classic interview question: with unlimited data, the 1-nearest neighbor error R satisfies R* ≤ R ≤ 2R*(1 − R*) for two classes, where R* is the Bayes error. If the best possible classifier errs 5% of the time, 1-NN errs at most 9.5%."
     ],
-    "updated": "2026-10-15",
+    "updated": "2026-12-11",
     "slug": "when-was-the-nearest-neighbor-algorithm-was-created"
   },
   {
@@ -2309,14 +2309,14 @@
   {
     "id": "history-127",
     "category": "history",
-    "question": "Who coined the term deep learning in 2006?",
+    "question": "Who is usually credited with coining the term deep learning in 2006?",
     "answer": "Geoffrey Hinton is usually credited: his 2006 deep belief net paper with Osindero and Teh made the term popular. Strictly, he didn't coin it. Rina Dechter used \"deep learning\" in 1986, and Igor Aizenberg and colleagues applied it to neural networks in 2000.",
     "explanation": [
       "Geoffrey Hinton is the usual answer, but \"popularized\" is more accurate than \"coined\". In 2006 Hinton, Simon Osindero and Yee-Whye Teh published \"A fast learning algorithm for deep belief nets\" in Neural Computation, the paper usually credited with making \"deep learning\" the name for training neural networks with many layers.",
       "The phrase itself is older. Rina Dechter used \"deep learning\" in a 1986 AAAI paper on constraint satisfaction, which was not about neural networks. Igor Aizenberg and colleagues applied it to neural networks in a 2000 book on multi-valued and universal binary neurons. Hinton himself has said that the term's current popularity started with the 2006 paper.",
       "What was new in 2006 was a method: pretrain a deep network one layer at a time as a stack of restricted Boltzmann machines, then fine-tune it. That made many-layer networks trainable when many researchers had given up on them. Hinton later shared the 2018 Turing Award with Yoshua Bengio and Yann LeCun."
     ],
-    "updated": "2026-10-12",
+    "updated": "2026-12-11",
     "slug": "how-coined-the-term-deep-learning-in-2006"
   },
   {
@@ -2402,13 +2402,13 @@
     "id": "history-134",
     "category": "history",
     "question": "Who is known as the founding father of convolutional nets?",
-    "answer": "Yann LeCun, who at AT&T Bell Labs in 1989 first trained convolutional networks end to end with backpropagation (later LeNet). The architecture builds on Kunihiko Fukushima's 1980 neocognitron.",
+    "answer": "Yann LeCun, who at AT&T Bell Labs in 1989 trained convolutional networks end to end with backpropagation to read handwritten zip codes (later LeNet). The architecture builds on Kunihiko Fukushima's 1980 neocognitron.",
     "explanation": [
       "Yann LeCun is usually called the founding father of convolutional networks (CNNs). In 1989, at AT&T Bell Labs, he and colleagues trained a convolutional network end to end with backpropagation and put it to real work reading handwritten zip codes. A CNN applies small learned filters, shared across positions, over an image.",
       "The architecture is older. Kunihiko Fukushima's neocognitron, published in Biological Cybernetics in 1980 and modeled on Hubel and Wiesel's simple and complex cells, already stacked feature-detecting S-cell layers and shift-tolerant C-cell layers, the ancestors of convolution and pooling, but it learned by unsupervised self-organization, not backpropagation. LeCun's 1989 network read 16 × 16 digit images: thanks to weight sharing, its 64,660 connections needed only 9,760 free parameters, and it reached 5% test error after training on 7,291 digits.",
       "So the precise answer credits Fukushima for the design and LeCun for making it trainable and practical, leading to LeNet-5 in 1998. Interviewers often ask what weight sharing buys: far fewer parameters, and the same detector applied at every position."
     ],
-    "updated": "2026-10-15",
+    "updated": "2026-12-11",
     "slug": "who-is-known-of-the-founding-father-of-convolutional-nets"
   },
   {
@@ -2514,7 +2514,7 @@
   {
     "id": "history-143",
     "category": "history",
-    "question": "In 2016 Google’s AlphaGo won four out of five games of Go against Lee Sedol, a professional Go player from South Korea (9 dan rank). What hardware powered the AlphaGo software to victory?",
+    "question": "What hardware ran AlphaGo's neural networks in its 2016 match against Lee Sedol?",
     "answer": "Tensor Processing Unit (TPU).",
     "noindex": true,
     "explanation": [
@@ -2522,7 +2522,7 @@
       "The first-generation TPU is an application-specific integrated circuit (ASIC) built for inference: it runs networks that are already trained, using a matrix unit of 65,536 8-bit multiply-accumulate cells. Google said TPUs had been in its data centers for more than a year. The AlphaGo that beat Fan Hui in October 2015 had run on 1,202 CPUs and 176 GPUs; DeepMind's 2017 AlphaGo Zero paper says the Lee Sedol version used 48 TPUs.",
       "A typical follow-up is how a TPU differs from a GPU: it trades general-purpose flexibility for fast, power-efficient matrix multiplication. The first TPU could not train networks; TPU v2, announced in 2017, could."
     ],
-    "updated": "2026-10-13",
+    "updated": "2026-12-11",
     "proposedBy": "@kierisi",
     "slug": "in-2016-googles-alphago-won-four-out-of-five-games-of-go-against-lee-sedol-a-professional"
   },

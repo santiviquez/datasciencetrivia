@@ -1516,7 +1516,7 @@
     ]
   },
   "history-113": {
-    "right": "False: the chains date from 1906; the poem study came in 1913",
+    "right": "False: the chains date from a 1906 paper, before the poem study",
     "wrong": [
       "True: the chains first appear in his 1913 study of the poem",
       "False: the poem study was Shannon's, in 1948, not Markov's",
@@ -1542,9 +1542,9 @@
   "history-116": {
     "right": "Backpropagation",
     "wrong": [
-      "Stochastic gradient descent",
-      "Dropout",
-      "Batch normalization"
+      "Gradient descent",
+      "Symbolic differentiation",
+      "Momentum"
     ]
   },
   "history-117": {
@@ -1558,8 +1558,8 @@
   "history-118": {
     "right": "Support vector machines",
     "wrong": [
-      "Random forests",
-      "Gradient boosting",
+      "Relevance vector machines",
+      "Gaussian processes",
       "AdaBoost"
     ]
   },
@@ -1568,7 +1568,7 @@
     "wrong": [
       "Deep Thought",
       "AlphaZero",
-      "Stockfish"
+      "Belle"
     ]
   },
   "history-120": {
@@ -1606,7 +1606,7 @@
   "history-124": {
     "right": "Geoffrey Hinton, Yann LeCun and Yoshua Bengio",
     "wrong": [
-      "Andrew Ng, Fei-Fei Li and Demis Hassabis",
+      "Geoffrey Hinton, Andrew Ng and Demis Hassabis",
       "Ian Goodfellow, Ilya Sutskever and Andrej Karpathy",
       "Jürgen Schmidhuber, Sepp Hochreiter and Alex Graves"
     ]
@@ -1630,7 +1630,7 @@
   "history-127": {
     "right": "Geoffrey Hinton",
     "wrong": [
-      "Yann LeCun",
+      "Arthur Samuel",
       "Andrew Ng",
       "Jürgen Schmidhuber"
     ]
@@ -1640,7 +1640,7 @@
     "wrong": [
       "2011",
       "2013",
-      "2017"
+      "2016"
     ]
   },
   "history-129": {
@@ -1678,7 +1678,7 @@
   "history-133": {
     "right": "Q-learning",
     "wrong": [
-      "Temporal-difference learning",
+      "SARSA",
       "Policy gradients",
       "Monte Carlo tree search"
     ]
@@ -1694,7 +1694,7 @@
   "history-136": {
     "right": "Yes: Richard Price presented it two years later, in 1763",
     "wrong": [
-      "Yes: Laplace found it among his papers and published it in 1812",
+      "Yes: Abraham de Moivre found it and had it printed in 1770",
       "No: Bayes read it to the Royal Society himself in 1755",
       "No: it appeared in his 1736 book defending Newton's calculus"
     ]
@@ -1751,7 +1751,7 @@
     "right": "Tensor Processing Units (TPUs)",
     "wrong": [
       "Field-programmable gate arrays (FPGAs)",
-      "Quantum processing units (QPUs)",
+      "Intelligence processing units (IPUs)",
       "Digital signal processors (DSPs)"
     ]
   },
@@ -1790,8 +1790,8 @@
   "genai-5": {
     "right": "Score retrieval and generation separately",
     "wrong": [
-      "Score only the fluency of the final answer",
-      "Score the index by how many documents it holds",
+      "Score the final answer for fluency and length",
+      "Score retrieval alone and assume the answer follows from it",
       "Score the model's perplexity on the retrieved documents"
     ]
   },
@@ -1806,7 +1806,7 @@
   "genai-7": {
     "right": "Tokens cost money and latency, and mid-prompt details get missed",
     "wrong": [
-      "Models with large windows cannot call tools or use retrieval",
+      "Long prompts are billed at the higher output-token rate",
       "Long prompts make the model forget what it learned in training",
       "Providers silently truncate any prompt beyond a few thousand tokens"
     ]
@@ -1814,8 +1814,8 @@
   "genai-8": {
     "right": "System: durable rules. User: the request. Tools: schemas it can call",
     "wrong": [
-      "System: the request. User: durable rules. Tools: code the model runs",
-      "System: model weights. User: training data. Tools: fine-tuning jobs",
+      "System: the request. User: durable rules. Tools: schemas it can call",
+      "System: durable rules. User: the request. Tools: code the model runs",
       "System: hidden reasoning. User: the request. Tools: stored memories"
     ]
   },
@@ -1831,7 +1831,7 @@
     "right": "BERT is a bidirectional encoder; GPT is a left-to-right decoder",
     "wrong": [
       "BERT is a left-to-right decoder; GPT is a bidirectional encoder",
-      "BERT is trained on images and text; GPT is trained on text only",
+      "BERT uses recurrent layers; GPT uses attention layers",
       "BERT predicts the next token; GPT fills in masked tokens"
     ]
   },
@@ -1840,7 +1840,7 @@
     "wrong": [
       "When the next step depends on intermediate results",
       "When the task needs more than one tool",
-      "When the model has no access to the internet"
+      "When flexibility matters more than cost and latency"
     ]
   },
   "genai-12": {
@@ -1852,11 +1852,11 @@
     ]
   },
   "genai-13": {
-    "right": "When the pattern is easier to show than to describe",
+    "right": "When the output format or rule is easier to show than to describe",
     "wrong": [
       "When the model's weights need updating for a new domain",
       "When the prompt has to stay as short and cheap as possible",
-      "When the answer must be the same on every call"
+      "When the task needs facts newer than the training data"
     ]
   },
   "genai-14": {
@@ -1872,7 +1872,7 @@
     "wrong": [
       "It splits text on whitespace and keeps the most common words",
       "It maps every character to one token, with no merging at all",
-      "It hashes each word into one of a fixed number of buckets"
+      "It cuts text into fixed two-byte pairs, one token per pair"
     ]
   },
   "genai-16": {
@@ -1896,7 +1896,7 @@
     "wrong": [
       "Fine-tuning that updates every weight at a low learning rate",
       "Quantization that stores each weight at a lower precision",
-      "Retrieval that adds matching documents to the prompt"
+      "Fine-tuning that freezes the weights and learns soft prompt vectors"
     ]
   },
   "genai-19": {
@@ -1919,7 +1919,7 @@
     "right": "Asking the model to write out its reasoning before the answer",
     "wrong": [
       "Feeding one model's answer into another model as its prompt",
-      "Giving the model a few solved examples of the output format",
+      "Giving the model a few example answers with no reasoning shown",
       "Letting the model call tools in a loop until the task is done"
     ]
   },
@@ -1934,7 +1934,7 @@
   "genai-23": {
     "right": "A router sends each token to a few of many expert sub-networks",
     "wrong": [
-      "Several expert models each answer and their outputs are averaged",
+      "Several expert models answer the prompt and a majority vote decides",
       "A small model drafts and a large one checks the draft",
       "One fine-tuned model per task, chosen by a keyword in the prompt"
     ]
