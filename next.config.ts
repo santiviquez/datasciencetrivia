@@ -54,11 +54,15 @@ const nextConfig: NextConfig = {
    * earned pass to the survivor.
    */
   async redirects() {
-    return cardRedirects.map(({ from, to }) => ({
-      source: `/questions/${from}`,
-      destination: `/questions/${to}`,
-      permanent: true,
-    }));
+    return [
+      // The AI history quiz was renamed for the phrase people search.
+      { source: "/quiz/ai-history", destination: "/quiz/ai-trivia", permanent: true },
+      ...cardRedirects.map(({ from, to }) => ({
+        source: `/questions/${from}`,
+        destination: `/questions/${to}`,
+        permanent: true,
+      })),
+    ];
   },
 };
 

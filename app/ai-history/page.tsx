@@ -130,8 +130,8 @@ export default function AiHistoryPage() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed">
               Take the{" "}
-              <Link href="/quiz/ai-history" className="underline underline-offset-2">
-                AI history quiz
+              <Link href="/quiz/ai-trivia" className="underline underline-offset-2">
+                AI trivia quiz
               </Link>{" "}
               or browse all{" "}
               <Link href={`/categories/${CATEGORIES.history.slug}`} className="underline underline-offset-2">
