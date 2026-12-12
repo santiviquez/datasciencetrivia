@@ -16,7 +16,7 @@ import choiceList from "../content/choices.json";
 export const QUESTIONS_PER_QUIZ = 10;
 
 /** Date the quiz pages' own layout or titles last changed. */
-export const QUIZ_UPDATED = "2026-12-11";
+export const QUIZ_UPDATED = "2026-12-12";
 
 /** Shortcut hints shown beside a quiz, in place of the deck's. */
 export const QUIZ_KEYS: [string, string][] = [
@@ -34,14 +34,21 @@ export const CHOICE_KEYS: [string, string][] = [
   ["←", "Previous card"],
 ];
 
-interface QuizDef {
+export interface QuizDef {
   /** Name as people search for it; used in the h1 and <title>. */
   name: string;
+  /** The name spelled out for the <title>, where people search both forms. */
+  titleName?: string;
   categories: CategoryKey[];
   /** One-line description for metadata and the /quiz index. */
   blurb: string;
   /** Opening paragraph of the page. */
   intro: string;
+  /**
+   * Print every question on the page, grouped by topic, not only the opening
+   * round: for a quiz people also look up as a list of questions.
+   */
+  listAll?: boolean;
 }
 
 export const QUIZZES = {
@@ -61,6 +68,7 @@ export const QUIZZES = {
   },
   ai: {
     name: "AI Quiz",
+    titleName: "Artificial Intelligence (AI) Quiz",
     categories: ["genai", "dl", "history"],
     blurb: "Large language models, neural networks and the history of AI.",
     intro:
@@ -87,12 +95,15 @@ export const QUIZZES = {
     intro:
       "Ten questions on large language models in practice: temperature and top-p, retrieval-augmented generation, when to fine-tune, and what sets latency and cost.",
   },
-  "ai-history": {
-    name: "AI History Quiz",
+  // Named for what people type: "ai trivia" and "artificial intelligence
+  // trivia" are searched, "ai history quiz" is not.
+  "ai-trivia": {
+    name: "AI Trivia Quiz",
     categories: ["history"],
-    blurb: "The people, papers and machines that built AI, from Bayes to the Transformer.",
+    blurb: "Artificial intelligence trivia: the people, papers and machines that built AI.",
     intro:
-      "Ten questions on the history of artificial intelligence: who invented what, when the famous datasets and libraries arrived, and the matches between people and machines that made headlines.",
+      "Ten artificial intelligence trivia questions from the history of the field: who invented what, when the famous datasets and libraries arrived, and the matches between people and machines that made headlines.",
+    listAll: true,
   },
 } as const satisfies Record<string, QuizDef>;
 
@@ -101,6 +112,11 @@ export const QUIZ_SLUGS = Object.keys(QUIZZES) as QuizSlug[];
 
 export function isQuizSlug(slug: string): slug is QuizSlug {
   return slug in QUIZZES;
+}
+
+/** A quiz's definition with its optional fields, which the literal type hides. */
+export function getQuiz(slug: QuizSlug): QuizDef {
+  return QUIZZES[slug];
 }
 
 export function getQuizPool(slug: QuizSlug): QuestionWithSlug[] {
@@ -171,9 +187,11 @@ export const QUIZ_CARD_COUNT = new Set(QUIZ_SLUGS.flatMap((s) => getQuizPool(s).
  */
 export function quizTitle(slug: QuizSlug): string {
   const n = getQuizPool(slug).length;
+  const quiz = getQuiz(slug);
+  const name = quiz.titleName ?? quiz.name;
   return isMultipleChoice(slug)
-    ? `Free ${QUIZZES[slug].name}: ${n} Multiple-Choice Questions`
-    : `Free ${QUIZZES[slug].name}: ${n} Questions with Answers`;
+    ? `Free ${name}: ${n} Multiple-Choice Questions`
+    : `Free ${name}: ${n} Questions with Answers`;
 }
 
 /** How a quiz's questions are counted in a sentence: "69 multiple-choice questions". */

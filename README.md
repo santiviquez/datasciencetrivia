@@ -69,7 +69,7 @@ And around the deck:
   from [machine learning](https://www.datasciencetrivia.com/quiz/machine-learning)
   and [statistics](https://www.datasciencetrivia.com/quiz/statistics) to
   [generative AI](https://www.datasciencetrivia.com/quiz/generative-ai) and
-  [AI history](https://www.datasciencetrivia.com/quiz/ai-history).
+  [AI trivia](https://www.datasciencetrivia.com/quiz/ai-trivia).
 - **[The history of AI](https://www.datasciencetrivia.com/ai-history)** as a
   timeline, each milestone with a card to test yourself.
 - **[Free calculators](https://www.datasciencetrivia.com/tools)** that show

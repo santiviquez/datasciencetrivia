@@ -32,7 +32,7 @@ export const ABOUT_UPDATED = "2026-10-11";
  * calculators carry their own dates; the homepage's <lastmod> is the latest
  * of the three.
  */
-export const HOME_UPDATED = "2026-12-07";
+export const HOME_UPDATED = "2026-12-12";
 
 /** Date the category pages' own layout last changed, as HOME_UPDATED for the homepage. */
 export const HUBS_UPDATED = "2026-12-06";
