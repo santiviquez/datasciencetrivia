@@ -9,8 +9,8 @@ const TITLE = ALL_MULTIPLE_CHOICE
   ? `Free Data Science and AI Quizzes: ${QUIZ_CARD_COUNT} Multiple-Choice Questions`
   : "Free Data Science, Machine Learning and AI Quizzes with Answers";
 const DESCRIPTION = ALL_MULTIPLE_CHOICE
-  ? `Free multiple-choice quizzes on machine learning, data science, deep learning, statistics, LLMs and the history of AI. ${QUIZ_CARD_COUNT} questions, ${QUESTIONS_PER_QUIZ} a round, each answer explained, with a score. No sign-up.`
-  : `Free quizzes to test your knowledge of machine learning, data science, deep learning, statistics, LLMs and the history of AI. ${QUESTIONS_PER_QUIZ} questions a round, with answers and a score. No sign-up.`;
+  ? `Free multiple-choice quizzes on machine learning, data science, deep learning, statistics, probability, LLMs and the history of AI. ${QUIZ_CARD_COUNT} questions, ${QUESTIONS_PER_QUIZ} a round, each answer explained, with a score. No sign-up.`
+  : `Free quizzes to test your knowledge of machine learning, data science, deep learning, statistics, probability, LLMs and the history of AI. ${QUESTIONS_PER_QUIZ} questions a round, with answers and a score. No sign-up.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

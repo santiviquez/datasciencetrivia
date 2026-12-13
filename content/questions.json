@@ -2068,6 +2068,171 @@
     "slug": "what-is-regression-discontinuity-design"
   },
   {
+    "id": "stats-255",
+    "category": "stats",
+    "question": "You roll two fair six-sided dice. What is the probability that they sum to 7?",
+    "title": "What is the probability of rolling a 7 with two dice?",
+    "answer": "1/6. Of the 36 equally likely outcomes, six sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1).",
+    "explanation": [
+      "Count outcomes as ordered pairs. Two dice give 6 × 6 = 36 equally likely pairs, and whatever the first die shows, exactly one value of the second makes the sum 7. That is 6 pairs out of 36, or 1/6, about 16.7%.",
+      "Seven is the most likely sum: 6 and 8 have five pairs each (5/36), and 2 and 12 have one each (1/36). A common mistake is to treat the eleven possible sums, 2 to 12, as equally likely and answer 1/11. The sums are not equally likely; the ordered pairs are."
+    ],
+    "updated": "2026-12-13",
+    "slug": "probability-two-dice-sum-to-7"
+  },
+  {
+    "id": "stats-256",
+    "category": "stats",
+    "question": "You roll a fair six-sided die four times. What is the probability of getting at least one six?",
+    "title": "What is the probability of at least one six in four dice rolls?",
+    "answer": "About 52%: 1 − (5/6)⁴ = 671/1296 ≈ 0.518. Take the complement, the chance of no six in four rolls.",
+    "explanation": [
+      "\"At least one\" is easiest through the complement. Each roll misses a six with probability 5/6 and the rolls are independent, so all four miss with probability (5/6)⁴ = 625/1296 ≈ 0.482. At least one six is everything else: 1 − 0.482 = 0.518.",
+      "Adding 1/6 four times gives 4/6, about 67%. That is the expected number of sixes, not the probability of at least one: it counts a sequence with two sixes twice, and for seven rolls the same sum would be 7/6, more than 1.",
+      "The Chevalier de Méré knew this bet was slightly favorable. The puzzle he put to Pascal in 1654 was why the matching bet, a double six in 24 rolls of two dice, is not: 1 − (35/36)²⁴ ≈ 0.491."
+    ],
+    "updated": "2026-12-13",
+    "slug": "probability-of-at-least-one-six-in-four-rolls"
+  },
+  {
+    "id": "stats-257",
+    "category": "stats",
+    "question": "You flip a fair coin three times. What is the probability of getting exactly two heads?",
+    "title": "What is the probability of exactly two heads in three coin flips?",
+    "answer": "3/8. Three of the eight equally likely sequences have exactly two heads: HHT, HTH and THH.",
+    "explanation": [
+      "Three flips give 2³ = 8 equally likely sequences. Exactly two heads means choosing which two of the three flips are heads, so there are C(3, 2) = 3 such sequences, and the probability is 3/8 = 37.5%.",
+      "It is the binomial formula with n = 3, k = 2 and p = 1/2: C(3, 2) × (1/2)² × (1/2)¹ = 3/8. Watch the wording: at least two heads adds HHH and gives 4/8 = 1/2."
+    ],
+    "updated": "2026-12-13",
+    "slug": "probability-of-exactly-two-heads-in-three-coin-flips"
+  },
+  {
+    "id": "stats-258",
+    "category": "stats",
+    "question": "You draw two cards from a shuffled standard 52-card deck without replacement. What is the probability that both are aces?",
+    "title": "What is the probability of drawing two aces from a deck of cards?",
+    "answer": "1/221. The first card is an ace with probability 4/52 and, given that, the second with probability 3/51: (4/52) × (3/51) = 12/2652 = 1/221.",
+    "explanation": [
+      "Without replacement the draws are dependent, so use the multiplication rule P(A and B) = P(A) × P(B | A). After one ace is drawn, 3 aces remain among 51 cards. The product is (4/52) × (3/51) = 1/221, about 0.45%.",
+      "Counting hands gives the same number: C(4, 2) = 6 pairs of aces out of C(52, 2) = 1,326 two-card hands, and 6/1326 = 1/221. With replacement the draws would be independent and the answer would be (4/52)² = 1/169."
+    ],
+    "updated": "2026-12-13",
+    "slug": "probability-of-drawing-two-aces-without-replacement"
+  },
+  {
+    "id": "stats-259",
+    "category": "stats",
+    "question": "A fair coin has landed heads five times in a row. What is the probability that the next flip is heads?",
+    "title": "After five heads in a row, is tails more likely on the next flip?",
+    "answer": "1/2. The flips are independent, so the coin has no memory of the streak.",
+    "explanation": [
+      "Independence means earlier flips say nothing about the next one: P(heads | five heads so far) = P(heads) = 1/2. Expecting tails to be \"due\" is the gambler's fallacy.",
+      "The fallacy mixes up two questions. Six heads in a row is rare before any flip is made, (1/2)⁶ = 1/64. But five of those heads have already happened, and the one flip that remains still has probability 1/2. The law of large numbers does not say otherwise: the proportion of heads settles near 1/2 because later flips swamp the streak, not because tails make up for it.",
+      "If you are not told the coin is fair, the reasoning turns around. A long streak is then evidence that the coin favors heads, which makes another head more likely, not less."
+    ],
+    "updated": "2026-12-13",
+    "slug": "probability-of-heads-after-five-heads-in-a-row"
+  },
+  {
+    "id": "stats-260",
+    "category": "stats",
+    "question": "A disease affects 1% of people. A test catches 99% of cases and wrongly flags 5% of healthy people. A randomly chosen person tests positive. How likely are they to have it?",
+    "title": "How likely is a disease after a positive test (Bayes' theorem example)?",
+    "answer": "About 17%, or 1 in 6. Of 10,000 people, 99 of the 100 who are sick test positive and so do 495 of the 9,900 who are healthy, so only 99 of the 594 positives are sick.",
+    "explanation": [
+      "By Bayes' theorem, P(sick | positive) = P(positive | sick) × P(sick) / P(positive) = (0.99 × 0.01) / (0.99 × 0.01 + 0.05 × 0.99) = 0.0099 / 0.0594 = 1/6.",
+      "The answer is far from 99% because the disease is rare. Healthy people outnumber sick people 99 to 1, so even a 5% false positive rate produces five times as many false alarms as true detections. Answering 99% or 95% is the base rate fallacy.",
+      "A second positive result on an independent test would raise the probability to about 80%, because 1/6 becomes the new prior."
+    ],
+    "updated": "2026-12-13",
+    "slug": "probability-of-disease-given-a-positive-test"
+  },
+  {
+    "id": "stats-261",
+    "category": "stats",
+    "question": "A jar holds 999 fair coins and one two-headed coin. You draw a coin at random and flip it 10 times: all heads. What is the probability that it is the two-headed coin?",
+    "title": "Two-headed coin problem: is the coin fair after 10 heads in a row?",
+    "answer": "About 51%. The two-headed coin always gives ten heads; a fair coin does so once in 1,024 tries. Weighing 1 two-headed coin against 999 fair ones gives 1 / (1 + 999/1024) = 1024/2023 ≈ 0.506.",
+    "explanation": [
+      "Bayes' theorem with a prior of 1/1000: P(two-headed | 10 heads) = (1/1000 × 1) / (1/1000 × 1 + 999/1000 × 1/1024) = 1024 / (1024 + 999) = 1024/2023 ≈ 50.6%.",
+      "The evidence is strong, a likelihood ratio of 1,024 to 1, but the prior odds are about as long the other way, 1 to 999, so the two nearly cancel. Each further head doubles the odds: after 11 heads the probability is about 67%, and after 20 it is about 99.9%.",
+      "Interviewers use the question to see whether you weigh how rare a hypothesis was against how well it explains the data, the same logic as a positive test for a rare disease."
+    ],
+    "updated": "2026-12-13",
+    "slug": "two-headed-coin-ten-heads-in-a-row-probability"
+  },
+  {
+    "id": "stats-262",
+    "category": "stats",
+    "question": "What is the smallest group in which the chance that at least two people share a birthday is over 50%?",
+    "title": "How many people are needed for a 50% chance of a shared birthday?",
+    "answer": "23. With 23 people the chance that at least two share a birthday is about 50.7%, assuming 365 equally likely birthdays.",
+    "explanation": [
+      "Work with the complement, the chance that all the birthdays differ. The second person avoids the first with probability 364/365, the third avoids both with 363/365, and so on. For 23 people the product 365/365 × 364/365 × … × 343/365 ≈ 0.493, so a shared birthday has probability about 0.507. With 22 people it is about 47.6%.",
+      "The number is small because what matters is pairs, not people: 23 people form C(23, 2) = 253 pairs, each with a 1/365 chance of matching. It is not the chance that someone shares your own birthday; for that to pass 50% you need 253 other people.",
+      "The same arithmetic says how soon random IDs and hash values collide: after about √N draws from N possible values."
+    ],
+    "updated": "2026-12-13",
+    "slug": "birthday-problem-how-many-people-for-a-50-percent-chance"
+  },
+  {
+    "id": "stats-263",
+    "category": "stats",
+    "question": "You pick one of three doors; one hides a car. The host knows where it is and always opens another door to show a goat. How likely are you to win the car if you switch?",
+    "title": "Should you switch doors in the Monty Hall problem?",
+    "answer": "2/3. Your first pick is right 1/3 of the time. The other 2/3 of the time the car is behind one of the two other doors, and the host has just removed the wrong one.",
+    "explanation": [
+      "This is the Monty Hall problem. Switching wins exactly when the first pick was wrong, which happens with probability 2/3. The host knows where the car is and always opens a door with a goat, so his reveal tells you nothing about your own door: it only removes a wrong door from the two you did not pick.",
+      "The answer 1/2 treats the two closed doors as alike, and they are not. Yours was chosen blind; the other one survived a host who was avoiding the car. With 100 doors, where the host opens 98 goat doors, switching wins 99 times in 100, which is easier to see.",
+      "The assumptions matter. If the host opened one of the other doors at random and it happened to show a goat, switching would win only 1/2 of the time."
+    ],
+    "updated": "2026-12-13",
+    "slug": "monty-hall-problem-probability-of-winning-if-you-switch"
+  },
+  {
+    "id": "stats-264",
+    "category": "stats",
+    "question": "On average, how many flips of a fair coin does it take to get two heads in a row?",
+    "title": "What is the expected number of coin flips to get two heads in a row?",
+    "answer": "6. Any two given flips are both heads with probability 1/4, but a tail after the first head sends you back to the start, so the wait is longer than 4.",
+    "explanation": [
+      "Let E be the expected number of flips. If the first flip is a tail (probability 1/2), you have used one flip and are back at the start: 1 + E. If it is a head followed by a tail (1/4), you have used two and are back at the start: 2 + E. If it is two heads (1/4), you are done in 2. So E = (1/2)(1 + E) + (1/4)(2 + E) + (1/4)(2), which gives E = 6.",
+      "The tempting answer is 4, the mean wait for an event of probability 1/4, but overlapping pairs of flips are not independent trials. For a run of n heads the expected wait is 2ⁿ⁺¹ − 2: 2 flips for one head, 6 for two, 14 for three.",
+      "A related surprise: the pattern heads-then-tails takes only 4 flips on average, although HH and HT are equally likely on any two given flips. After a head, a tail finishes HT and another head leaves you still one tail away. For HH, a tail after a head sends you back to the start."
+    ],
+    "updated": "2026-12-13",
+    "slug": "expected-coin-flips-to-get-two-heads-in-a-row"
+  },
+  {
+    "id": "stats-265",
+    "category": "stats",
+    "question": "On average, about how many rolls of a fair six-sided die does it take to see all six faces?",
+    "title": "How many rolls of a die does it take to see all six faces?",
+    "answer": "About 15 (14.7 exactly). The waits for each new face average 6/6, 6/5, 6/4, 6/3, 6/2 and 6/1 rolls, which add up to 14.7.",
+    "explanation": [
+      "Split the wait into stages. While k faces are still unseen, each roll shows a new one with probability k/6, so that stage takes 6/k rolls on average (the mean of a geometric distribution). Summing over k = 6, 5, …, 1 gives 1 + 1.2 + 1.5 + 2 + 3 + 6 = 14.7.",
+      "This is the coupon collector's problem. For n equally likely items the expected number of draws is n × (1 + 1/2 + … + 1/n), roughly n ln n + 0.58n + 0.5 (14.7 for n = 6), and the last items dominate: the final face alone takes 6 rolls on average.",
+      "It is why a random sample needs many more than n draws to cover n categories, and why the last few rare cases take the longest to turn up in testing."
+    ],
+    "updated": "2026-12-13",
+    "slug": "expected-die-rolls-to-see-all-six-faces"
+  },
+  {
+    "id": "stats-266",
+    "category": "stats",
+    "question": "You roll a fair six-sided die and win its value in dollars. You may reroll once, but must then keep the second roll. Playing optimally, what do you win on average?",
+    "title": "What is the expected value of a die roll if you can reroll once?",
+    "answer": "$4.25. A single roll is worth $3.50 on average, so keep a 4, 5 or 6 and reroll a 1, 2 or 3: (1/2)(5) + (1/2)(3.5) = 4.25.",
+    "explanation": [
+      "Work backwards from the last decision. The reroll is a plain roll worth (1 + 2 + 3 + 4 + 5 + 6) / 6 = 3.5, so keep the first roll only when it beats 3.5. Half the time you roll a 4, 5 or 6 and keep it, worth 5 on average; the other half you reroll, worth 3.5. The total is 0.5 × 5 + 0.5 × 3.5 = 4.25.",
+      "The usual follow-up allows a second reroll. Now stopping gives up a game worth 4.25, so on the first roll you keep only a 5 or 6: (1/3)(5.5) + (2/3)(4.25) ≈ 4.67.",
+      "Comparing what you hold with the expected value of continuing is the basic move in optimal stopping and in dynamic programming."
+    ],
+    "updated": "2026-12-13",
+    "slug": "expected-value-of-a-die-roll-with-one-reroll"
+  },
+  {
     "id": "history-109",
     "category": "history",
     "question": "Who is known as the creator of the GAN architecture?",
