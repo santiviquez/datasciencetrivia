@@ -5,7 +5,7 @@ import GameScreen from "@/components/GameScreen";
 import Quiz, { type QuizCard } from "@/components/Quiz";
 import { SITE, absoluteUrl } from "@/lib/site";
 import { SCHEMA_ID } from "@/lib/schema";
-import { CATEGORIES, getCategoryTopics, inSentence, type QuestionWithSlug } from "@/lib/questions";
+import { CATEGORIES, inSentence, type QuestionWithSlug } from "@/lib/questions";
 import {
   CHOICE_KEYS,
   QUESTIONS_PER_QUIZ,
@@ -16,6 +16,7 @@ import {
   getInitialRun,
   getQuiz,
   getQuizPool,
+  getQuizTopics,
   isMultipleChoice,
   isQuizSlug,
   quizFacts,
@@ -149,7 +150,7 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
   const url = absoluteUrl(`/quiz/${slug}`);
   // What a one-category quiz covers, as links into that category's sections
   // (or, where the page lists every question, down to that topic's questions).
-  const topics = quiz.categories.length === 1 ? getCategoryTopics(quiz.categories[0]) : null;
+  const topics = getQuizTopics(slug);
   // The questions printed under the game: the opening round, or the whole quiz by topic.
   const groups: { name?: string; slug?: string; questions: Listed[] }[] =
     quiz.listAll && topics

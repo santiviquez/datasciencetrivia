@@ -2,7 +2,7 @@
 
 <!-- Generated from content/questions.json by `npm run export:questions`. Edit the JSON, not this file. -->
 
-71 statistics questions with short answers, from [Data Science Trivia](https://www.datasciencetrivia.com), free flashcards for data science and machine learning interviews. Inference, uncertainty and the ideas that people most often get subtly wrong in interviews.
+83 statistics questions with short answers, from [Data Science Trivia](https://www.datasciencetrivia.com), free flashcards for data science and machine learning interviews. Inference, uncertainty and the ideas that people most often get subtly wrong in interviews.
 
 Every question links to its page on the site, with a longer answer. To test yourself instead of reading, [flip through them as flashcards](https://www.datasciencetrivia.com/categories/statistics).
 
@@ -12,6 +12,7 @@ Every question links to its page on the site, with a longer answer. To test your
 
 - [Describing data](#describing-data) (11)
 - [Probability and distributions](#probability-and-distributions) (13)
+- [Probability puzzles](#probability-puzzles) (12)
 - [Hypothesis testing](#hypothesis-testing) (17)
 - [Experiments, bias and causal inference](#experiments-bias-and-causal-inference) (10)
 - [Correlation, regression and time series](#correlation-regression-and-time-series) (10)
@@ -193,6 +194,106 @@ A theorem stating that as the number of independent trials increases, the averag
 The Central Limit Theorem: the mean of n independent draws from a distribution with finite variance is approximately normal for large n, whatever the population's shape. That is what justifies normal-based confidence intervals and t-tests on non-normal data, provided the sample is large enough for the data's skew.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/the-normal-distribution-derives-its-importance-from-which-famous-theorem)
+
+## Probability puzzles
+
+Interviews test probability with short puzzles on dice, coins and cards. Most come down to a few moves: count equally likely outcomes, take the complement of "at least one", multiply along dependent draws, update with Bayes' theorem, and write an equation for an expected wait.
+
+### What is the probability of rolling a 7 with two dice?
+
+> **Flashcard:** You roll two fair six-sided dice. What is the probability that they sum to 7?
+
+1/6. Of the 36 equally likely outcomes, six sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1).
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/probability-two-dice-sum-to-7)
+
+### What is the probability of at least one six in four dice rolls?
+
+> **Flashcard:** You roll a fair six-sided die four times. What is the probability of getting at least one six?
+
+About 52%: 1 − (5/6)⁴ = 671/1296 ≈ 0.518. Take the complement, the chance of no six in four rolls.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/probability-of-at-least-one-six-in-four-rolls)
+
+### What is the probability of exactly two heads in three coin flips?
+
+> **Flashcard:** You flip a fair coin three times. What is the probability of getting exactly two heads?
+
+3/8. Three of the eight equally likely sequences have exactly two heads: HHT, HTH and THH.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/probability-of-exactly-two-heads-in-three-coin-flips)
+
+### What is the probability of drawing two aces from a deck of cards?
+
+> **Flashcard:** You draw two cards from a shuffled standard 52-card deck without replacement. What is the probability that both are aces?
+
+1/221. The first card is an ace with probability 4/52 and, given that, the second with probability 3/51: (4/52) × (3/51) = 12/2652 = 1/221.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/probability-of-drawing-two-aces-without-replacement)
+
+### After five heads in a row, is tails more likely on the next flip?
+
+> **Flashcard:** A fair coin has landed heads five times in a row. What is the probability that the next flip is heads?
+
+1/2. The flips are independent, so the coin has no memory of the streak.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/probability-of-heads-after-five-heads-in-a-row)
+
+### How likely is a disease after a positive test (Bayes' theorem example)?
+
+> **Flashcard:** A disease affects 1% of people. A test catches 99% of cases and wrongly flags 5% of healthy people. A randomly chosen person tests positive. How likely are they to have it?
+
+About 17%, or 1 in 6. Of 10,000 people, 99 of the 100 who are sick test positive and so do 495 of the 9,900 who are healthy, so only 99 of the 594 positives are sick.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/probability-of-disease-given-a-positive-test)
+
+### Two-headed coin problem: is the coin fair after 10 heads in a row?
+
+> **Flashcard:** A jar holds 999 fair coins and one two-headed coin. You draw a coin at random and flip it 10 times: all heads. What is the probability that it is the two-headed coin?
+
+About 51%. The two-headed coin always gives ten heads; a fair coin does so once in 1,024 tries. Weighing 1 two-headed coin against 999 fair ones gives 1 / (1 + 999/1024) = 1024/2023 ≈ 0.506.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/two-headed-coin-ten-heads-in-a-row-probability)
+
+### How many people are needed for a 50% chance of a shared birthday?
+
+> **Flashcard:** What is the smallest group in which the chance that at least two people share a birthday is over 50%?
+
+23. With 23 people the chance that at least two share a birthday is about 50.7%, assuming 365 equally likely birthdays.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/birthday-problem-how-many-people-for-a-50-percent-chance)
+
+### Should you switch doors in the Monty Hall problem?
+
+> **Flashcard:** You pick one of three doors; one hides a car. The host knows where it is and always opens another door to show a goat. How likely are you to win the car if you switch?
+
+2/3. Your first pick is right 1/3 of the time. The other 2/3 of the time the car is behind one of the two other doors, and the host has just removed the wrong one.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/monty-hall-problem-probability-of-winning-if-you-switch)
+
+### What is the expected number of coin flips to get two heads in a row?
+
+> **Flashcard:** On average, how many flips of a fair coin does it take to get two heads in a row?
+
+6. Any two given flips are both heads with probability 1/4, but a tail after the first head sends you back to the start, so the wait is longer than 4.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/expected-coin-flips-to-get-two-heads-in-a-row)
+
+### How many rolls of a die does it take to see all six faces?
+
+> **Flashcard:** On average, about how many rolls of a fair six-sided die does it take to see all six faces?
+
+About 15 (14.7 exactly). The waits for each new face average 6/6, 6/5, 6/4, 6/3, 6/2 and 6/1 rolls, which add up to 14.7.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/expected-die-rolls-to-see-all-six-faces)
+
+### What is the expected value of a die roll if you can reroll once?
+
+> **Flashcard:** You roll a fair six-sided die and win its value in dollars. You may reroll once, but must then keep the second roll. Playing optimally, what do you win on average?
+
+$4.25. A single roll is worth $3.50 on average, so keep a 4, 5 or 6 and reroll a 1, 2 or 3: (1/2)(5) + (1/2)(3.5) = 4.25.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/expected-value-of-a-die-roll-with-one-reroll)
 
 ## Hypothesis testing
 

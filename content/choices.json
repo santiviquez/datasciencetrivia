@@ -1962,5 +1962,101 @@
       "Embedding similarity metrics: BLEU for code, ROUGE for prose",
       "Human rating scales: BLEU for fluency, ROUGE for faithfulness"
     ]
+  },
+  "stats-255": {
+    "right": "1/6",
+    "wrong": [
+      "1/11",
+      "1/12",
+      "7/36"
+    ]
+  },
+  "stats-256": {
+    "right": "About 52%",
+    "wrong": [
+      "About 67%",
+      "About 48%",
+      "About 17%"
+    ]
+  },
+  "stats-257": {
+    "right": "3/8",
+    "wrong": [
+      "1/4",
+      "1/2",
+      "1/8"
+    ]
+  },
+  "stats-258": {
+    "right": "1/221",
+    "wrong": [
+      "1/169",
+      "1/26",
+      "1/663"
+    ]
+  },
+  "stats-259": {
+    "right": "1/2",
+    "wrong": [
+      "1/64",
+      "1/32",
+      "1/6"
+    ]
+  },
+  "stats-260": {
+    "right": "About 17%",
+    "wrong": [
+      "About 99%",
+      "About 95%",
+      "About 1%"
+    ]
+  },
+  "stats-261": {
+    "right": "About 51%",
+    "wrong": [
+      "About 0.1%",
+      "About 99.9%",
+      "About 1%"
+    ]
+  },
+  "stats-262": {
+    "right": "23",
+    "wrong": [
+      "183",
+      "19",
+      "366"
+    ]
+  },
+  "stats-263": {
+    "right": "2/3",
+    "wrong": [
+      "1/2",
+      "1/3",
+      "3/4"
+    ]
+  },
+  "stats-264": {
+    "right": "6",
+    "wrong": [
+      "4",
+      "3",
+      "8"
+    ]
+  },
+  "stats-265": {
+    "right": "15",
+    "wrong": [
+      "6",
+      "11",
+      "36"
+    ]
+  },
+  "stats-266": {
+    "right": "$4.25",
+    "wrong": [
+      "$3.50",
+      "$4.17",
+      "$4.47"
+    ]
   }
 }

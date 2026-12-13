@@ -1,9 +1,11 @@
 import {
   deckUpdated,
   getCategoryStarters,
+  getCategoryTopics,
   getQuestionsByCategory,
   type CategoryKey,
   type QuestionWithSlug,
+  type Topic,
 } from "./questions";
 import { latestDate } from "./site";
 import choiceList from "../content/choices.json";
@@ -16,7 +18,7 @@ import choiceList from "../content/choices.json";
 export const QUESTIONS_PER_QUIZ = 10;
 
 /** Date the quiz pages' own layout or titles last changed. */
-export const QUIZ_UPDATED = "2026-12-12";
+export const QUIZ_UPDATED = "2026-12-13";
 
 /** Shortcut hints shown beside a quiz, in place of the deck's. */
 export const QUIZ_KEYS: [string, string][] = [
@@ -40,6 +42,11 @@ export interface QuizDef {
   /** The name spelled out for the <title>, where people search both forms. */
   titleName?: string;
   categories: CategoryKey[];
+  /**
+   * Narrows a one-category quiz to some of that category's topic sections,
+   * named by their anchors in content/topics.json and kept in this order.
+   */
+  topics?: string[];
   /** One-line description for metadata and the /quiz index. */
   blurb: string;
   /** Opening paragraph of the page. */
@@ -88,6 +95,16 @@ export const QUIZZES = {
     intro:
       "Ten statistics questions on the ideas people most often get subtly wrong: the two kinds of error, p-values, distributions and limit theorems, correlation and confounding, and reading a regression.",
   },
+  // Its own quiz because "probability quiz" is searched apart from statistics.
+  probability: {
+    name: "Probability Quiz",
+    categories: ["stats"],
+    topics: ["probability-puzzles", "probability-and-distributions"],
+    blurb: "Dice, coins, cards and Bayes' theorem: the probability puzzles interviews ask.",
+    intro:
+      "Ten probability questions: puzzles on dice, coins and cards, conditional probability and Bayes' theorem, expected values, and the distributions behind them.",
+    listAll: true,
+  },
   "generative-ai": {
     name: "Generative AI and LLM Quiz",
     categories: ["genai"],
@@ -119,8 +136,27 @@ export function getQuiz(slug: QuizSlug): QuizDef {
   return QUIZZES[slug];
 }
 
+/**
+ * The topic sections a one-category quiz covers, in the order it prints them:
+ * all of the category's sections, or only the ones the quiz names.
+ */
+export function getQuizTopics(slug: QuizSlug): Topic[] | null {
+  const quiz = getQuiz(slug);
+  if (quiz.categories.length !== 1) return null;
+  const all = getCategoryTopics(quiz.categories[0]);
+  if (!quiz.topics) return all;
+  return quiz.topics.map((name) => {
+    const topic = all.find((t) => t.slug === name);
+    // A renamed section would otherwise drop its cards from the quiz in silence.
+    if (!topic) throw new Error(`lib/quiz.ts: quiz "${slug}" names a topic "${name}" that content/topics.json lacks`);
+    return topic;
+  });
+}
+
 export function getQuizPool(slug: QuizSlug): QuestionWithSlug[] {
-  return QUIZZES[slug].categories.flatMap((c) => getQuestionsByCategory(c));
+  const quiz = getQuiz(slug);
+  if (quiz.topics) return (getQuizTopics(slug) ?? []).flatMap((t) => t.questions);
+  return quiz.categories.flatMap((c) => getQuestionsByCategory(c));
 }
 
 /** A deterministic random source, so the server and the browser shuffle alike. */
@@ -216,14 +252,19 @@ export function quizFacts(slug: QuizSlug): string {
  * same on the server and in the browser, so it is shuffled with a seed taken
  * from the quiz slug rather than Math.random.
  *
- * It leads with the categories' starter cards, so the first round, which is
- * also the one printed on the page, covers the fundamentals the quiz is
- * named for; later rounds draw from the rest of the pool.
+ * It leads with the categories' starter cards that are in the quiz, so the
+ * first round, which most pages also print, covers the fundamentals the quiz
+ * is named for; later rounds draw from the rest of the pool.
  */
 export function getInitialRun(slug: QuizSlug): QuestionWithSlug[] {
   const rand = seededRandom(slug);
-  const starters = shuffled(QUIZZES[slug].categories.flatMap((c) => getCategoryStarters(c)), rand);
+  const pool = getQuizPool(slug);
+  const inPool = new Set(pool.map((q) => q.id));
+  const starters = shuffled(
+    QUIZZES[slug].categories.flatMap((c) => getCategoryStarters(c)).filter((q) => inPool.has(q.id)),
+    rand,
+  );
   const first = new Set(starters.map((q) => q.id));
-  const rest = shuffled(getQuizPool(slug).filter((q) => !first.has(q.id)), rand);
+  const rest = shuffled(pool.filter((q) => !first.has(q.id)), rand);
   return shuffled([...starters, ...rest].slice(0, QUESTIONS_PER_QUIZ), rand);
 }

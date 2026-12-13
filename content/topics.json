@@ -341,6 +341,24 @@
       ]
     },
     {
+      "name": "Probability puzzles",
+      "lead": "Interviews test probability with short puzzles on dice, coins and cards. Most come down to a few moves: count equally likely outcomes, take the complement of \"at least one\", multiply along dependent draws, update with Bayes' theorem, and write an equation for an expected wait.",
+      "ids": [
+        "stats-255",
+        "stats-256",
+        "stats-257",
+        "stats-258",
+        "stats-259",
+        "stats-260",
+        "stats-261",
+        "stats-262",
+        "stats-263",
+        "stats-264",
+        "stats-265",
+        "stats-266"
+      ]
+    },
+    {
       "name": "Hypothesis testing",
       "lead": "The most tested part of statistics. Know what a p-value and a confidence interval do and don't say, the two ways a test can be wrong and how sample size drives power, which test fits which data (t, z, chi-square, ANOVA, Fisher's exact, and rank-based tests when normality is doubtful), and what running many tests does to the false positive rate.",
       "ids": [
