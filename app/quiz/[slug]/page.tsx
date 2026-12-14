@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GameScreen from "@/components/GameScreen";
+import ListedQuestion from "@/components/ListedQuestion";
 import Quiz, { type QuizCard } from "@/components/Quiz";
 import { SITE, absoluteUrl } from "@/lib/site";
 import { SCHEMA_ID } from "@/lib/schema";
@@ -19,11 +20,12 @@ import {
   getQuizTopics,
   isMultipleChoice,
   isQuizSlug,
+  questionSchema,
   quizFacts,
   quizSize,
   quizTitle,
   quizUpdated,
-  type Choices,
+  type ListedCard,
   type QuizSlug,
 } from "@/lib/quiz";
 
@@ -35,8 +37,6 @@ export function generateStaticParams(): Params[] {
 
 export const dynamicParams = false;
 
-const LETTERS = ["A", "B", "C", "D"];
-
 function toCard(q: QuestionWithSlug, choice: boolean): QuizCard {
   return {
     id: q.id,
@@ -46,73 +46,6 @@ function toCard(q: QuestionWithSlug, choice: boolean): QuizCard {
     proposedBy: q.proposedBy,
     choices: choice ? getChoices(q.id) : undefined,
   };
-}
-
-type Listed = QuestionWithSlug & { choices?: Choices };
-
-/** One question in the list under the game: its options, and the answer folded away. */
-function ListedQuestion({ q, n }: { q: Listed; n: number }) {
-  const number = (
-    <span className="mr-2 font-[family-name:var(--font-card)] text-xs text-[var(--muted)]" aria-hidden="true">
-      {String(n).padStart(2, "0")}
-    </span>
-  );
-  const longer = (
-    <Link
-      href={`/questions/${q.slug}`}
-      className="whitespace-nowrap underline decoration-[var(--rule)] underline-offset-2 hover:decoration-current"
-    >
-      Longer answer
-    </Link>
-  );
-
-  return (
-    <li className="border-l-[3px] pl-4" style={{ borderColor: CATEGORIES[q.category].color }}>
-      {q.choices ? (
-        <>
-          <p className="leading-snug">
-            {number}
-            <span className="font-medium">{q.question}</span>
-          </p>
-          <ol className="mt-2 space-y-1 text-sm">
-            {q.choices.options.map((option, o) => (
-              <li key={option} className="flex gap-2">
-                <span className="font-[family-name:var(--font-card)] text-xs leading-5 text-[var(--muted)]">
-                  {LETTERS[o]}
-                </span>
-                {option}
-              </li>
-            ))}
-          </ol>
-          <details className="group mt-2">
-            <summary className="cursor-pointer list-none text-xs text-[var(--muted)] underline underline-offset-2 [&::-webkit-details-marker]:hidden">
-              <span className="group-open:hidden">Show answer</span>
-              <span className="hidden group-open:inline">Hide answer</span>
-            </summary>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
-              <span className="font-medium text-[var(--fg)]">
-                {LETTERS[q.choices.correct]}. {q.choices.options[q.choices.correct]}.
-              </span>{" "}
-              {q.answer} {longer}
-            </p>
-          </details>
-        </>
-      ) : (
-        <details className="group">
-          <summary className="cursor-pointer list-none leading-snug [&::-webkit-details-marker]:hidden">
-            {number}
-            <span className="font-medium">{q.question}</span>{" "}
-            <span className="whitespace-nowrap text-xs text-[var(--muted)] underline underline-offset-2 group-open:hidden">
-              Show answer
-            </span>
-          </summary>
-          <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
-            {q.answer} {longer}
-          </p>
-        </details>
-      )}
-    </li>
-  );
 }
 
 function quizDescription(slug: QuizSlug): string {
@@ -145,22 +78,21 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
   const quiz = getQuiz(slug);
   const pool = getQuizPool(slug);
   const choice = isMultipleChoice(slug);
-  const withChoices = (q: QuestionWithSlug): Listed => ({ ...q, choices: choice ? getChoices(q.id) : undefined });
+  const withChoices = (q: QuestionWithSlug): ListedCard => ({ ...q, choices: choice ? getChoices(q.id) : undefined });
   const initial = getInitialRun(slug).map(withChoices);
   const url = absoluteUrl(`/quiz/${slug}`);
   // What a one-category quiz covers, as links into that category's sections
   // (or, where the page lists every question, down to that topic's questions).
   const topics = getQuizTopics(slug);
   // The questions printed under the game: the opening round, or the whole quiz by topic.
-  const groups: { name?: string; slug?: string; questions: Listed[] }[] =
+  const groups: { name?: string; slug?: string; questions: ListedCard[] }[] =
     quiz.listAll && topics
       ? topics.map((t) => ({ name: t.name, slug: t.slug, questions: t.questions.map(withChoices) }))
       : [{ questions: initial }];
   const listed = groups.flatMap((g) => g.questions);
   const starts = groups.map((_, i) => groups.slice(0, i).reduce((sum, g) => sum + g.questions.length, 0));
 
-  // schema.org's education markup: a Quiz made of Questions, each either a
-  // flashcard or a multiple-choice question with its options.
+  // schema.org's education markup: a Quiz made of the Questions the page prints.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Quiz",
@@ -175,21 +107,7 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
     about: quiz.categories.map((c) => ({ "@type": "Thing", name: CATEGORIES[c].name })),
     author: { "@type": "Person", "@id": SCHEMA_ID.person, name: SITE.author.name },
     isPartOf: { "@type": "WebSite", "@id": SCHEMA_ID.website },
-    hasPart: listed.map((q) => {
-      const question = { "@type": "Question", text: q.question, url: absoluteUrl(`/questions/${q.slug}`) };
-      if (!q.choices) {
-        return { ...question, eduQuestionType: "Flashcard", acceptedAnswer: { "@type": "Answer", text: q.answer } };
-      }
-      const { options, correct } = q.choices;
-      const answers = options.map((text, i) => ({ "@type": "Answer", position: i, text }));
-      return {
-        ...question,
-        eduQuestionType: "Multiple choice",
-        learningResourceType: "Practice problem",
-        suggestedAnswer: answers.filter((_, i) => i !== correct),
-        acceptedAnswer: { ...answers[correct], answerExplanation: { "@type": "Comment", text: q.answer } },
-      };
-    }),
+    hasPart: listed.map(questionSchema),
   };
 
   const breadcrumbs = {

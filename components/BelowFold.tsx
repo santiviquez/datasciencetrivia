@@ -9,21 +9,52 @@ import {
   isIndexable,
   pageTitle,
 } from "@/lib/questions";
-import { QUIZZES, QUIZ_SLUGS } from "@/lib/quiz";
+import { ALL_MULTIPLE_CHOICE, QUIZZES, QUIZ_CARD_COUNT, QUIZ_SLUGS, getHomeQuiz } from "@/lib/quiz";
+import ListedQuestion from "./ListedQuestion";
 
 /**
- * Everything under the game: the links a visitor or a crawler follows from
- * the homepage. It leads with the calculators and lists only the cards whose
- * answers clear the indexing bar, because this is the page search engines
- * come back to and its links should point at the pages we want judged. The
- * other cards are one click further, on /questions and the category hubs.
+ * Everything under the game: what a visitor or a crawler finds on the
+ * homepage besides the deck. It opens with a quiz printed in full, because
+ * this is the page search engines show for "data science quiz" and the only
+ * one they come back to, then the calculators. It lists only the cards whose
+ * answers clear the indexing bar, so its links point at the pages we want
+ * judged; the other cards are one click further, on /questions and the
+ * category hubs.
  */
 export default function BelowFold() {
   const full = getAllQuestions().filter(isIndexable);
+  const sample = getHomeQuiz();
 
   return (
     <div className="mx-auto w-full max-w-4xl px-6 py-16">
-      <section aria-labelledby="tools">
+      <section aria-labelledby="quiz">
+        <h2 id="quiz" className="font-[family-name:var(--font-display)] text-xl">
+          Data science quiz
+        </h2>
+        <p className="mt-2 text-sm text-[var(--muted)]">
+          {sample.length} of {QUIZ_CARD_COUNT} {ALL_MULTIPLE_CHOICE ? "multiple-choice questions" : "questions"}. Play
+          a round for a score:
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-3">
+          {QUIZ_SLUGS.map((s) => (
+            <li key={s}>
+              <Link
+                href={`/quiz/${s}`}
+                className="inline-block border-2 border-black px-3 py-1.5 text-xs font-semibold transition hover:bg-black hover:text-white"
+              >
+                {QUIZZES[s].name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ol className="mt-8 max-w-2xl space-y-5">
+          {sample.map((q, i) => (
+            <ListedQuestion key={q.id} q={q} n={i + 1} />
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="tools" className="mt-14">
         <h2 id="tools" className="font-[family-name:var(--font-display)] text-xl">
           Free calculators
         </h2>
@@ -77,31 +108,6 @@ export default function BelowFold() {
             </div>
           );
         })}
-      </section>
-
-      <section aria-labelledby="quizzes" className="mt-14">
-        <h2 id="quizzes" className="font-[family-name:var(--font-display)] text-xl">
-          Take a quiz
-        </h2>
-        <p className="mt-2 text-sm text-[var(--muted)]">
-          Ten questions, answers included, score at the end. Or read the{" "}
-          <Link href="/ai-history" className="underline underline-offset-2">
-            history of AI as a timeline
-          </Link>
-          .
-        </p>
-        <ul className="mt-5 flex flex-wrap gap-3">
-          {QUIZ_SLUGS.map((s) => (
-            <li key={s}>
-              <Link
-                href={`/quiz/${s}`}
-                className="inline-block border-2 border-black px-3 py-1.5 text-xs font-semibold transition hover:bg-black hover:text-white"
-              >
-                {QUIZZES[s].name}
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section aria-labelledby="categories" className="mt-14">

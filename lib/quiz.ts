@@ -1,13 +1,15 @@
 import {
   deckUpdated,
+  getAllQuestions,
   getCategoryStarters,
   getCategoryTopics,
   getQuestionsByCategory,
+  isIndexable,
   type CategoryKey,
   type QuestionWithSlug,
   type Topic,
 } from "./questions";
-import { latestDate } from "./site";
+import { absoluteUrl, latestDate } from "./site";
 import choiceList from "../content/choices.json";
 
 /**
@@ -200,6 +202,63 @@ export function getChoices(id: string): Choices | undefined {
   const all = [entry.right, ...entry.wrong];
   const options = all.includes("True") && all.includes("False") ? ["True", "False"] : shuffled(all, seededRandom(id));
   return { options, correct: options.indexOf(entry.right) };
+}
+
+/** A card as a page prints it under a game: with its options, when it has them. */
+export type ListedCard = QuestionWithSlug & { choices?: Choices };
+
+/**
+ * A printed card as schema.org education markup: a flashcard, or a
+ * multiple-choice question with its options and the explained answer.
+ */
+export function questionSchema(q: ListedCard) {
+  const question = { "@type": "Question", text: q.question, url: absoluteUrl(`/questions/${q.slug}`) };
+  if (!q.choices) {
+    return { ...question, eduQuestionType: "Flashcard", acceptedAnswer: { "@type": "Answer", text: q.answer } };
+  }
+  const { options, correct } = q.choices;
+  const answers = options.map((text, i) => ({ "@type": "Answer", position: i, text }));
+  return {
+    ...question,
+    eduQuestionType: "Multiple choice",
+    learningResourceType: "Practice problem",
+    suggestedAnswer: answers.filter((_, i) => i !== correct),
+    acceptedAnswer: { ...answers[correct], answerExplanation: { "@type": "Comment", text: q.answer } },
+  };
+}
+
+/**
+ * The ten questions the homepage prints, in this order. The homepage is the
+ * page search engines show for "data science quiz", so it carries a quiz of
+ * its own: a mix of the categories, every card with a full-length answer page
+ * behind it, and not the round any quiz page opens with, so no two pages
+ * print the same list. Picked so the right option's letter varies down the
+ * list; each card's option order is fixed by its id.
+ */
+const HOME_QUIZ_IDS = [
+  "ml-14",
+  "stats-238",
+  "ml-33",
+  "dl-144",
+  "stats-101",
+  "ml-48",
+  "genai-1",
+  "stats-102",
+  "genai-2",
+  "ml-61",
+];
+
+export function getHomeQuiz(): ListedCard[] {
+  const byId = new Map(getAllQuestions().map((q) => [q.id, q]));
+  return HOME_QUIZ_IDS.map((id) => {
+    const q = byId.get(id);
+    const choices = getChoices(id);
+    // A removed or shortened card would otherwise leave a gap, or a link to a page kept from Google.
+    if (!q || !choices || !isIndexable(q)) {
+      throw new Error(`lib/quiz.ts: the homepage quiz lists "${id}", which needs options and a full-length answer`);
+    }
+    return { ...q, choices };
+  });
 }
 
 /**
