@@ -4,6 +4,7 @@ import BelowFold from "@/components/BelowFold";
 import { SITE, HOME_UPDATED, absoluteUrl, homeDescription, latestDate } from "@/lib/site";
 import { PERSON_NODE, WEBSITE_NODE, SCHEMA_ID, ref } from "@/lib/schema";
 import { CATEGORIES, CATEGORY_KEYS, QUESTION_COUNT, deckUpdated, getAllQuestions } from "@/lib/questions";
+import { getHomeQuiz, questionSchema } from "@/lib/quiz";
 import { TOOLS_UPDATED } from "@/lib/tools";
 
 export const metadata: Metadata = {
@@ -36,6 +37,8 @@ export default function HomePage() {
         inLanguage: "en",
         isAccessibleForFree: true,
         learningResourceType: "Flashcards",
+        // The ten multiple-choice questions printed under the deck.
+        hasPart: getHomeQuiz().map(questionSchema),
       },
     ],
   };
