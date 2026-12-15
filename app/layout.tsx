@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Dela_Gothic_One, Maven_Pro, Poppins } from "next/font/google";
+import { preload } from "react-dom";
 import { FEED_PATH, SITE, absoluteUrl, homeDescription } from "@/lib/site";
 import { QUESTION_COUNT } from "@/lib/questions";
+import "./fonts.css";
 import "./globals.css";
 
-const maven = Maven_Pro({
-  subsets: ["latin"],
-  weight: ["500", "700", "900"],
-  variable: "--font-maven",
-  display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
-const dela = Dela_Gothic_One({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-dela",
-  display: "swap",
-});
+/** The Latin font files every page draws with; app/fonts.css loads the rest on demand. */
+const PRELOADED_FONTS = [
+  "maven-pro-latin",
+  "poppins-400-latin",
+  "poppins-500-latin",
+  "poppins-600-latin",
+  "dela-gothic-one-latin",
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -74,8 +63,11 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  for (const file of PRELOADED_FONTS) {
+    preload(`/fonts/${file}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
   return (
-    <html lang="en" className={`${maven.variable} ${poppins.variable} ${dela.variable}`}>
+    <html lang="en">
       <head>
         {/* Here and not in `metadata.alternates`: every page sets its own canonical there, which would drop it. */}
         <link rel="alternate" type="application/atom+xml" title={SITE.name} href={FEED_PATH} />
