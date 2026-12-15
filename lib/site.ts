@@ -37,6 +37,9 @@ export const HOME_UPDATED = "2026-12-14";
 /** Date the category pages' own layout last changed, as HOME_UPDATED for the homepage. */
 export const HUBS_UPDATED = "2026-12-06";
 
+/** Where the Atom feed lives (lib/feed.ts builds it); robots.txt and every page's head point at it. */
+export const FEED_PATH = "/feed.xml";
+
 /** The homepage's meta description, and the default for pages without their own. */
 export function homeDescription(count: number): string {
   return `Free data science quiz and flashcards. ${count} questions and answers on machine learning, statistics, deep learning, LLMs, MLOps and the history of AI. Test yourself or practise for interviews, no sign-up.`;

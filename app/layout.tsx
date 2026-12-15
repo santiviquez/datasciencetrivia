@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Dela_Gothic_One, Maven_Pro, Poppins } from "next/font/google";
-import { SITE, absoluteUrl, homeDescription } from "@/lib/site";
+import { FEED_PATH, SITE, absoluteUrl, homeDescription } from "@/lib/site";
 import { QUESTION_COUNT } from "@/lib/questions";
 import "./globals.css";
 
@@ -76,6 +76,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${maven.variable} ${poppins.variable} ${dela.variable}`}>
+      <head>
+        {/* Here and not in `metadata.alternates`: every page sets its own canonical there, which would drop it. */}
+        <link rel="alternate" type="application/atom+xml" title={SITE.name} href={FEED_PATH} />
+      </head>
       <body>
         <a
           href="#main"
