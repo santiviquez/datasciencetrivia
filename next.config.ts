@@ -46,7 +46,15 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // A font file never changes under its name (a new version gets a new
+      // name), so a browser may keep it instead of asking again on every page.
+      {
+        source: "/fonts/:file(.+\\.woff2)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
   },
   /**
    * Cards merged into a fuller duplicate keep their old URL alive with a
