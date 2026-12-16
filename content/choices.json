@@ -2058,5 +2058,133 @@
       "$4.17",
       "$4.47"
     ]
+  },
+  "stats-267": {
+    "right": "r = −0.85",
+    "wrong": [
+      "r = 0.60",
+      "r = 0.10",
+      "r = −0.30"
+    ]
+  },
+  "stats-268": {
+    "right": "0.65",
+    "wrong": [
+      "0.03",
+      "0.81",
+      "0.52"
+    ]
+  },
+  "stats-269": {
+    "right": "−0.7",
+    "wrong": [
+      "0.7",
+      "−2.1",
+      "−0.23"
+    ]
+  },
+  "stats-270": {
+    "right": "−1",
+    "wrong": [
+      "−2",
+      "1",
+      "−0.5"
+    ]
+  },
+  "stats-271": {
+    "right": "0.36",
+    "wrong": [
+      "0.60",
+      "0.77",
+      "0.30"
+    ]
+  },
+  "stats-272": {
+    "right": "1 standard deviation above the mean",
+    "wrong": [
+      "2 standard deviations above the mean",
+      "0.5 standard deviations above the mean",
+      "0.25 standard deviations above the mean"
+    ]
+  },
+  "stats-273": {
+    "right": "It can create, hide or reverse a correlation",
+    "wrong": [
+      "It can weaken a correlation but cannot create one",
+      "It always pulls r toward 0, whatever its position",
+      "It changes the regression slope but leaves r as it was"
+    ]
+  },
+  "stats-274": {
+    "right": "Datasets with near-identical statistics can look nothing alike",
+    "wrong": [
+      "Small samples often show strong correlations by chance alone",
+      "Summary statistics are more reliable than plots for small datasets",
+      "Correlation and regression give different answers on the same data"
+    ]
+  },
+  "stats-275": {
+    "right": "When the relationship is monotonic but not linear",
+    "wrong": [
+      "When both variables are roughly normally distributed",
+      "When one of the two variables is binary",
+      "When the relationship is linear and both variables are continuous"
+    ]
+  },
+  "stats-276": {
+    "right": "Spearman's is 1; Pearson's is about 0.98",
+    "wrong": [
+      "Both are exactly 1",
+      "Pearson's is 1; Spearman's is about 0.98",
+      "Both are about 0.98"
+    ]
+  },
+  "stats-277": {
+    "right": "There is good evidence it is not zero, but it is tiny",
+    "wrong": [
+      "The two variables are strongly related, but maybe not causally",
+      "x explains about 3% of the variance in y",
+      "A sample this large makes the p-value meaningless"
+    ]
+  },
+  "stats-278": {
+    "right": "Hiring by score narrows the range, which lowers r",
+    "wrong": [
+      "The two measures use different units, which lowers r",
+      "Scores were recorded before performance, which lowers r",
+      "The hired are a random sample of applicants, which lowers r"
+    ]
+  },
+  "stats-279": {
+    "right": "It is usually much weaker, since averaging hides variation",
+    "wrong": [
+      "It is about the same, since group averages are unbiased",
+      "It is usually stronger, since individuals outnumber countries",
+      "It has the opposite sign, since averaging reverses trends"
+    ]
+  },
+  "stats-280": {
+    "right": "Both trend over time, and any two trends correlate",
+    "wrong": [
+      "Longer series always produce stronger correlations",
+      "Measurement error is larger in data collected over time",
+      "Seasonal swings cancel out when two series are compared"
+    ]
+  },
+  "stats-281": {
+    "right": "The correlation of two variables after controlling for other variables",
+    "wrong": [
+      "The correlation computed on only one part of the sample",
+      "The share of the variance that two variables have in common",
+      "The correlation of one variable with the best linear combination of others"
+    ]
+  },
+  "stats-282": {
+    "right": "No: the slope is r times the ratio of the standard deviations",
+    "wrong": [
+      "No: r is the share of the variance in y that x explains",
+      "Yes: r is the slope of the least-squares line",
+      "Yes: whenever the relationship between x and y is linear"
+    ]
   }
 }

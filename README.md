@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://www.datasciencetrivia.com"><img src="https://img.shields.io/badge/play-datasciencetrivia.com-72D0EA?style=flat-square" alt="Play at datasciencetrivia.com"></a>
-  <a href="https://www.datasciencetrivia.com/quiz"><img src="https://img.shields.io/badge/quizzes-7-F2C86B?style=flat-square" alt="7 quizzes"></a>
+  <a href="https://www.datasciencetrivia.com/quiz"><img src="https://img.shields.io/badge/quizzes-9-F2C86B?style=flat-square" alt="9 quizzes"></a>
   <a href="#-on-autopilot"><img src="https://img.shields.io/badge/autopilot-on-BB92D4?style=flat-square" alt="Autopilot on"></a>
 </p>
 
@@ -65,10 +65,11 @@ And around the deck:
 - **[All questions and answers in Markdown](interview-questions/)**, one file
   per category, if you would rather read or search than flip cards.
 - **[Quizzes](https://www.datasciencetrivia.com/quiz)**: ten cards on one
-  topic, scored, with a result you can share. All eight are multiple choice,
+  topic, scored, with a result you can share. All nine are multiple choice,
   from [machine learning](https://www.datasciencetrivia.com/quiz/machine-learning),
-  [statistics](https://www.datasciencetrivia.com/quiz/statistics) and
-  [probability](https://www.datasciencetrivia.com/quiz/probability) to
+  [statistics](https://www.datasciencetrivia.com/quiz/statistics),
+  [probability](https://www.datasciencetrivia.com/quiz/probability) and
+  [correlation](https://www.datasciencetrivia.com/quiz/correlation) to
   [generative AI](https://www.datasciencetrivia.com/quiz/generative-ai) and
   [AI trivia](https://www.datasciencetrivia.com/quiz/ai-trivia).
 - **[The history of AI](https://www.datasciencetrivia.com/ai-history)** as a

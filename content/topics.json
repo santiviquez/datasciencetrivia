@@ -382,10 +382,35 @@
       ]
     },
     {
-      "name": "Experiments, bias and causal inference",
-      "lead": "Product data science interviews lean on this part: why correlation doesn't prove causation, how confounders, Simpson's paradox and selection or survivorship bias fake an effect, how CUPED makes an A/B test more sensitive, and the methods for when you can't randomize: difference-in-differences, instrumental variables and regression discontinuity.",
+      "name": "Correlation",
+      "lead": "Correlation questions start with what r measures and how it comes from covariance, then test what it misses: curves, outliers, restricted ranges, group averages and trends. The last card is the one every interviewer asks: why a correlation is not a cause.",
       "ids": [
-        "stats-206",
+        "stats-267",
+        "stats-95",
+        "stats-268",
+        "stats-269",
+        "stats-270",
+        "stats-282",
+        "stats-271",
+        "stats-272",
+        "stats-97",
+        "stats-273",
+        "stats-274",
+        "stats-275",
+        "stats-276",
+        "stats-96",
+        "stats-277",
+        "stats-278",
+        "stats-279",
+        "stats-280",
+        "stats-281",
+        "stats-206"
+      ]
+    },
+    {
+      "name": "Experiments, bias and causal inference",
+      "lead": "Product data science interviews lean on this part: how confounders, Simpson's paradox and selection or survivorship bias fake an effect, how CUPED makes an A/B test more sensitive, and the methods for when you can't randomize: difference-in-differences, instrumental variables and regression discontinuity.",
+      "ids": [
         "stats-102",
         "stats-207",
         "stats-209",
@@ -398,12 +423,9 @@
       ]
     },
     {
-      "name": "Correlation, regression and time series",
-      "lead": "Correlation questions check that you can tell covariance from correlation and know that a Pearson correlation of zero doesn't rule out a relationship. Regression questions are about diagnostics: residuals, R-squared and its adjusted version, heteroscedasticity and multicollinearity. Two cards cover autocorrelation and stationarity in time series.",
+      "name": "Regression and time series",
+      "lead": "Regression questions are about diagnostics: residuals, R-squared and its adjusted version, heteroscedasticity and multicollinearity. Two cards cover autocorrelation and stationarity in time series.",
       "ids": [
-        "stats-95",
-        "stats-97",
-        "stats-96",
         "stats-81",
         "stats-80",
         "stats-226",

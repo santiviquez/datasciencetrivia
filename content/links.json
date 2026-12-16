@@ -619,5 +619,28 @@
   ],
   "stats-260": [
     "base rate fallacy"
+  ],
+  "stats-272": [
+    "regression to the mean"
+  ],
+  "stats-274": [
+    "Anscombe's quartet"
+  ],
+  "stats-275": [
+    "Spearman's rank correlation",
+    "Spearman's correlation"
+  ],
+  "stats-278": [
+    "range restriction",
+    "restriction of range"
+  ],
+  "stats-279": [
+    "ecological fallacy"
+  ],
+  "stats-280": [
+    "spurious correlation"
+  ],
+  "stats-281": [
+    "partial correlation"
   ]
 }

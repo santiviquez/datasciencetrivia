@@ -2,7 +2,7 @@
 
 <!-- Generated from content/questions.json by `npm run export:questions`. Edit the JSON, not this file. -->
 
-83 statistics questions with short answers, from [Data Science Trivia](https://www.datasciencetrivia.com), free flashcards for data science and machine learning interviews. Inference, uncertainty and the ideas that people most often get subtly wrong in interviews.
+99 statistics questions with short answers, from [Data Science Trivia](https://www.datasciencetrivia.com), free flashcards for data science and machine learning interviews. Inference, uncertainty and the ideas that people most often get subtly wrong in interviews.
 
 Every question links to its page on the site, with a longer answer. To test yourself instead of reading, [flip through them as flashcards](https://www.datasciencetrivia.com/categories/statistics).
 
@@ -14,8 +14,9 @@ Every question links to its page on the site, with a longer answer. To test your
 - [Probability and distributions](#probability-and-distributions) (13)
 - [Probability puzzles](#probability-puzzles) (12)
 - [Hypothesis testing](#hypothesis-testing) (17)
-- [Experiments, bias and causal inference](#experiments-bias-and-causal-inference) (10)
-- [Correlation, regression and time series](#correlation-regression-and-time-series) (10)
+- [Correlation](#correlation) (20)
+- [Experiments, bias and causal inference](#experiments-bias-and-causal-inference) (9)
+- [Regression and time series](#regression-and-time-series) (7)
 - [Model errors and metrics](#model-errors-and-metrics) (5)
 - [PCA, clustering and divergences](#pca-clustering-and-divergences) (5)
 
@@ -415,15 +416,165 @@ Trying many analyses, such as different metrics, subgroups, outlier rules or sto
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-p-hacking)
 
-## Experiments, bias and causal inference
+## Correlation
 
-Product data science interviews lean on this part: why correlation doesn't prove causation, how confounders, Simpson's paradox and selection or survivorship bias fake an effect, how CUPED makes an A/B test more sensitive, and the methods for when you can't randomize: difference-in-differences, instrumental variables and regression discontinuity.
+Correlation questions start with what r measures and how it comes from covariance, then test what it misses: curves, outliers, restricted ranges, group averages and trends. The last card is the one every interviewer asks: why a correlation is not a cause.
+
+### Which correlation coefficient shows the strongest relationship?
+
+> **Flashcard:** Which correlation is the strongest: r = 0.60, r = −0.85, r = 0.10 or r = −0.30?
+
+r = −0.85. Strength is how close r is to 1 or −1, so compare absolute values; the sign only gives the direction.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/which-correlation-coefficient-is-the-strongest)
+
+### What is the difference between covariance and correlation?
+
+Correlation is covariance divided by the two standard deviations, so it is unitless and bounded in \[-1, 1\], while covariance carries the units of both variables and has no fixed scale. That is what makes correlation comparable across pairs; both only capture linear association.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-covariance-and-correlation)
+
+### How do you calculate correlation from covariance and standard deviations?
+
+> **Flashcard:** The covariance of X and Y is 13, and their standard deviations are 4 and 5. What is their correlation?
+
+0.65. Divide the covariance by the product of the two standard deviations: 13 / (4 × 5) = 0.65.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/correlation-from-covariance-and-standard-deviations)
+
+### What happens to a correlation when you rescale or shift a variable?
+
+> **Flashcard:** Two variables have a correlation of 0.7. What is the correlation after you multiply every x by −3 and add 10?
+
+−0.7. Adding a constant changes nothing, and multiplying by a negative number flips the sign of r without changing its size.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/correlation-after-rescaling-or-shifting-a-variable)
+
+### What is the correlation when every point lies on a straight line?
+
+> **Flashcard:** Every point in a dataset lies exactly on the line y = −2x + 5. What is the correlation between x and y?
+
+−1. Points that all sit on a downward-sloping line have a perfect negative correlation, however steep the line is.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/correlation-when-every-point-lies-on-a-line)
+
+### Is the correlation coefficient the same as the regression slope?
+
+> **Flashcard:** Does a correlation of 0.5 mean that y rises by 0.5 units for every one-unit increase in x?
+
+No. That would be the slope, and the slope is r multiplied by the ratio of the standard deviations: b = r · (σy / σx). The two match when x and y have the same standard deviation.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/is-the-correlation-coefficient-the-regression-slope)
+
+### How do you get R-squared from the correlation coefficient?
+
+> **Flashcard:** x and y have a correlation of 0.6. If you fit a simple linear regression of y on x, what is its R²?
+
+0.36. In a simple linear regression, R² is the square of the correlation: 0.6² = 0.36, so the line explains 36% of the variance in y.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/r-squared-from-the-correlation-coefficient)
+
+### What is regression to the mean?
+
+> **Flashcard:** Fathers' and sons' heights are linearly related with a correlation of 0.5. How tall, on average, are the sons of fathers who are 2 standard deviations above the mean?
+
+1 standard deviation above the mean. The predicted z-score is r times the father's: 0.5 × 2 = 1. That pull toward the average is regression to the mean.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-regression-to-the-mean)
+
+### Does zero correlation mean two variables are unrelated or independent?
+
+> **Flashcard:** If the Pearson correlation between two variables is 0, can we assume there is no relationship between them?
+
+No. A Pearson correlation of 0 only rules out a linear relationship. Two variables can be strongly related in a non-linear way, like y = x² with x symmetric around zero, and still have a correlation of exactly 0.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/if-pearson-correlation-is-0-between-two-variables-can-we-assume-that-there-isnt-any)
+
+### How do outliers affect the correlation coefficient?
+
+> **Flashcard:** How can a single outlier affect Pearson's correlation coefficient?
+
+It can change r a lot in either direction. One extreme point can create a strong correlation where there is none, hide a real one, or flip the sign.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/how-outliers-affect-the-correlation-coefficient)
+
+### What is Anscombe's quartet?
+
+> **Flashcard:** What does Anscombe's quartet demonstrate?
+
+That datasets with nearly identical summary statistics, including the same correlation, can look completely different when plotted. Always graph the data.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-anscombes-quartet)
+
+### Spearman vs Pearson correlation: when do you use each?
+
+> **Flashcard:** When should you use Spearman's rank correlation instead of Pearson's?
+
+When the relationship is monotonic but not linear, when the data are ranks or ordinal, or when outliers would distort Pearson's r. Spearman's is Pearson's correlation computed on the ranks.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/spearman-vs-pearson-correlation)
+
+### How do Pearson and Spearman correlations differ on a curved relationship?
+
+> **Flashcard:** For x = 1, 2, 3, 4, 5 and y = x², what are the Pearson and Spearman correlations?
+
+Spearman's is exactly 1 and Pearson's is about 0.98. y always rises with x, so the ranks agree perfectly, but the points curve away from a straight line.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/pearson-and-spearman-correlation-of-a-curve)
+
+### Is it possible to capture the correlation between a continuous and a categorical variable?
+
+Yes. Use the point-biserial correlation when the category has two levels, or one-way ANOVA with eta squared (the squared correlation ratio) for more levels; Kruskal-Wallis if the data are skewed. ANCOVA answers a different question: it compares group means while adjusting for a continuous covariate.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/is-it-possible-capture-the-correlation-between-continuous-and-categorical-variable)
+
+### Can a correlation be statistically significant but weak?
+
+> **Flashcard:** In a sample of 10,000 users, x and y have a correlation of r = 0.03 with a p-value below 0.01. What does that tell you?
+
+That there is good evidence the population correlation is not zero, and that it is tiny: r² = 0.0009, so x accounts for less than 0.1% of the variance in y. Significant does not mean strong.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/statistically-significant-but-weak-correlation)
+
+### What is restriction of range, and how does it affect a correlation?
+
+> **Flashcard:** A company hires its top interview scorers. Among them, scores barely correlate with job performance. Why might scores still predict it for all applicants?
+
+Range restriction. Only high scorers were hired, so the sample covers a narrow band of scores, and a correlation shrinks when the range of either variable is cut.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/restriction-of-range-and-correlation)
+
+### What is the ecological fallacy?
+
+> **Flashcard:** Across countries, average income and life expectancy have a correlation of 0.8. What does that say about the correlation among individual people?
+
+Very little. The correlation among individuals is usually much weaker and can even have the opposite sign. Reading a group-level correlation as if it held for individuals is the ecological fallacy.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-ecological-fallacy)
+
+### Why do unrelated time series show spurious correlations?
+
+> **Flashcard:** Why do two unrelated time series often show a strong correlation?
+
+Because both trend over time. Any two series that drift steadily up or down correlate strongly, whether or not they have anything to do with each other. Correlate their period-to-period changes instead.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/spurious-correlation-between-time-series)
+
+### What is a partial correlation?
+
+The correlation between two variables after the linear effect of one or more other variables has been removed from both. It shows how much of their association is left once those controls are accounted for.
+
+[Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-partial-correlation)
 
 ### Why doesn't correlation imply causation?
 
 Because an association can come from a confounder that drives both variables, from causation running the other way, from how the data were selected, or from chance. Only an experiment, or careful causal analysis of observational data, shows that changing one changes the other.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/why-doesnt-correlation-imply-causation)
+
+## Experiments, bias and causal inference
+
+Product data science interviews lean on this part: how confounders, Simpson's paradox and selection or survivorship bias fake an effect, how CUPED makes an A/B test more sensitive, and the methods for when you can't randomize: difference-in-differences, instrumental variables and regression discontinuity.
 
 ### What is a confounding variable, and how do you control for it?
 
@@ -487,29 +638,9 @@ A causal method for treatments assigned by a cutoff on a score, such as a schola
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-regression-discontinuity-design)
 
-## Correlation, regression and time series
+## Regression and time series
 
-Correlation questions check that you can tell covariance from correlation and know that a Pearson correlation of zero doesn't rule out a relationship. Regression questions are about diagnostics: residuals, R-squared and its adjusted version, heteroscedasticity and multicollinearity. Two cards cover autocorrelation and stationarity in time series.
-
-### What is the difference between covariance and correlation?
-
-Correlation is covariance divided by the two standard deviations, so it is unitless and bounded in \[-1, 1\], while covariance carries the units of both variables and has no fixed scale. That is what makes correlation comparable across pairs; both only capture linear association.
-
-[Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-covariance-and-correlation)
-
-### Does zero correlation mean two variables are unrelated or independent?
-
-> **Flashcard:** If pearson correlation is 0 between two variables can we assume that there isn't any relation between them?
-
-No. A Pearson correlation of 0 only rules out a linear relationship. Two variables can be strongly related in a non-linear way, like y = x² with x symmetric around zero, and still have a correlation of exactly 0.
-
-[Read the longer answer →](https://www.datasciencetrivia.com/questions/if-pearson-correlation-is-0-between-two-variables-can-we-assume-that-there-isnt-any)
-
-### Is it possible to capture the correlation between a continuous and a categorical variable?
-
-Yes. Use the point-biserial correlation when the category has two levels, or one-way ANOVA with eta squared (the squared correlation ratio) for more levels; Kruskal-Wallis if the data are skewed. ANCOVA answers a different question: it compares group means while adjusting for a continuous covariate.
-
-[Read the longer answer →](https://www.datasciencetrivia.com/questions/is-it-possible-capture-the-correlation-between-continuous-and-categorical-variable)
+Regression questions are about diagnostics: residuals, R-squared and its adjusted version, heteroscedasticity and multicollinearity. Two cards cover autocorrelation and stationarity in time series.
 
 ### What is a residual?
 

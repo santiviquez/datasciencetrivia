@@ -84,10 +84,12 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
   // What a one-category quiz covers, as links into that category's sections
   // (or, where the page lists every question, down to that topic's questions).
   const topics = getQuizTopics(slug);
+  // A quiz on a single section has no topics to link to or group by.
+  const sections = topics && topics.length > 1 ? topics : null;
   // The questions printed under the game: the opening round, or the whole quiz by topic.
   const groups: { name?: string; slug?: string; questions: ListedCard[] }[] =
     quiz.listAll && topics
-      ? topics.map((t) => ({ name: t.name, slug: t.slug, questions: t.questions.map(withChoices) }))
+      ? topics.map((t) => ({ name: sections ? t.name : undefined, slug: t.slug, questions: t.questions.map(withChoices) }))
       : [{ questions: initial }];
   const listed = groups.flatMap((g) => g.questions);
   const starts = groups.map((_, i) => groups.slice(0, i).reduce((sum, g) => sum + g.questions.length, 0));
@@ -176,9 +178,9 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
               ) : null}
               .
             </p>
-            {topics ? (
+            {sections ? (
               <nav aria-label="Topics in this quiz" className="mt-6 flex flex-wrap gap-3">
-                {topics.map((t) => (
+                {sections.map((t) => (
                   <Link
                     key={t.slug}
                     href={quiz.listAll ? `#${t.slug}` : `/categories/${CATEGORIES[quiz.categories[0]].slug}#${t.slug}`}
@@ -203,7 +205,7 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
             </h2>
             <p className="mt-2 text-sm text-[var(--muted)]">
               {quiz.listAll
-                ? "Every question in the quiz, by topic."
+                ? `Every question in the quiz${sections ? ", by topic" : ""}.`
                 : `The ${QUESTIONS_PER_QUIZ} questions this quiz opens with.`}{" "}
               Play first, then open one to check your answer.
             </p>
