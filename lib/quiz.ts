@@ -20,7 +20,7 @@ import choiceList from "../content/choices.json";
 export const QUESTIONS_PER_QUIZ = 10;
 
 /** Date the quiz pages' own layout or titles last changed. */
-export const QUIZ_UPDATED = "2026-12-13";
+export const QUIZ_UPDATED = "2026-12-16";
 
 /** Shortcut hints shown beside a quiz, in place of the deck's. */
 export const QUIZ_KEYS: [string, string][] = [
@@ -105,6 +105,16 @@ export const QUIZZES = {
     blurb: "Dice, coins, cards and Bayes' theorem: the probability puzzles interviews ask.",
     intro:
       "Ten probability questions: puzzles on dice, coins and cards, conditional probability and Bayes' theorem, expected values, and the distributions behind them.",
+    listAll: true,
+  },
+  // Likewise: "correlation quiz" is searched by itself.
+  correlation: {
+    name: "Correlation Quiz",
+    categories: ["stats"],
+    topics: ["correlation"],
+    blurb: "Reading r, Pearson against Spearman, outliers, and what a correlation can't tell you.",
+    intro:
+      "Ten correlation questions: what the coefficient measures and how to work it out, Pearson against Spearman, what outliers and narrow samples do to it, and why a correlation is not a cause.",
     listAll: true,
   },
   "generative-ai": {

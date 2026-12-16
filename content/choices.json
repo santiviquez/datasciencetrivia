@@ -2058,5 +2058,133 @@
       "$4.17",
       "$4.47"
     ]
+  },
+  "stats-267": {
+    "right": "r = −0.85",
+    "wrong": [
+      "r = 0.60",
+      "r = 0.10",
+      "r = −0.30"
+    ]
+  },
+  "stats-268": {
+    "right": "0.60",
+    "wrong": [
+      "0.03",
+      "0.75",
+      "0.48"
+    ]
+  },
+  "stats-269": {
+    "right": "−0.7",
+    "wrong": [
+      "0.7",
+      "−2.1",
+      "−0.23"
+    ]
+  },
+  "stats-270": {
+    "right": "−1",
+    "wrong": [
+      "−2",
+      "1",
+      "−0.5"
+    ]
+  },
+  "stats-271": {
+    "right": "0.36",
+    "wrong": [
+      "0.60",
+      "0.77",
+      "0.30"
+    ]
+  },
+  "stats-272": {
+    "right": "1 standard deviation above the mean",
+    "wrong": [
+      "2 standard deviations above the mean",
+      "0.5 standard deviations above the mean",
+      "0.25 standard deviations above the mean"
+    ]
+  },
+  "stats-273": {
+    "right": "It can raise r, lower r or flip its sign",
+    "wrong": [
+      "It can pull r toward 0 but cannot push it away from 0",
+      "It can change the regression slope but not r itself",
+      "It has little effect once n is above 30"
+    ]
+  },
+  "stats-274": {
+    "right": "Datasets with the same summary statistics can look nothing alike",
+    "wrong": [
+      "Small samples often show strong correlations by chance alone",
+      "Summary statistics are more reliable than plots for small datasets",
+      "Correlation and regression give different answers on the same data"
+    ]
+  },
+  "stats-275": {
+    "right": "When the relationship is monotonic but not linear",
+    "wrong": [
+      "When both variables are roughly normally distributed",
+      "When one of the two variables is binary",
+      "When the sample has more than 30 observations"
+    ]
+  },
+  "stats-276": {
+    "right": "Spearman's is 1; Pearson's is about 0.98",
+    "wrong": [
+      "Both are exactly 1",
+      "Pearson's is 1; Spearman's is about 0.98",
+      "Both are about 0.98"
+    ]
+  },
+  "stats-277": {
+    "right": "The correlation is probably not zero, but it is tiny",
+    "wrong": [
+      "The two variables are strongly related in this population",
+      "x explains about 3% of the variance in y",
+      "With a sample this large, it is probably a false positive"
+    ]
+  },
+  "stats-278": {
+    "right": "Hiring by score narrows the range, which lowers r",
+    "wrong": [
+      "The two measures use different units, which lowers r",
+      "Scores were recorded before performance, which lowers r",
+      "The hired are a random sample of applicants, which lowers r"
+    ]
+  },
+  "stats-279": {
+    "right": "Little: it is usually much weaker among individuals",
+    "wrong": [
+      "It is about the same, since averages are unbiased",
+      "It is usually stronger, since individuals outnumber countries",
+      "It is close to 0, since individuals vary at random"
+    ]
+  },
+  "stats-280": {
+    "right": "Both trend over time, and any two trends correlate",
+    "wrong": [
+      "Long series make any correlation statistically significant",
+      "Measurement error is larger in data collected over time",
+      "Seasonal swings cancel out when two series are compared"
+    ]
+  },
+  "stats-281": {
+    "right": "The correlation of two variables after removing the effect of others",
+    "wrong": [
+      "The correlation computed on only one part of the sample",
+      "The share of variance that two variables have in common",
+      "The correlation between one variable and several others combined"
+    ]
+  },
+  "stats-282": {
+    "right": "No: the slope is r times the ratio of the standard deviations",
+    "wrong": [
+      "No: r is the share of the variance in y that x explains",
+      "Yes: r is the slope of the least-squares line",
+      "Yes: whenever the relationship between x and y is linear"
+    ]
   }
 }
