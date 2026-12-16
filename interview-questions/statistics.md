@@ -436,9 +436,9 @@ Correlation is covariance divided by the two standard deviations, so it is unitl
 
 ### How do you calculate correlation from covariance and standard deviations?
 
-> **Flashcard:** The covariance of X and Y is 12, and their standard deviations are 4 and 5. What is their correlation?
+> **Flashcard:** The covariance of X and Y is 13, and their standard deviations are 4 and 5. What is their correlation?
 
-0.60. Divide the covariance by the product of the two standard deviations: 12 / (4 × 5) = 0.60.
+0.65. Divide the covariance by the product of the two standard deviations: 13 / (4 × 5) = 0.65.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/correlation-from-covariance-and-standard-deviations)
 
@@ -462,7 +462,7 @@ Correlation is covariance divided by the two standard deviations, so it is unitl
 
 > **Flashcard:** Does a correlation of 0.5 mean that y rises by 0.5 units for every one-unit increase in x?
 
-No. That would be the slope, and the slope is r multiplied by the ratio of the standard deviations: b = r · (σy / σx). The two are equal only when x and y have the same spread.
+No. That would be the slope, and the slope is r multiplied by the ratio of the standard deviations: b = r · (σy / σx). The two match when x and y have the same standard deviation.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/is-the-correlation-coefficient-the-regression-slope)
 
@@ -478,13 +478,13 @@ No. That would be the slope, and the slope is r multiplied by the ratio of the s
 
 > **Flashcard:** Fathers' and sons' heights are linearly related with a correlation of 0.5. How tall, on average, are the sons of fathers who are 2 standard deviations above the mean?
 
-About 1 standard deviation above the mean. The predicted z-score is r times the father's: 0.5 × 2 = 1. That pull toward the average is regression to the mean.
+1 standard deviation above the mean. The predicted z-score is r times the father's: 0.5 × 2 = 1. That pull toward the average is regression to the mean.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-regression-to-the-mean)
 
 ### Does zero correlation mean two variables are unrelated or independent?
 
-> **Flashcard:** If pearson correlation is 0 between two variables can we assume that there isn't any relation between them?
+> **Flashcard:** If the Pearson correlation between two variables is 0, can we assume there is no relationship between them?
 
 No. A Pearson correlation of 0 only rules out a linear relationship. Two variables can be strongly related in a non-linear way, like y = x² with x symmetric around zero, and still have a correlation of exactly 0.
 
@@ -530,15 +530,15 @@ Yes. Use the point-biserial correlation when the category has two levels, or one
 
 ### Can a correlation be statistically significant but weak?
 
-> **Flashcard:** In a sample of 10,000 users, a correlation of r = 0.03 has a p-value below 0.01. What does that tell you?
+> **Flashcard:** In a sample of 10,000 users, x and y have a correlation of r = 0.03 with a p-value below 0.01. What does that tell you?
 
-That the correlation is unlikely to be exactly zero, and that it is tiny: r² = 0.0009, so x accounts for less than 0.1% of the variance in y. Significant does not mean strong.
+That there is good evidence the population correlation is not zero, and that it is tiny: r² = 0.0009, so x accounts for less than 0.1% of the variance in y. Significant does not mean strong.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/statistically-significant-but-weak-correlation)
 
 ### What is restriction of range, and how does it affect a correlation?
 
-> **Flashcard:** A company finds that interview scores barely correlate with job performance among the people it hired. Why might the scores still predict performance well among all applicants?
+> **Flashcard:** A company hires its top interview scorers. Among them, scores barely correlate with job performance. Why might scores still predict it for all applicants?
 
 Range restriction. Only high scorers were hired, so the sample covers a narrow band of scores, and a correlation shrinks when the range of either variable is cut.
 
@@ -546,7 +546,7 @@ Range restriction. Only high scorers were hired, so the sample covers a narrow b
 
 ### What is the ecological fallacy?
 
-> **Flashcard:** Suppose that across countries, average income and average life expectancy have a correlation of 0.8. What does that say about the correlation between income and lifespan among individual people?
+> **Flashcard:** Across countries, average income and life expectancy have a correlation of 0.8. What does that say about the correlation among individual people?
 
 Very little. The correlation among individuals is usually much weaker and can even have the opposite sign. Reading a group-level correlation as if it held for individuals is the ecological fallacy.
 
@@ -562,7 +562,7 @@ Because both trend over time. Any two series that drift steadily up or down corr
 
 ### What is a partial correlation?
 
-The correlation between two variables after the linear effect of one or more other variables has been removed from both. It shows how much of their association is left once those controls are held fixed.
+The correlation between two variables after the linear effect of one or more other variables has been removed from both. It shows how much of their association is left once those controls are accounted for.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-partial-correlation)
 

@@ -1318,7 +1318,7 @@
   {
     "id": "stats-97",
     "category": "stats",
-    "question": "If pearson correlation is 0 between two variables can we assume that there isn't any relation between them?",
+    "question": "If the Pearson correlation between two variables is 0, can we assume there is no relationship between them?",
     "title": "Does zero correlation mean two variables are unrelated or independent?",
     "answer": "No. A Pearson correlation of 0 only rules out a linear relationship. Two variables can be strongly related in a non-linear way, like y = x² with x symmetric around zero, and still have a correlation of exactly 0.",
     "explanation": [
@@ -1329,7 +1329,7 @@
       "Always plot the data before trusting the coefficient, as Anscombe's quartet famously shows: four datasets with the same correlation of about 0.82 and completely different shapes. Spearman's rank correlation detects monotonic relationships, though it still gives 0 for y = x² on a symmetric range, because that curve isn't monotonic. For general dependence use mutual information or distance correlation, which is zero only when the variables are truly independent.",
       "Interview follow-ups: whether you can drop a feature because its correlation with the target is near zero (no: a tree model or an interaction term can still use it), and what a correlation of exactly 0 means for a simple linear regression of y on x (the fitted slope is 0, since the slope is cov(x, y) / var(x))."
     ],
-    "updated": "2026-11-15",
+    "updated": "2026-12-16",
     "slug": "if-pearson-correlation-is-0-between-two-variables-can-we-assume-that-there-isnt-any"
   },
   {
@@ -3960,12 +3960,12 @@
   {
     "id": "stats-268",
     "category": "stats",
-    "question": "The covariance of X and Y is 12, and their standard deviations are 4 and 5. What is their correlation?",
+    "question": "The covariance of X and Y is 13, and their standard deviations are 4 and 5. What is their correlation?",
     "title": "How do you calculate correlation from covariance and standard deviations?",
-    "answer": "0.60. Divide the covariance by the product of the two standard deviations: 12 / (4 × 5) = 0.60.",
+    "answer": "0.65. Divide the covariance by the product of the two standard deviations: 13 / (4 × 5) = 0.65.",
     "explanation": [
-      "Correlation is covariance put on a fixed scale: r = cov(X, Y) / (σX · σY) = 12 / 20 = 0.60. Dividing by both standard deviations cancels the units, which is why r always lands between −1 and 1 and can be compared across pairs of variables.",
-      "The usual slips are dividing by the variances, 12 / (16 × 25) = 0.03, or by only one of them: 12 / 16 = 0.75 or 12 / 25 = 0.48. A quick sanity check: the size of a covariance can never exceed σX · σY, here 20, so a covariance of 25 with these standard deviations would be impossible."
+      "Correlation is covariance put on a fixed scale: r = cov(X, Y) / (σX · σY) = 13 / 20 = 0.65. Dividing by both standard deviations cancels the units, so r can be compared across pairs of variables. And because a covariance can never be larger in size than σX · σY, r always lands between −1 and 1.",
+      "The usual slips are dividing by the variances, 13 / (16 × 25) ≈ 0.03, or by only one of them: 13 / 16 ≈ 0.81 or 13 / 25 = 0.52. That bound also gives a quick sanity check: with these standard deviations no covariance can exceed 20, so a reported covariance of 25 would have to be a mistake."
     ],
     "updated": "2026-12-16",
     "slug": "correlation-from-covariance-and-standard-deviations"
@@ -4014,7 +4014,7 @@
     "category": "stats",
     "question": "Fathers' and sons' heights are linearly related with a correlation of 0.5. How tall, on average, are the sons of fathers who are 2 standard deviations above the mean?",
     "title": "What is regression to the mean?",
-    "answer": "About 1 standard deviation above the mean. The predicted z-score is r times the father's: 0.5 × 2 = 1. That pull toward the average is regression to the mean.",
+    "answer": "1 standard deviation above the mean. The predicted z-score is r times the father's: 0.5 × 2 = 1. That pull toward the average is regression to the mean.",
     "explanation": [
       "In standardized units the regression line is z_y = r · z_x. With r = 0.5, the sons of very tall fathers are still tall, but on average only half as far from the mean. This happens whenever |r| is below 1, because part of any extreme value is luck that does not carry over.",
       "It is not a force that makes families more average, and it runs both ways: the fathers of sons 2 standard deviations above the mean are also only about 1 above on average. Francis Galton described it in 1886 from the heights of parents and their adult children. Forgetting it leads to false conclusions, such as crediting a treatment for the improvement of patients who were chosen because they were at their worst."
@@ -4030,7 +4030,7 @@
     "answer": "It can change r a lot in either direction. One extreme point can create a strong correlation where there is none, hide a real one, or flip the sign.",
     "explanation": [
       "Pearson's r is built from products of deviations from the two means, so a point far from both means contributes a huge product and can dominate the sum. Take x = 1, 2, 3, 4, 5 and y = 3, 1, 2, 1, 3, which have r = 0. Add the single point (20, 20) and r jumps to 0.97.",
-      "It works the other way too. Five points on the line y = x have r = 1; add the point (10, 0) and r falls to −0.25. So plot the data first. If the outlier is an error, fix or drop it. If it is real, report r with and without it, or use Spearman's rank correlation, which only sees the order of the values and is far less sensitive."
+      "It works the other way too. The points (1, 1), (2, 2) and so on up to (5, 5) have r = 1; add the point (10, 0) and r falls to −0.25. So plot the data first. If the outlier is an error, fix or drop it. If it is real, report r with and without it, or use Spearman's rank correlation, which only sees the order of the values and is less sensitive, especially in larger samples."
     ],
     "updated": "2026-12-16",
     "slug": "how-outliers-affect-the-correlation-coefficient"
@@ -4069,7 +4069,7 @@
     "answer": "Spearman's is exactly 1 and Pearson's is about 0.98. y always rises with x, so the ranks agree perfectly, but the points curve away from a straight line.",
     "explanation": [
       "The ranks of x and y are both 1 to 5 in the same order, so Spearman's ρ = 1. For Pearson's, the means are 3 and 11, the products of the deviations sum to 60 and the sums of squares are 10 and 374, so r = 60 / √(10 × 374) ≈ 0.981.",
-      "Pearson's r stays high because over this short range a parabola is nearly straight. Stretch the range or sharpen the curve and the gap widens: for y = eˣ with x from 1 to 10, Spearman's is still 1 and Pearson's falls to about 0.72. A Spearman's correlation well above Pearson's is a sign of a monotonic but curved relationship."
+      "Pearson's r stays high because a parabola over positive x never strays far from a straight line: even for x from 1 to 1,000 it is about 0.97. A sharper curve opens the gap: for y = eˣ with x from 1 to 10, Spearman's is still 1 and Pearson's falls to about 0.72. A Spearman's correlation well above Pearson's is a sign of a monotonic but curved relationship."
     ],
     "updated": "2026-12-16",
     "slug": "pearson-and-spearman-correlation-of-a-curve"
@@ -4077,11 +4077,11 @@
   {
     "id": "stats-277",
     "category": "stats",
-    "question": "In a sample of 10,000 users, a correlation of r = 0.03 has a p-value below 0.01. What does that tell you?",
+    "question": "In a sample of 10,000 users, x and y have a correlation of r = 0.03 with a p-value below 0.01. What does that tell you?",
     "title": "Can a correlation be statistically significant but weak?",
-    "answer": "That the correlation is unlikely to be exactly zero, and that it is tiny: r² = 0.0009, so x accounts for less than 0.1% of the variance in y. Significant does not mean strong.",
+    "answer": "That there is good evidence the population correlation is not zero, and that it is tiny: r² = 0.0009, so x accounts for less than 0.1% of the variance in y. Significant does not mean strong.",
     "explanation": [
-      "The test only asks whether r differs from 0, and its statistic, t = r √(n − 2) / √(1 − r²), grows with the sample size. Here t ≈ 3.0, which gives p ≈ 0.003. With enough data, almost any nonzero correlation is significant.",
+      "The test only asks whether the population correlation differs from 0, and its statistic, t = r √(n − 2) / √(1 − r²), grows with the sample size. Here t ≈ 3.0, which gives p ≈ 0.003. With enough data, almost any nonzero correlation is significant.",
       "Strength is a separate question, answered by r and r². Small samples show the reverse: with n = 10, even r = 0.6 is not significant at the 5% level (p ≈ 0.07). So report the coefficient with a confidence interval, not the p-value alone."
     ],
     "updated": "2026-12-16",
@@ -4090,7 +4090,7 @@
   {
     "id": "stats-278",
     "category": "stats",
-    "question": "A company finds that interview scores barely correlate with job performance among the people it hired. Why might the scores still predict performance well among all applicants?",
+    "question": "A company hires its top interview scorers. Among them, scores barely correlate with job performance. Why might scores still predict it for all applicants?",
     "title": "What is restriction of range, and how does it affect a correlation?",
     "answer": "Range restriction. Only high scorers were hired, so the sample covers a narrow band of scores, and a correlation shrinks when the range of either variable is cut.",
     "explanation": [
@@ -4103,11 +4103,11 @@
   {
     "id": "stats-279",
     "category": "stats",
-    "question": "Suppose that across countries, average income and average life expectancy have a correlation of 0.8. What does that say about the correlation between income and lifespan among individual people?",
+    "question": "Across countries, average income and life expectancy have a correlation of 0.8. What does that say about the correlation among individual people?",
     "title": "What is the ecological fallacy?",
     "answer": "Very little. The correlation among individuals is usually much weaker and can even have the opposite sign. Reading a group-level correlation as if it held for individuals is the ecological fallacy.",
     "explanation": [
-      "Averaging removes the variation between people inside each group, which is most of the variation there is. What remains is a smooth pattern between group means, so correlations of averages run high. In W. S. Robinson's 1950 study of the 1930 US census, being foreign-born and being illiterate had a correlation of +0.12 among individuals, yet across states the percentage foreign-born and the percentage illiterate correlated at −0.53: immigrants tended to settle in states where literacy was higher.",
+      "Averaging removes the variation between people inside each group, which is often most of the variation there is. What remains is a smooth pattern between group means, so correlations of averages run high. In W. S. Robinson's 1950 study of the 1930 US census, being foreign-born and being illiterate had a correlation of +0.12 among individuals, yet across states the percentage foreign-born and the percentage illiterate correlated at −0.53: immigrants tended to settle in states where literacy was higher.",
       "So a country-level r of 0.8 does not mean that income accounts for most of the differences in how long individual people live. The safe statement stays at the level of the data: richer countries tend to have longer-lived populations. To learn about individuals, you need individual-level data."
     ],
     "updated": "2026-12-16",
@@ -4120,8 +4120,8 @@
     "title": "Why do unrelated time series show spurious correlations?",
     "answer": "Because both trend over time. Any two series that drift steadily up or down correlate strongly, whether or not they have anything to do with each other. Correlate their period-to-period changes instead.",
     "explanation": [
-      "A shared trend acts like a hidden third variable, time. In Tyler Vigen's well-known example, the divorce rate in Maine and US margarine consumption per person both fell steadily from 2000 to 2009 and correlate at 0.99. Udny Yule described the problem in 1926 as nonsense correlations between time series, and Granger and Newbold named its regression form spurious regression in 1974.",
-      "The fix is to remove the trend before correlating: use differences (this period minus the last), growth rates or the residuals from a fitted trend. If the changes still move together, the link deserves attention. Two random walks show the same effect without any trend, because each wanders far from its mean, which is why non-stationary series need this care."
+      "Two series that both drift the same way line up whether or not they are related. In Tyler Vigen's well-known example, the divorce rate in Maine and US margarine consumption per person both fell between 2000 and 2009 and correlate at 0.99. The shared decline does most of the work; the rest is selection, because the pair was picked from thousands of series for the closest match.",
+      "The fix is to remove the trend before correlating: use differences (this period minus the last), growth rates or the residuals from a fitted trend. If the changes still move together, and the pair was not picked out of thousands, the link deserves attention. Two random walks show the same effect without any trend, because each wanders far from its mean. Udny Yule showed this in 1926 under the name nonsense correlations, and Granger and Newbold called the regression version spurious regression in 1974."
     ],
     "updated": "2026-12-16",
     "slug": "spurious-correlation-between-time-series"
@@ -4130,9 +4130,9 @@
     "id": "stats-281",
     "category": "stats",
     "question": "What is a partial correlation?",
-    "answer": "The correlation between two variables after the linear effect of one or more other variables has been removed from both. It shows how much of their association is left once those controls are held fixed.",
+    "answer": "The correlation between two variables after the linear effect of one or more other variables has been removed from both. It shows how much of their association is left once those controls are accounted for.",
     "explanation": [
-      "Compute it by regressing each of the two variables on the controls and correlating the two sets of residuals. With a single control z there is a shortcut: (r_xy − r_xz · r_yz) / √((1 − r_xz²)(1 − r_yz²)). Suppose ice cream sales and drownings correlate at 0.6 and each correlates at 0.8 with temperature. The partial correlation is (0.6 − 0.64) / 0.36 ≈ −0.11: once temperature is accounted for, almost nothing is left.",
+      "Compute it by regressing each of the two variables on the controls and correlating the two sets of residuals. With a single control z there is a shortcut: (r_xy − r_xz · r_yz) / √((1 − r_xz²)(1 − r_yz²)). Suppose ice cream sales and drownings correlate at 0.66 and each correlates at 0.8 with temperature. The partial correlation is (0.66 − 0.64) / 0.36 ≈ 0.06: once temperature is accounted for, almost nothing is left.",
       "A multiple regression coefficient has the same sign and the same significance test as the matching partial correlation, and the partial autocorrelation function used to pick the order of an AR model is built the same way. It only removes the linear effect of the variables you include, so an unmeasured confounder is still there. A semi-partial, or part, correlation removes the controls from only one of the two variables."
     ],
     "updated": "2026-12-16",
@@ -4143,7 +4143,7 @@
     "category": "stats",
     "question": "Does a correlation of 0.5 mean that y rises by 0.5 units for every one-unit increase in x?",
     "title": "Is the correlation coefficient the same as the regression slope?",
-    "answer": "No. That would be the slope, and the slope is r multiplied by the ratio of the standard deviations: b = r · (σy / σx). The two are equal only when x and y have the same spread.",
+    "answer": "No. That would be the slope, and the slope is r multiplied by the ratio of the standard deviations: b = r · (σy / σx). The two match when x and y have the same standard deviation.",
     "explanation": [
       "r is the slope in standardized units: a rise of one standard deviation in x goes with an average rise of r standard deviations in y. To get back to real units, multiply by σy / σx. With r = 0.5, σx = 2 years of experience and σy = 10,000 dollars of salary, the slope is 0.5 × 10,000 / 2 = 2,500 dollars per year.",
       "So a steep line can come with a weak correlation and a shallow line with a perfect one. The slope says how much y changes with x and depends on the units; r says how closely the points follow the line and does not. Report both: an effect can be large but noisy, or tiny but very consistent."
