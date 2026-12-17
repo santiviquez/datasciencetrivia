@@ -40,6 +40,19 @@ body {
   border-bottom-color: var(--color-history);
 }
 
+/*
+ * The card's text scrolls when a long answer does not fit. A soft edge marks
+ * the side that has more text beyond it, and only that side: the two white
+ * covers scroll with the text and hide the edge once its end is reached.
+ */
+.card-text {
+  background:
+    linear-gradient(#fff 35%, rgb(255 255 255 / 0)) top / 100% 28px no-repeat local,
+    linear-gradient(rgb(255 255 255 / 0), #fff 65%) bottom / 100% 28px no-repeat local,
+    linear-gradient(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0)) top / 100% 10px no-repeat scroll,
+    linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.14)) bottom / 100% 10px no-repeat scroll;
+}
+
 :where(a, button, [tabindex]):focus-visible {
   outline: 2px solid #319795;
   outline-offset: 3px;

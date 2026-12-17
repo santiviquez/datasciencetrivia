@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { CATEGORIES, type CategoryKey } from "@/lib/questions";
 
 interface TriviaCardProps {
@@ -10,6 +13,9 @@ interface TriviaCardProps {
   as?: "h1" | "p";
 }
 
+/** Space kept above an answer's first line when the card scrolls to it, in px. */
+const FIRST_LINE_GAP = 4;
+
 export default function TriviaCard({
   category,
   question,
@@ -20,6 +26,32 @@ export default function TriviaCard({
 }: TriviaCardProps) {
   const meta = CATEGORIES[category];
   const long = question.length > 105;
+  const body = useRef<HTMLDivElement>(null);
+  const answerText = useRef<HTMLParagraphElement>(null);
+
+  // On a small screen an answer can run past the bottom of the card. When
+  // someone reveals it, scroll the card's text just far enough to show the end
+  // of the answer, and never past its first line. A card you arrive at, even
+  // one that opens with its answer showing, starts at the top: its question
+  // has not been read yet.
+  const last = useRef<{ question: string; revealed: boolean } | null>(null);
+  useEffect(() => {
+    const before = last.current;
+    last.current = { question, revealed };
+    const el = body.current;
+    if (!el) return;
+    const shown = answerText.current;
+    const opened = before !== null && before.question === question && !before.revealed && revealed;
+    if (!opened || !shown) {
+      el.scrollTop = 0;
+      return;
+    }
+    const hidden = el.scrollHeight - el.clientHeight;
+    if (hidden <= 0) return;
+    const top = Math.max(0, Math.min(hidden, shown.offsetTop - FIRST_LINE_GAP));
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ top, behavior: still ? "auto" : "smooth" });
+  }, [question, revealed]);
 
   return (
     <article className="flex h-full max-h-[520px] min-h-[260px] w-[260px] flex-col border-[10px] border-black bg-white sm:w-[320px]">
@@ -38,7 +70,7 @@ export default function TriviaCard({
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">
+      <div ref={body} className="card-text relative flex min-h-0 flex-1 flex-col overflow-y-auto p-4">
         <QuestionTag
           className={`font-[family-name:var(--font-card)] uppercase ${
             long
@@ -50,7 +82,7 @@ export default function TriviaCard({
         </QuestionTag>
 
         {revealed ? (
-          <p className="mt-3 font-[family-name:var(--font-body)] text-[12px] leading-relaxed sm:text-[16px]">
+          <p ref={answerText} className="mt-3 font-[family-name:var(--font-body)] text-[12px] leading-relaxed sm:text-[16px]">
             {answer}
           </p>
         ) : null}
