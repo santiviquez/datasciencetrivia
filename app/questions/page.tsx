@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Author from "@/components/Author";
-import { SITE, absoluteUrl } from "@/lib/site";
+import { SITE, absoluteUrl, described } from "@/lib/site";
 import {
   CATEGORIES,
   CATEGORY_KEYS,
@@ -15,7 +15,9 @@ import {
 
 export const metadata: Metadata = {
   title: { absolute: `${QUESTION_COUNT} Data Science Interview Questions & Answers` },
-  description: `${QUESTION_COUNT} data science interview questions with answers, grouped by topic: machine learning, statistics, deep learning, LLMs, MLOps and the history of AI. Each topic opens with the questions to answer first.`,
+  description: described(
+    `${QUESTION_COUNT} data science interview questions with answers, grouped by topic: machine learning, statistics, deep learning, LLMs, MLOps and the history of AI.`,
+  ),
   alternates: { canonical: "/questions" },
   openGraph: {
     type: "website",

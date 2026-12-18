@@ -71,7 +71,7 @@ export const QUIZZES = {
   "data-science": {
     name: "Data Science Quiz",
     categories: ["ml", "stats"],
-    blurb: "Machine learning and statistics mixed, the way a data science interview mixes them.",
+    blurb: "Machine learning and statistics, mixed the way interviews mix them.",
     intro:
       "Ten questions drawn from machine learning and statistics together, because a data science interview rarely keeps them apart: hypothesis tests next to metrics, distributions next to models.",
   },
@@ -86,7 +86,7 @@ export const QUIZZES = {
   "deep-learning": {
     name: "Deep Learning Quiz",
     categories: ["dl"],
-    blurb: "Activations, gradient descent, regularization and the architectures built from them.",
+    blurb: "Activations, gradient descent, regularization and architectures.",
     intro:
       "Ten deep learning questions: activation functions, learning rates and optimizers, dropout and batch normalization, and the CNNs, RNNs and Transformers they make up.",
   },
@@ -102,7 +102,7 @@ export const QUIZZES = {
     name: "Probability Quiz",
     categories: ["stats"],
     topics: ["probability-puzzles", "probability-and-distributions"],
-    blurb: "Dice, coins, cards and Bayes' theorem: the probability puzzles interviews ask.",
+    blurb: "Dice, coins, cards and Bayes' theorem: the puzzles interviews ask.",
     intro:
       "Ten probability questions: puzzles on dice, coins and cards, conditional probability and Bayes' theorem, expected values, and the distributions behind them.",
     listAll: true,
@@ -112,7 +112,7 @@ export const QUIZZES = {
     name: "Correlation Quiz",
     categories: ["stats"],
     topics: ["correlation"],
-    blurb: "Reading r, Pearson against Spearman, outliers, and what a correlation can't tell you.",
+    blurb: "Reading r, Pearson against Spearman, outliers and causation.",
     intro:
       "Ten correlation questions: what the coefficient measures and how to work it out, Pearson against Spearman, what outliers and narrow samples do to it, and why a correlation is not a cause.",
     listAll: true,
@@ -120,7 +120,7 @@ export const QUIZZES = {
   "generative-ai": {
     name: "Generative AI and LLM Quiz",
     categories: ["genai"],
-    blurb: "Decoding, retrieval, fine-tuning and serving large language models.",
+    blurb: "Decoding, retrieval, fine-tuning and serving LLMs.",
     intro:
       "Ten questions on large language models in practice: temperature and top-p, retrieval-augmented generation, when to fine-tune, and what sets latency and cost.",
   },
@@ -129,7 +129,7 @@ export const QUIZZES = {
   "ai-trivia": {
     name: "AI Trivia Quiz",
     categories: ["history"],
-    blurb: "Artificial intelligence trivia: the people, papers and machines that built AI.",
+    blurb: "Artificial intelligence trivia: the people, papers and machines behind AI.",
     intro:
       "Ten artificial intelligence trivia questions from the history of the field: who invented what, when the famous datasets and libraries arrived, and the matches between people and machines that made headlines.",
     listAll: true,

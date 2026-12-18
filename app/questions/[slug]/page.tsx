@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GameScreen from "@/components/GameScreen";
-import { SITE, CONTENT_UPDATED, absoluteUrl } from "@/lib/site";
+import { SITE, CONTENT_UPDATED, absoluteUrl, snippet } from "@/lib/site";
 import { SCHEMA_ID } from "@/lib/schema";
 import { toolsForCard } from "@/lib/tools";
 import {
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   // A longer answer opens with a self-contained summary, which makes a better
   // snippet than a card answer that can be a single word.
   const summary = q.explanation?.[0] ?? q.answer;
-  const description = summary.length > 155 ? `${summary.slice(0, 152).trimEnd()}…` : summary;
+  const description = snippet(summary);
   const title = pageTitle(q);
 
   return {

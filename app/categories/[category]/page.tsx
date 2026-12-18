@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GameScreen from "@/components/GameScreen";
-import { SITE, absoluteUrl } from "@/lib/site";
+import { SITE, absoluteUrl, described } from "@/lib/site";
 import {
   CATEGORIES,
   CATEGORY_KEYS,
@@ -49,7 +49,7 @@ export async function generateMetadata({
     // "Flashcards" leads because it is what the page is and what people and
     // AI assistants search for ("machine learning interview flashcards").
     title: { absolute: `${subject} Flashcards: ${count} ${Kind} Questions & Answers` },
-    description: `${count} free ${inSentence(c.name)} flashcards with answers. Flip through the deck or read every answer. ${c.blurb}`,
+    description: described(`${count} free ${inSentence(subject)} flashcards with answers. ${c.blurb}`),
     alternates: { canonical: `/categories/${c.slug}` },
     openGraph: {
       type: "website",

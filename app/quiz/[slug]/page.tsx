@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import GameScreen from "@/components/GameScreen";
 import ListedQuestion from "@/components/ListedQuestion";
 import Quiz, { type QuizCard } from "@/components/Quiz";
-import { SITE, absoluteUrl } from "@/lib/site";
+import { SITE, absoluteUrl, described } from "@/lib/site";
 import { SCHEMA_ID } from "@/lib/schema";
 import { CATEGORIES, inSentence, type QuestionWithSlug } from "@/lib/questions";
 import {
@@ -21,7 +21,6 @@ import {
   isMultipleChoice,
   isQuizSlug,
   questionSchema,
-  quizFacts,
   quizSize,
   quizTitle,
   quizUpdated,
@@ -50,7 +49,8 @@ function toCard(q: QuestionWithSlug, choice: boolean): QuizCard {
 
 function quizDescription(slug: QuizSlug): string {
   const quiz = QUIZZES[slug];
-  return `A free ${inSentence(quiz.name)} to test your knowledge: ${quizFacts(slug)} ${quiz.blurb}`;
+  const answers = isMultipleChoice(slug) ? "answers explained" : "with answers";
+  return described(`Free ${inSentence(quiz.name)}: ${quizSize(slug)}, ${answers}, no sign-up. ${quiz.blurb}`);
 }
 
 export async function generateMetadata({
