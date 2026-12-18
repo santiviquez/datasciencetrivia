@@ -1,14 +1,16 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Author from "@/components/Author";
-import { CONTENT_UPDATED, SITE, absoluteUrl } from "@/lib/site";
+import { CONTENT_UPDATED, SITE, absoluteUrl, described } from "@/lib/site";
 import { SCHEMA_ID } from "@/lib/schema";
 import { CATEGORIES, pageTitle } from "@/lib/questions";
 import { TIMELINE_SPAN, getTimeline } from "@/lib/timeline";
 
 const PATH = "/ai-history";
 const TITLE = `History of Artificial Intelligence: A Timeline from ${TIMELINE_SPAN.from} to ${TIMELINE_SPAN.to}`;
-const DESCRIPTION = `The history of AI and machine learning in ${getTimeline().length} milestones, from Bayes' theorem and least squares through the perceptron, backpropagation and AlexNet to the Transformer and ChatGPT, each with a flashcard to test yourself.`;
+const DESCRIPTION = described(
+  `The history of AI in ${getTimeline().length} milestones, from Bayes' theorem and the perceptron to backpropagation, AlexNet, the Transformer and ChatGPT, each with a flashcard.`,
+);
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

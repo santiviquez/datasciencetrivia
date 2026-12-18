@@ -5,7 +5,7 @@ import { EXAMPLE_COUNTS, METRICS, formatMetric, total } from "@/lib/metrics";
 const SLUG = "confusion-matrix-calculator";
 const TITLE = "Confusion Matrix Calculator: Precision, Recall, F1, MCC and More";
 const DESCRIPTION =
-  "Free confusion matrix calculator. Enter true positives, false positives, false negatives and true negatives to get accuracy, precision, recall, F1 score, specificity, MCC, Cohen's kappa and 7 more metrics, with every formula worked out.";
+  "Free confusion matrix calculator. Enter the four counts to get accuracy, precision, recall, F1, specificity, MCC, Cohen's kappa and 7 more, each worked out.";
 
 export const metadata = toolMetadata(SLUG, TITLE, DESCRIPTION);
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Author from "@/components/Author";
-import { SITE, ABOUT_UPDATED, absoluteUrl } from "@/lib/site";
+import { SITE, ABOUT_UPDATED, absoluteUrl, described } from "@/lib/site";
 import { PERSON_NODE, WEBSITE_NODE, SCHEMA_ID, ref } from "@/lib/schema";
 import {
   CATEGORIES,
@@ -11,7 +11,9 @@ import {
   getQuestionsByCategory,
 } from "@/lib/questions";
 
-const DESCRIPTION = `${SITE.author.name} started this deck of ${QUESTION_COUNT} data science flashcards in 2019. Since October 2026 it runs on autopilot, as an experiment: an AI agent works on it 24/7.`;
+const DESCRIPTION = described(
+  `${SITE.author.name} started this deck of data science flashcards in 2019. Since October 2026 it runs on autopilot, as an experiment: an AI agent works on it 24/7.`,
+);
 
 export const metadata: Metadata = {
   title: "About",
