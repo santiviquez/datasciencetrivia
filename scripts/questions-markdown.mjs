@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://www.datasciencetrivia.com";
+export const SITE = "https://www.datasciencetrivia.com";
 
 export const OUT_DIR = "interview-questions";
 
@@ -24,7 +24,7 @@ export const OUT_DIR = "interview-questions";
 const FILE_NAMES = { history: "history-of-ai.md" };
 
 /** Category names, slugs and blurbs, read from lib/questions.ts so they can't drift. */
-function readCategories() {
+export function readCategories() {
   const source = readFileSync(join(root, "lib", "questions.ts"), "utf8");
   const pattern =
     /\n {2}(\w+): \{\s*slug: "([^"]+)",\s*name: "([^"]+)",[\s\S]*?blurb:\s*"((?:[^"\\]|\\.)*)"/g;
@@ -37,8 +37,23 @@ function readCategories() {
   }));
 }
 
+/** A URL slug for a question or a topic section. Mirrors slugify in lib/questions.ts. */
+export function slugify(text) {
+  const base = text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/['"“”’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (base.length <= 90) return base;
+  const cut = base.slice(0, 90);
+  const lastDash = cut.lastIndexOf("-");
+  return (lastDash > 40 ? cut.slice(0, lastDash) : cut).replace(/-+$/, "");
+}
+
 /** Escapes the characters that would turn card text into links or emphasis. */
-function md(text) {
+export function md(text) {
   return text.replace(/([\\`*_[\]|<>])/g, "\\$1");
 }
 
@@ -55,7 +70,7 @@ const NOTICE =
   "<!-- Generated from content/questions.json by `npm run export:questions`. Edit the JSON, not this file. -->";
 
 /** The anchor GitHub gives a heading, for the topic contents list. */
-const anchor = (heading) =>
+export const anchor = (heading) =>
   heading
     .toLowerCase()
     .replace(/[^a-z0-9 -]/g, "")
@@ -121,7 +136,7 @@ function renderIndex(categories, cards) {
     "## Practise instead of reading",
     "",
     `- [Flashcards](${SITE}): guess, flip the card, see how you did.`,
-    `- [Quizzes](${SITE}/quiz): ten questions per topic, marked as you go.`,
+    `- [Quizzes](${SITE}/quiz): ten multiple-choice questions a round, marked as you go. Every quiz question is [written out here too](../quizzes/README.md).`,
     `- [History of AI timeline](${SITE}/ai-history): the milestones behind the history cards.`,
     "",
     "---",

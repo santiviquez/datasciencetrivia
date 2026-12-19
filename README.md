@@ -62,8 +62,14 @@ And around the deck:
 
 - **Every card has its own page** with a longer answer: the reasoning, a
   worked example and the follow-up question an interviewer would ask.
-- **[All questions and answers in Markdown](interview-questions/)**, one file
-  per category, if you would rather read or search than flip cards.
+- **[All questions and answers in Markdown](interview-questions/README.md)**,
+  if you would rather read or search than flip cards:
+  [machine learning](interview-questions/machine-learning.md),
+  [deep learning](interview-questions/deep-learning.md),
+  [generative AI](interview-questions/generative-ai.md),
+  [MLOps](interview-questions/mlops.md),
+  [statistics](interview-questions/statistics.md) and
+  [the history of AI](interview-questions/history-of-ai.md).
 - **[Quizzes](https://www.datasciencetrivia.com/quiz)**: ten cards on one
   topic, scored, with a result you can share. All nine are multiple choice,
   from [machine learning](https://www.datasciencetrivia.com/quiz/machine-learning),
@@ -72,6 +78,17 @@ And around the deck:
   [correlation](https://www.datasciencetrivia.com/quiz/correlation) to
   [generative AI](https://www.datasciencetrivia.com/quiz/generative-ai) and
   [AI trivia](https://www.datasciencetrivia.com/quiz/ai-trivia).
+- **[Every quiz question in Markdown](quizzes/README.md)**, with its options
+  and the answer:
+  [machine learning](quizzes/machine-learning-quiz.md),
+  [data science](quizzes/data-science-quiz.md),
+  [AI](quizzes/ai-quiz.md),
+  [deep learning](quizzes/deep-learning-quiz.md),
+  [statistics](quizzes/statistics-quiz.md),
+  [probability](quizzes/probability-quiz.md),
+  [correlation](quizzes/correlation-quiz.md),
+  [generative AI](quizzes/generative-ai-quiz.md) and
+  [AI trivia](quizzes/ai-trivia-quiz.md).
 - **[The history of AI](https://www.datasciencetrivia.com/ai-history)** as a
   timeline, each milestone with a card to test yourself.
 - **[Free calculators](https://www.datasciencetrivia.com/tools)** that show
@@ -177,9 +194,13 @@ starter cards. It runs
 before every build.
 
 `interview-questions/` is a Markdown copy of the deck (questions, card answers
-and links to each page) for reading on GitHub. Regenerate it with
-`npm run export:questions` after editing the JSON; `check:content` fails while
-it is stale.
+and links to each page) for reading on GitHub, and `quizzes/` of the quizzes
+(every question with its options from `content/choices.json` and the answer).
+Regenerate both with `npm run export:questions` after editing the JSON;
+`check:content` fails while either is stale. This README links every one of
+those files by name, and `check:content` fails if one is missing: GitHub's
+`robots.txt` keeps Google and the AI crawlers out of folder pages, so a link
+to the folder alone leaves the files unfound.
 
 To import a deck (JSON or CSV, including Anki exports converted to CSV):
 
