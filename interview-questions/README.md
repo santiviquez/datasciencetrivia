@@ -18,7 +18,7 @@ Each question links to its own page on the site, with a longer answer: the mecha
 ## Practise instead of reading
 
 - [Flashcards](https://www.datasciencetrivia.com): guess, flip the card, see how you did.
-- [Quizzes](https://www.datasciencetrivia.com/quiz): ten questions per topic, marked as you go.
+- [Quizzes](https://www.datasciencetrivia.com/quiz): ten multiple-choice questions a round, marked as you go. Every quiz question is [written out here too](../quizzes/README.md).
 - [History of AI timeline](https://www.datasciencetrivia.com/ai-history): the milestones behind the history cards.
 
 ---
