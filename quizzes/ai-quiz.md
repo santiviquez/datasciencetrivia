@@ -48,7 +48,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Attention links any two tokens directly and trains in parallel.** Self-attention lets every token weigh every other token in one parallel step, instead of pushing information down a recurrent chain, so long-range dependencies survive and training parallelises. The cost is attention quadratic in sequence length. [Longer answer →](https://www.datasciencetrivia.com/questions/why-did-transformers-replace-rnns-for-most-nlp-tasks)
+**B. Attention links any two tokens directly and trains in parallel**. Self-attention lets every token weigh every other token in one parallel step, instead of pushing information down a recurrent chain, so long-range dependencies survive and training parallelises. The cost is attention quadratic in sequence length. [Longer answer →](https://www.datasciencetrivia.com/questions/why-did-transformers-replace-rnns-for-most-nlp-tasks)
 
 </details>
 
@@ -62,7 +62,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. BERT is a bidirectional encoder; GPT is a left-to-right decoder.** BERT is an encoder: bidirectional, trained by masking tokens, so every position sees both sides, which suits classification and embeddings but cannot generate. GPT is a causal decoder trained to predict the next token, which is what enables generation. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-bert-differ-from-a-gpt-style-model)
+**C. BERT is a bidirectional encoder; GPT is a left-to-right decoder**. BERT is an encoder: bidirectional, trained by masking tokens, so every position sees both sides, which suits classification and embeddings but cannot generate. GPT is a causal decoder trained to predict the next token, which is what enables generation. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-bert-differ-from-a-gpt-style-model)
 
 </details>
 
@@ -76,7 +76,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. It repeatedly merges the most frequent adjacent pair.** Text is cut into subword tokens from a fixed vocabulary; BPE builds that vocabulary from characters up, repeatedly merging the most frequent adjacent pair. So common words are one token, rare and non-English text cost more, and letters are invisible. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-byte-pair-encoding-tokenization-work)
+**C. It repeatedly merges the most frequent adjacent pair**. Text is cut into subword tokens from a fixed vocabulary; BPE builds that vocabulary from characters up, repeatedly merging the most frequent adjacent pair. So common words are one token, rare and non-English text cost more, and letters are invisible. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-byte-pair-encoding-tokenization-work)
 
 </details>
 
@@ -90,7 +90,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. A fixed-length vector placed so that similar meanings are close.** A fixed-length vector for text, an image or audio, placed so similar meanings land near each other, which turns search into a nearest-neighbour lookup. Vectors only compare within one model, and closeness is not relevance, hence rerankers. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-embedding)
+**B. A fixed-length vector placed so that similar meanings are close**. A fixed-length vector for text, an image or audio, placed so similar meanings land near each other, which turns search into a nearest-neighbour lookup. Vectors only compare within one model, and closeness is not relevance, hence rerankers. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-embedding)
 
 </details>
 
@@ -104,7 +104,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. How the next token is sampled.** How the next token is sampled: temperature flattens or sharpens the distribution, top-k keeps the k likeliest tokens, top-p the smallest set whose mass reaches p. Near zero for extraction and code; raise it only when you want variety. [Longer answer →](https://www.datasciencetrivia.com/questions/what-do-temperature-top-p-and-top-k-control)
+**C. How the next token is sampled**: temperature flattens or sharpens the distribution, top-k keeps the k likeliest tokens, top-p the smallest set whose mass reaches p. Near zero for extraction and code; raise it only when you want variety. [Longer answer →](https://www.datasciencetrivia.com/questions/what-do-temperature-top-p-and-top-k-control)
 
 </details>
 
@@ -118,7 +118,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Model size and training tokens should grow in equal proportion.** For a fixed compute budget, a language model's size and its number of training tokens should grow in equal proportion, which works out to roughly 20 training tokens per parameter. Hoffmann and colleagues at DeepMind showed in 2022 that most large models of the time were too big and undertrained. [Longer answer →](https://www.datasciencetrivia.com/questions/what-are-the-chinchilla-scaling-laws)
+**D. Model size and training tokens should grow in equal proportion**. For a fixed compute budget, a language model's size and its number of training tokens should grow in equal proportion, which works out to roughly 20 training tokens per parameter. Hoffmann and colleagues at DeepMind showed in 2022 that most large models of the time were too big and undertrained. [Longer answer →](https://www.datasciencetrivia.com/questions/what-are-the-chinchilla-scaling-laws)
 
 </details>
 
@@ -134,7 +134,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. When the model lacks facts that change or are private.** RAG when the model lacks knowledge: facts that change, are private, or need a citation. Fine-tuning when it lacks behaviour: a format, a tone, a narrow task. An index is cheaper to update than weights, so reach for RAG first. [Longer answer →](https://www.datasciencetrivia.com/questions/when-do-you-use-rag-instead-of-fine-tuning)
+**A. When the model lacks facts that change or are private**. RAG when the model lacks knowledge: facts that change, are private, or need a citation. Fine-tuning when it lacks behaviour: a format, a tone, a narrow task. An index is cheaper to update than weights, so reach for RAG first. [Longer answer →](https://www.datasciencetrivia.com/questions/when-do-you-use-rag-instead-of-fine-tuning)
 
 </details>
 
@@ -148,7 +148,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Small chunks are precise but lose context; large ones blur the match.** Small chunks retrieve precisely but strip the context that qualifies a fact; large ones keep context but dilute the embedding and spend tokens. Start near a few hundred tokens with some overlap, split on document structure, then tune against an eval set. [Longer answer →](https://www.datasciencetrivia.com/questions/what-are-the-tradeoffs-in-rag-chunk-size)
+**A. Small chunks are precise but lose context; large ones blur the match**. Small chunks retrieve precisely but strip the context that qualifies a fact; large ones keep context but dilute the embedding and spend tokens. Start near a few hundred tokens with some overlap, split on document structure, then tune against an eval set. [Longer answer →](https://www.datasciencetrivia.com/questions/what-are-the-tradeoffs-in-rag-chunk-size)
 
 </details>
 
@@ -162,7 +162,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Embeddings match paraphrase; keywords match rare exact strings.** Because they fail differently: embeddings match paraphrase but miss rare exact strings like error codes and part numbers, while BM25 matches those tokens and misses paraphrase. Hybrid search fuses both rankings, usually with a reranker on top. [Longer answer →](https://www.datasciencetrivia.com/questions/why-combine-embeddings-with-keyword-search)
+**A. Embeddings match paraphrase; keywords match rare exact strings**. Because they fail differently: embeddings match paraphrase but miss rare exact strings like error codes and part numbers, while BM25 matches those tokens and misses paraphrase. Hybrid search fuses both rankings, usually with a reranker on top. [Longer answer →](https://www.datasciencetrivia.com/questions/why-combine-embeddings-with-keyword-search)
 
 </details>
 
@@ -176,7 +176,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Score retrieval and generation separately.** Retrieval and generation separately. Retrieval: recall@k and nDCG on labelled question-document pairs. Generation: faithfulness (every claim supported by the context), relevance and citations. Many bad answers are retrieval failures. [Longer answer →](https://www.datasciencetrivia.com/questions/how-do-you-evaluate-a-rag-system)
+**D. Score retrieval and generation separately**. Retrieval and generation separately. Retrieval: recall@k and nDCG on labelled question-document pairs. Generation: faithfulness (every claim supported by the context), relevance and citations. Many bad answers are retrieval failures. [Longer answer →](https://www.datasciencetrivia.com/questions/how-do-you-evaluate-a-rag-system)
 
 </details>
 
@@ -190,7 +190,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. Tokens cost money and latency, and mid-prompt details get missed.** Tokens cost money and latency, and accuracy sags for material buried mid-prompt. Retrieving the 2k tokens that matter usually beats pasting 200k. Long windows are for genuinely long documents; prompt caching makes a stable prefix cheaper, not free. [Longer answer →](https://www.datasciencetrivia.com/questions/why-is-a-bigger-context-window-not-always-the-answer)
+**C. Tokens cost money and latency, and mid-prompt details get missed**. Tokens cost money and latency, and accuracy sags for material buried mid-prompt. Retrieving the 2k tokens that matter usually beats pasting 200k. Long windows are for genuinely long documents; prompt caching makes a stable prefix cheaper, not free. [Longer answer →](https://www.datasciencetrivia.com/questions/why-is-a-bigger-context-window-not-always-the-answer)
 
 </details>
 
@@ -206,7 +206,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. System: durable rules. User: the request. Tools: schemas it can call.** The system prompt sets durable role, rules and output format; the user prompt carries the request; tool definitions are schemas the model can call so your code fetches data or acts. The model never runs a tool itself: your application does, or the provider for hosted tools like web search. [Longer answer →](https://www.datasciencetrivia.com/questions/prompt-system-prompt-tools-what-does-each-do)
+**C. System: durable rules. User: the request. Tools: schemas it can call**. The system prompt sets durable role, rules and output format; the user prompt carries the request; tool definitions are schemas the model can call so your code fetches data or acts. The model never runs a tool itself: your application does, or the provider for hosted tools like web search. [Longer answer →](https://www.datasciencetrivia.com/questions/prompt-system-prompt-tools-what-does-each-do)
 
 </details>
 
@@ -220,7 +220,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. When the output format or rule is easier to show than to describe.** When the output format or labelling rule is easier to show than to describe: examples let the model infer the pattern in context, with no weight updates. They cost tokens on every call and can bias style, so add them where an eval shows a gain. [Longer answer →](https://www.datasciencetrivia.com/questions/when-do-few-shot-examples-beat-zero-shot-prompting)
+**C. When the output format or rule is easier to show than to describe**. When the output format or labelling rule is easier to show than to describe: examples let the model infer the pattern in context, with no weight updates. They cost tokens on every call and can bias style, so add them where an eval shows a gain. [Longer answer →](https://www.datasciencetrivia.com/questions/when-do-few-shot-examples-beat-zero-shot-prompting)
 
 </details>
 
@@ -234,7 +234,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Asking the model to write out its reasoning before the answer.** Prompting a model to write out intermediate reasoning steps before its final answer, either by showing worked examples or by adding an instruction such as "Let's think step by step". It improves accuracy on multi-step problems such as arithmetic and logic, at the cost of more output tokens. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-chain-of-thought-prompting)
+**D. Asking the model to write out its reasoning before the answer**. Prompting a model to write out intermediate reasoning steps before its final answer, either by showing worked examples or by adding an instruction such as "Let's think step by step". It improves accuracy on multi-step problems such as arithmetic and logic, at the cost of more output tokens. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-chain-of-thought-prompting)
 
 </details>
 
@@ -248,7 +248,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Grounding answers in retrieved sources and tool results.** Grounding, not scolding: retrieval with citations, permission to answer that it does not know, tool calls for facts and arithmetic, and a verification pass. The model optimises for the likeliest next token, not for truth, so instructions alone will not. [Longer answer →](https://www.datasciencetrivia.com/questions/what-actually-reduces-hallucinations)
+**B. Grounding answers in retrieved sources and tool results**. Grounding, not scolding: retrieval with citations, permission to answer that it does not know, tool calls for facts and arithmetic, and a verification pass. The model optimises for the likeliest next token, not for truth, so instructions alone will not. [Longer answer →](https://www.datasciencetrivia.com/questions/what-actually-reduces-hallucinations)
 
 </details>
 
@@ -262,7 +262,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. When the steps are known ahead of time.** Whenever the steps are known ahead of time. A fixed sequence of model calls and code is cheaper, faster and testable, and you can see which step broke. An agent earns its loop only when the next action depends on intermediate results. [Longer answer →](https://www.datasciencetrivia.com/questions/when-should-you-build-a-workflow-instead-of-an-agent)
+**A. When the steps are known ahead of time**. Whenever the steps are known ahead of time. A fixed sequence of model calls and code is cheaper, faster and testable, and you can see which step broke. An agent earns its loop only when the next action depends on intermediate results. [Longer answer →](https://www.datasciencetrivia.com/questions/when-should-you-build-a-workflow-instead-of-an-agent)
 
 </details>
 
@@ -278,7 +278,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Its behaviour, steered toward what human raters prefer.** Behaviour, not knowledge. Supervised fine-tuning on demonstrations, then a reward model trained on human preference pairs, then policy optimisation against it with a KL penalty to stay near the SFT model. DPO skips the reward model. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-rlhf-change-about-a-base-model)
+**A. Its behaviour, steered toward what human raters prefer**. Behaviour, not knowledge. Supervised fine-tuning on demonstrations, then a reward model trained on human preference pairs, then policy optimisation against it with a KL penalty to stay near the SFT model. DPO skips the reward model. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-rlhf-change-about-a-base-model)
 
 </details>
 
@@ -292,7 +292,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Preference fine-tuning with no separate reward model.** Direct preference optimization: aligning a language model to human preferences by training directly on pairs of preferred and rejected answers with a simple classification-style loss. It targets the same objective as RLHF without training a separate reward model or running reinforcement learning. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-dpo)
+**B. Preference fine-tuning with no separate reward model**. Direct preference optimization: aligning a language model to human preferences by training directly on pairs of preferred and rejected answers with a simple classification-style loss. It targets the same objective as RLHF without training a separate reward model or running reinforcement learning. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-dpo)
 
 </details>
 
@@ -306,7 +306,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Fine-tuning that freezes the weights and learns a low-rank update.** Low-rank adaptation: a fine-tuning method that freezes a model's weights and learns a small low-rank update for chosen weight matrices, W + BA. It trains a fraction of a percent of the parameters, and the update can be merged into W afterwards, so inference costs nothing extra. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-lora)
+**A. Fine-tuning that freezes the weights and learns a low-rank update**. Low-rank adaptation: a fine-tuning method that freezes a model's weights and learns a small low-rank update for chosen weight matrices, W + BA. It trains a fraction of a percent of the parameters, and the update can be merged into W afterwards, so inference costs nothing extra. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-lora)
 
 </details>
 
@@ -320,7 +320,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Using a strong model to grade other models' outputs.** Using a strong language model to grade outputs, either scoring one answer against a rubric or picking the better of two. It scales the evaluation of open-ended text, where exact-match metrics fail, but the judge has biases you have to measure against human labels. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-llm-as-a-judge)
+**A. Using a strong model to grade other models' outputs**. Using a strong language model to grade outputs, either scoring one answer against a rubric or picking the better of two. It scales the evaluation of open-ended text, where exact-match metrics fail, but the judge has biases you have to measure against human labels. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-llm-as-a-judge)
 
 </details>
 
@@ -334,7 +334,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. N-gram overlap metrics: BLEU leans on precision, ROUGE on recall.** Metrics that score generated text by its n-gram overlap with reference texts. BLEU, built for machine translation, is precision-oriented: how many of the output's n-grams appear in the references. ROUGE, built for summarization, is recall-oriented: how many of the reference's n-grams the output recovers. [Longer answer →](https://www.datasciencetrivia.com/questions/what-are-bleu-and-rouge-scores)
+**C. N-gram overlap metrics: BLEU leans on precision, ROUGE on recall**. Metrics that score generated text by its n-gram overlap with reference texts. BLEU, built for machine translation, is precision-oriented: how many of the output's n-grams appear in the references. ROUGE, built for summarization, is recall-oriented: how many of the reference's n-grams the output recovers. [Longer answer →](https://www.datasciencetrivia.com/questions/what-are-bleu-and-rouge-scores)
 
 </details>
 
@@ -350,7 +350,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Saved attention keys and values per request; they fill GPU memory.** Attention keys and values for the prefix, cached per layer, so each new token attends over saved state instead of recomputing the sequence. The cache grows with batch size, sequence length and layers, so GPU memory rather than compute limits throughput. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-kv-cache-and-why-does-it-cap-concurrency)
+**A. Saved attention keys and values per request; they fill GPU memory**. Attention keys and values for the prefix, cached per layer, so each new token attends over saved state instead of recomputing the sequence. The cache grows with batch size, sequence length and layers, so GPU memory rather than compute limits throughput. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-kv-cache-and-why-does-it-cap-concurrency)
 
 </details>
 
@@ -364,7 +364,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Groups of query heads share one key head and one value head.** An attention variant in which groups of query heads share one key head and one value head. It shrinks the KV cache, and the memory traffic of generating each token, by the group size while keeping quality close to full multi-head attention. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-grouped-query-attention)
+**B. Groups of query heads share one key head and one value head**. An attention variant in which groups of query heads share one key head and one value head. It shrinks the KV cache, and the memory traffic of generating each token, by the group size while keeping quality close to full multi-head attention. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-grouped-query-attention)
 
 </details>
 
@@ -378,7 +378,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Exact attention computed in tiles, never storing the full matrix.** An exact implementation of attention that is faster because it never writes the full n × n attention matrix to GPU memory. It computes attention in tiles that fit in fast on-chip memory, using an online softmax, so it moves far less data and its memory use grows linearly with sequence length. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-flashattention)
+**A. Exact attention computed in tiles, never storing the full matrix**. An exact implementation of attention that is faster because it never writes the full n × n attention matrix to GPU memory. It computes attention in tiles that fit in fast on-chip memory, using an online softmax, so it moves far less data and its memory use grows linearly with sequence length. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-flashattention)
 
 </details>
 
@@ -392,7 +392,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. A small model drafts tokens and the large model verifies them.** A way to speed up LLM generation: a small draft model proposes several tokens, and the large model checks all of them in one forward pass, keeping the longest accepted run. With the right acceptance rule the output follows exactly the large model's distribution, so it gets faster with no loss in quality. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-speculative-decoding)
+**D. A small model drafts tokens and the large model verifies them**. A way to speed up LLM generation: a small draft model proposes several tokens, and the large model checks all of them in one forward pass, keeping the longest accepted run. With the right acceptance rule the output follows exactly the large model's distribution, so it gets faster with no loss in quality. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-speculative-decoding)
 
 </details>
 
@@ -406,7 +406,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. A router sends each token to a few of many expert sub-networks.** A model whose feed-forward layers are split into many expert networks, with a router that sends each token to only a few of them. Total parameters can grow without a matching rise in compute per token, so an MoE model gets more capacity for a given inference cost. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-mixture-of-experts-moe-model)
+**B. A router sends each token to a few of many expert sub-networks**. A model whose feed-forward layers are split into many expert networks, with a router that sends each token to only a few of them. Total parameters can grow without a matching rise in compute per token, so an MoE model gets more capacity for a given inference cost. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-mixture-of-experts-moe-model)
 
 </details>
 
@@ -422,7 +422,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. The loss function.** A loss function. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-gradient-descent-tries-to-minimize)
+**D. The loss function**. A loss function. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-gradient-descent-tries-to-minimize)
 
 </details>
 
@@ -436,7 +436,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. How many examples each weight update uses.** How many examples each update uses: batch gradient descent uses the whole training set, stochastic gradient descent (SGD) one example, and mini-batch gradient descent a small batch, typically 32 to 512. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-batch-mini-batch-and-stochastic-gradient-descent)
+**B. How many examples each weight update uses**. How many examples each update uses: batch gradient descent uses the whole training set, stochastic gradient descent (SGD) one example, and mini-batch gradient descent a small batch, typically 32 to 512. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-batch-mini-batch-and-stochastic-gradient-descent)
 
 </details>
 
@@ -450,7 +450,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. One full pass over the entire training set.** A full training pass over the entire dataset such that each example has been seen once. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-epoch)
+**C. One full pass over the entire training set**. A full training pass over the entire dataset such that each example has been seen once. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-epoch)
 
 </details>
 
@@ -464,7 +464,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. The examples processed together for one weight update.** The set of training examples processed together in one forward and one backward pass, producing one weight update. The number of examples in it is the batch size. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-batch)
+**B. The examples processed together for one weight update**. The set of training examples processed together in one forward and one backward pass, producing one weight update. The number of examples in it is the batch size. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-batch)
 
 </details>
 
@@ -478,7 +478,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. True: each update needs only one example or one small batch.** True [Longer answer →](https://www.datasciencetrivia.com/questions/stochastic-gradient-descent-is-the-proper-technique-to-use-when-the-full-dataset-doesnt)
+**C. True: each update needs only one example or one small batch**. [Longer answer →](https://www.datasciencetrivia.com/questions/stochastic-gradient-descent-is-the-proper-technique-to-use-when-the-full-dataset-doesnt)
 
 </details>
 
@@ -490,7 +490,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/gradient-descent-is-an-algorithm-used-to-minimize-overfitting-in-neural-networks)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/gradient-descent-is-an-algorithm-used-to-minimize-overfitting-in-neural-networks)
 
 </details>
 
@@ -504,7 +504,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. An optimizer that gives each parameter its own learning rate.** A sophisticated gradient descent algorithm that rescales the gradients of each parameter, effectively giving each parameter an independent learning rate. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-adagrad)
+**C. An optimizer that gives each parameter its own learning rate**. A sophisticated gradient descent algorithm that rescales the gradients of each parameter, effectively giving each parameter an independent learning rate. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-adagrad)
 
 </details>
 
@@ -518,7 +518,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. The step size of each gradient descent update.** The step size of gradient descent: each update moves the weights by the learning rate times the gradient. Too high and the loss oscillates or diverges; too low and training crawls. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-learning-rate)
+**A. The step size of each gradient descent update**. The step size of gradient descent: each update moves the weights by the learning rate times the gradient. Too high and the loss oscillates or diverges; too low and training crawls. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-learning-rate)
 
 </details>
 
@@ -532,7 +532,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. The units in each layer all learn the same thing.** The network can't learn useful features: every unit in a layer computes the same output and gets the same gradient, so the symmetry never breaks. With tanh or ReLU the weights don't move at all; with sigmoid they move in lockstep. Use small random weights instead. [Longer answer →](https://www.datasciencetrivia.com/questions/what-if-we-set-all-the-weights-of-a-neural-network-to-0)
+**C. The units in each layer all learn the same thing**. The network can't learn useful features: every unit in a layer computes the same output and gets the same gradient, so the symmetry never breaks. With tanh or ReLU the weights don't move at all; with sigmoid they move in lockstep. Use small random weights instead. [Longer answer →](https://www.datasciencetrivia.com/questions/what-if-we-set-all-the-weights-of-a-neural-network-to-0)
 
 </details>
 
@@ -544,7 +544,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. False.** False: with zero weights every unit in a layer computes the same thing and receives the same gradient, so the symmetry never breaks and the layer behaves like a single neuron. Use small random values scaled to the layer's size: He (variance 2/fan\_in) for ReLU, Xavier (variance 2/(fan\_in + fan\_out)) for tanh. Biases can start at zero. [Longer answer →](https://www.datasciencetrivia.com/questions/initializing-a-neural-networks-weights-with-zero-is-our-best-bet-to-allow-the-network-to)
+**B. False**: with zero weights every unit in a layer computes the same thing and receives the same gradient, so the symmetry never breaks and the layer behaves like a single neuron. Use small random values scaled to the layer's size: He (variance 2/fan\_in) for ReLU, Xavier (variance 2/(fan\_in + fan\_out)) for tanh. Biases can start at zero. [Longer answer →](https://www.datasciencetrivia.com/questions/initializing-a-neural-networks-weights-with-zero-is-our-best-bet-to-allow-the-network-to)
 
 </details>
 
@@ -558,7 +558,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. PyTorch, TensorFlow and JAX.** Keras is a popular high-level API that runs on top of them; older frameworks include Caffe and Theano. [Longer answer →](https://www.datasciencetrivia.com/questions/name-three-different-deep-learning-frameworks)
+**B. PyTorch, TensorFlow and JAX**. Keras is a popular high-level API that runs on top of them; older frameworks include Caffe and Theano. [Longer answer →](https://www.datasciencetrivia.com/questions/name-three-different-deep-learning-frameworks)
 
 </details>
 
@@ -574,7 +574,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Without them, stacked layers collapse into one linear map.** Without a nonlinear activation, stacked layers collapse into one linear map: W₂(W₁x + b₁) + b₂ is just another linear function of x. Activation functions add the nonlinearity that lets a neural network learn complex functions, such as XOR, that no linear model can represent. [Longer answer →](https://www.datasciencetrivia.com/questions/why-do-we-need-activation-functions)
+**D. Without them, stacked layers collapse into one linear map**. Without a nonlinear activation, stacked layers collapse into one linear map: W₂(W₁x + b₁) + b₂ is just another linear function of x. Activation functions add the nonlinearity that lets a neural network learn complex functions, such as XOR, that no linear model can represent. [Longer answer →](https://www.datasciencetrivia.com/questions/why-do-we-need-activation-functions)
 
 </details>
 
@@ -588,7 +588,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. False: its essential role is to add nonlinearity.** False. The fire-or-not idea comes from early step-function neurons. An activation function's essential role is to add nonlinearity, without which stacked layers collapse into one linear map. [Longer answer →](https://www.datasciencetrivia.com/questions/in-neural-networks-an-activation-functions-most-essential-role-is-to-decide-whether-a)
+**C. False: its essential role is to add nonlinearity**. The fire-or-not idea comes from early step-function neurons. An activation function's essential role is to add nonlinearity, without which stacked layers collapse into one linear map. [Longer answer →](https://www.datasciencetrivia.com/questions/in-neural-networks-an-activation-functions-most-essential-role-is-to-decide-whether-a)
 
 </details>
 
@@ -602,7 +602,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. ReLU.** ReLU, the rectified linear unit, max(0, x). It is cheap and its gradient is exactly 1 on the positive side, so it does not saturate as sigmoid and tanh do, which is much of why deep stacks became trainable. Its failure mode is dead units stuck at zero. [Longer answer →](https://www.datasciencetrivia.com/questions/which-activation-function-follows-these-rules-if-input-is-negative-or-zero-output-is-0)
+**A. ReLU**, the rectified linear unit, max(0, x). It is cheap and its gradient is exactly 1 on the positive side, so it does not saturate as sigmoid and tanh do, which is much of why deep stacks became trainable. Its failure mode is dead units stuck at zero. [Longer answer →](https://www.datasciencetrivia.com/questions/which-activation-function-follows-these-rules-if-input-is-negative-or-zero-output-is-0)
 
 </details>
 
@@ -616,7 +616,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. max(0, x): no saturation for positive inputs, and cheap to compute.** ReLU, max(0, x), zeroes negative inputs and passes positive ones through. Unlike sigmoid it doesn't saturate for positive inputs, where its gradient is 1, so it greatly reduces vanishing gradients in deep networks, and it is cheaper to compute. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-relu-how-is-it-better-than-sigmoid)
+**B. max(0, x): no saturation for positive inputs, and cheap to compute**. ReLU, max(0, x), zeroes negative inputs and passes positive ones through. Unlike sigmoid it doesn't saturate for positive inputs, where its gradient is 1, so it greatly reduces vanishing gradients in deep networks, and it is cheaper to compute. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-relu-how-is-it-better-than-sigmoid)
 
 </details>
 
@@ -630,7 +630,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. It saturates at both ends, so gradients vanish.** It saturates: for large positive or negative inputs its gradient is nearly zero, which causes vanishing gradients in deep networks. Its outputs are also always positive rather than zero-centered. Tanh fixes the centering but still saturates, which is why ReLU took over. [Longer answer →](https://www.datasciencetrivia.com/questions/what-are-the-problems-with-sigmoid-as-an-activation-function)
+**C. It saturates at both ends, so gradients vanish**. It saturates: for large positive or negative inputs its gradient is nearly zero, which causes vanishing gradients in deep networks. Its outputs are also always positive rather than zero-centered. Tanh fixes the centering but still saturates, which is why ReLU took over. [Longer answer →](https://www.datasciencetrivia.com/questions/what-are-the-problems-with-sigmoid-as-an-activation-function)
 
 </details>
 
@@ -644,7 +644,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. 0 and 1.** 0 and 1, which is what makes it the right output layer for a binary probability. Inside a deep network it is a poor choice: gradients vanish once inputs saturate at either tail, and its output is not zero-centered, so ReLU-family activations replaced it in hidden layers. [Longer answer →](https://www.datasciencetrivia.com/questions/sigmoid-squishes-values-to-be-between)
+**B. 0 and 1**, which is what makes it the right output layer for a binary probability. Inside a deep network it is a poor choice: gradients vanish once inputs saturate at either tail, and its output is not zero-centered, so ReLU-family activations replaced it in hidden layers. [Longer answer →](https://www.datasciencetrivia.com/questions/sigmoid-squishes-values-to-be-between)
 
 </details>
 
@@ -658,7 +658,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. Turns scores into class probabilities that sum to 1.** Provides probabilities for each possible class in a multi-class classification model. The probabilities add up to exactly 1. [Longer answer →](https://www.datasciencetrivia.com/questions/explain-what-a-softmax-function-does)
+**C. Turns scores into class probabilities that sum to 1**. Provides probabilities for each possible class in a multi-class classification model. The probabilities add up to exactly 1. [Longer answer →](https://www.datasciencetrivia.com/questions/explain-what-a-softmax-function-does)
 
 </details>
 
@@ -670,7 +670,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/softmax-is-an-activation-function-that-always-returns-the-input-value-if-its-positive-and)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/softmax-is-an-activation-function-that-always-returns-the-input-value-if-its-positive-and)
 
 </details>
 
@@ -682,7 +682,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/relu-is-an-activation-function-that-given-an-input-vector-generates-an-output-where-the)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/relu-is-an-activation-function-that-given-an-input-vector-generates-an-output-where-the)
 
 </details>
 
@@ -698,7 +698,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Each unit is zeroed at random during training.** During training, each unit in a layer is set to zero independently with probability p on every forward pass, so each gradient step trains a different random sub-network. At inference no units are dropped. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-dropout-regularization-works-in-deep-learning)
+**D. Each unit is zeroed at random during training**. During training, each unit in a layer is set to zero independently with probability p on every forward pass, so each gradient step trains a different random sub-network. At inference no units are dropped. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-dropout-regularization-works-in-deep-learning)
 
 </details>
 
@@ -710,7 +710,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/as-the-dropout-ratio-used-in-a-neural-network-increases-the-networks-capacity-also)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/as-the-dropout-ratio-used-in-a-neural-network-increases-the-networks-capacity-also)
 
 </details>
 
@@ -722,7 +722,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/dropout-is-an-excellent-regularization-technique-that-speeds-the-training-process)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/dropout-is-an-excellent-regularization-technique-that-speeds-the-training-process)
 
 </details>
 
@@ -734,7 +734,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. False.** False: it is a normalization layer, not a backpropagation technique. It standardizes each activation across the mini-batch, then rescales with learned parameters, which smooths optimization and allows higher learning rates. Batch statistics also add noise, so it regularizes mildly. [Longer answer →](https://www.datasciencetrivia.com/questions/batch-normalization-is-an-efficient-backpropagation-technique-that-allows-neural-networks)
+**B. False**: it is a normalization layer, not a backpropagation technique. It standardizes each activation across the mini-batch, then rescales with learned parameters, which smooths optimization and allows higher learning rates. Batch statistics also add noise, so it regularizes mildly. [Longer answer →](https://www.datasciencetrivia.com/questions/batch-normalization-is-an-efficient-backpropagation-technique-that-allows-neural-networks)
 
 </details>
 
@@ -746,7 +746,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. True.** [Longer answer →](https://www.datasciencetrivia.com/questions/as-the-number-of-hidden-layers-increases-in-a-neural-network-its-capacity-also-increases)
+**A. True**. [Longer answer →](https://www.datasciencetrivia.com/questions/as-the-number-of-hidden-layers-increases-in-a-neural-network-its-capacity-also-increases)
 
 </details>
 
@@ -760,7 +760,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. True: for continuous functions, given a wide enough hidden layer.** True with conditions: by the universal approximation theorem, one hidden layer with enough units and a non-polynomial activation can approximate any continuous function on a closed, bounded domain. With no hidden layer, a network only draws linear boundaries and can't even fit XOR. [Longer answer →](https://www.datasciencetrivia.com/questions/a-neural-network-with-a-single-layer-is-capable-of-approximating-any-function)
+**B. True: for continuous functions, given a wide enough hidden layer**. True with conditions: by the universal approximation theorem, one hidden layer with enough units and a non-polynomial activation can approximate any continuous function on a closed, bounded domain. With no hidden layer, a network only draws linear boundaries and can't even fit XOR. [Longer answer →](https://www.datasciencetrivia.com/questions/a-neural-network-with-a-single-layer-is-capable-of-approximating-any-function)
 
 </details>
 
@@ -776,7 +776,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. A filter and a slice of the input matrix.** Convolutional filter and a slice of an input matrix. [Longer answer →](https://www.datasciencetrivia.com/questions/which-ones-are-two-actors-in-a-convolutional-operation)
+**B. A filter and a slice of the input matrix**. Convolutional filter and a slice of an input matrix. [Longer answer →](https://www.datasciencetrivia.com/questions/which-ones-are-two-actors-in-a-convolutional-operation)
 
 </details>
 
@@ -790,7 +790,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Downsampling feature maps by summarizing small windows.** Pooling downsamples each feature map by summarizing small windows, usually with the max or the average. It reduces spatial size and computation, lets deeper layers cover a larger part of the input, and makes features somewhat robust to small shifts. It has no learned weights. [Longer answer →](https://www.datasciencetrivia.com/questions/whats-pooling-in-cnn-why-do-we-need-it)
+**A. Downsampling feature maps by summarizing small windows**. Pooling downsamples each feature map by summarizing small windows, usually with the max or the average. It reduces spatial size and computation, lets deeper layers cover a larger part of the input, and makes features somewhat robust to small shifts. It has no learned weights. [Longer answer →](https://www.datasciencetrivia.com/questions/whats-pooling-in-cnn-why-do-we-need-it)
 
 </details>
 
@@ -804,7 +804,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. False: convolution is translation equivariant, not invariant.** False as stated: convolution layers are translation equivariant, and pooling makes a CNN only approximately invariant to small shifts. [Longer answer →](https://www.datasciencetrivia.com/questions/convolutional-neural-networks-are-translation-invariant)
+**C. False: convolution is translation equivariant, not invariant**. False as stated: convolution layers are translation equivariant, and pooling makes a CNN only approximately invariant to small shifts. [Longer answer →](https://www.datasciencetrivia.com/questions/convolutional-neural-networks-are-translation-invariant)
 
 </details>
 
@@ -818,7 +818,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. A recurrent network with a cell state and three gates.** A Long Short-Term Memory network: a recurrent neural network with a cell state and three gates (forget, input and output) that decide what to erase, write and expose at each step, which lets it learn dependencies across long sequences. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-lstm)
+**D. A recurrent network with a cell state and three gates**. A Long Short-Term Memory network: a recurrent neural network with a cell state and three gates (forget, input and output) that decide what to erase, write and expose at each step, which lets it learn dependencies across long sequences. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-lstm)
 
 </details>
 
@@ -832,7 +832,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. A recurrent cell with two gates and no separate cell state.** A Gated Recurrent Unit: a recurrent neural network cell with two gates, reset and update, and no separate cell state. It is a simpler alternative to the LSTM, with about 25% fewer parameters, and it usually performs about as well. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-gru)
+**C. A recurrent cell with two gates and no separate cell state**. A Gated Recurrent Unit: a recurrent neural network cell with two gates, reset and update, and no separate cell state. It is a simpler alternative to the LSTM, with about 25% fewer parameters, and it usually performs about as well. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-gru)
 
 </details>
 
@@ -846,7 +846,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. A generator and a discriminator.** A generator that turns noise into samples and a discriminator that judges them real or fake, trained against each other in a minimax game. The tension is the point and also the difficulty: unstable training and mode collapse, where the generator serves one convincing output. [Longer answer →](https://www.datasciencetrivia.com/questions/which-are-the-two-components-of-a-generative-adversarial-network)
+**B. A generator and a discriminator**. A generator that turns noise into samples and a discriminator that judges them real or fake, trained against each other in a minimax game. The tension is the point and also the difficulty: unstable training and mode collapse, where the generator serves one convincing output. [Longer answer →](https://www.datasciencetrivia.com/questions/which-are-the-two-components-of-a-generative-adversarial-network)
 
 </details>
 
@@ -860,7 +860,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. It creates new examples from random noise.** It creates new examples. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-function-of-the-generator-in-a-gan)
+**B. It creates new examples from random noise**. It creates new examples. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-function-of-the-generator-in-a-gan)
 
 </details>
 
@@ -874,7 +874,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. It tells real examples from generated ones.** Determine whether examples are real or fake. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-function-of-the-discriminator-in-a-gan)
+**D. It tells real examples from generated ones**. Determine whether examples are real or fake. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-function-of-the-discriminator-in-a-gan)
 
 </details>
 
@@ -888,7 +888,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. A network that learns to reproduce its input through a small code.** A neural network trained to reproduce its input: an encoder compresses it into a small code and a decoder rebuilds it. The input is its own target, so it needs no labels and counts as unsupervised, or self-supervised, learning. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-autoencoder)
+**D. A network that learns to reproduce its input through a small code**. A neural network trained to reproduce its input: an encoder compresses it into a small code and a decoder rebuilds it. The input is its own target, so it needs no labels and counts as unsupervised, or self-supervised, learning. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-autoencoder)
 
 </details>
 
@@ -904,7 +904,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. Each token is rebuilt as a weighted mix of every token's values.** A layer in which each token builds its new representation as a weighted average of every token's value vector, with the weights set by how well its query matches their keys: softmax(QKᵀ / √dₖ)V. Each token can draw on any other token directly, whatever the distance between them. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-self-attention)
+**C. Each token is rebuilt as a weighted mix of every token's values**. A layer in which each token builds its new representation as a weighted average of every token's value vector, with the weights set by how well its query matches their keys: softmax(QKᵀ / √dₖ)V. Each token can draw on any other token directly, whatever the distance between them. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-self-attention)
 
 </details>
 
@@ -918,7 +918,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Several attention operations run in parallel, then combined.** Running several attention operations in parallel, each with its own learned projections of the queries, keys and values into a smaller subspace, then concatenating the results and projecting them back. Different heads can track different relationships, such as nearby words, syntax or what a pronoun refers to, within the same layer. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-multi-head-attention)
+**A. Several attention operations run in parallel, then combined**. Running several attention operations in parallel, each with its own learned projections of the queries, keys and values into a smaller subspace, then concatenating the results and projecting them back. Different heads can track different relationships, such as nearby words, syntax or what a pronoun refers to, within the same layer. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-multi-head-attention)
 
 </details>
 
@@ -932,7 +932,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Information about each token's position in the sequence.** Information about each token's position, added to or mixed into its representation, because self-attention on its own treats the input as an unordered set. The original Transformer added fixed sine and cosine waves of different frequencies; most current LLMs use rotary position embeddings (RoPE) instead. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-positional-encoding-in-transformers)
+**D. Information about each token's position in the sequence**. Information about each token's position, added to or mixed into its representation, because self-attention on its own treats the input as an unordered set. The original Transformer added fixed sine and cosine waves of different frequencies; most current LLMs use rotary position embeddings (RoPE) instead. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-positional-encoding-in-transformers)
 
 </details>
 
@@ -946,7 +946,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. Because of the residual connections.** [Longer answer →](https://www.datasciencetrivia.com/questions/why-did-the-output-dimension-of-all-the-embedding-and-sublayers-of-original-transformer)
+**C. Because of the residual connections**. [Longer answer →](https://www.datasciencetrivia.com/questions/why-did-the-output-dimension-of-all-the-embedding-and-sublayers-of-original-transformer)
 
 </details>
 
@@ -960,7 +960,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Decoding that keeps the k best partial sequences at each step.** A decoding method that keeps the k most probable partial sequences, the beam, at each step instead of only the single best next token. It finds higher-probability outputs than greedy decoding, which can commit early to a token that leads nowhere, at roughly k times the cost. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-beam-search)
+**B. Decoding that keeps the k best partial sequences at each step**. A decoding method that keeps the k most probable partial sequences, the beam, at each step instead of only the single best next token. It finds higher-probability outputs than greedy decoding, which can commit early to a token that leads nowhere, at roughly k times the cost. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-beam-search)
 
 </details>
 
@@ -976,7 +976,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Area of overlap divided by area of union.** A measure of overlap between a predicted region and the ground truth: the area of their intersection divided by the area of their union. It runs from 0 for no overlap to 1 for a perfect match and is the standard score for detection boxes and segmentation masks. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-intersection-over-union-iou)
+**A. Area of overlap divided by area of union**. A measure of overlap between a predicted region and the ground truth: the area of their intersection divided by the area of their union. It runs from 0 for no overlap to 1 for a perfect match and is the standard score for detection boxes and segmentation masks. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-intersection-over-union-iou)
 
 </details>
 
@@ -990,7 +990,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Cross-entropy that down-weights easy examples.** A version of cross-entropy that down-weights easy examples: FL = −(1 − p\_t)^γ log(p\_t), where p\_t is the probability given to the true class. With γ \> 0, well-classified examples contribute little, so training concentrates on the hard ones; γ = 0 gives back cross-entropy. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-focal-loss)
+**D. Cross-entropy that down-weights easy examples**. A version of cross-entropy that down-weights easy examples: FL = −(1 − p\_t)^γ log(p\_t), where p\_t is the probability given to the true class. With γ \> 0, well-classified examples contribute little, so training concentrates on the hard ones; γ = 0 gives back cross-entropy. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-focal-loss)
 
 </details>
 
@@ -1004,7 +1004,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Pulling related pairs together and pushing unrelated ones apart.** Learning representations by pulling the embeddings of related pairs together and pushing unrelated ones apart, for example two augmented crops of the same photo, or an image and its caption. It needs no class labels, only a way to say which examples belong together. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-contrastive-learning)
+**A. Pulling related pairs together and pushing unrelated ones apart**. Learning representations by pulling the embeddings of related pairs together and pushing unrelated ones apart, for example two augmented crops of the same photo, or an image and its caption. It needs no class labels, only a way to say which examples belong together. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-contrastive-learning)
 
 </details>
 
@@ -1018,7 +1018,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Training a small student to match a larger teacher's outputs.** Training a smaller student model to imitate a larger teacher by matching the teacher's full output probabilities, not just the hard labels. The soft probabilities carry extra information, such as which wrong classes are close to the right one, so the student learns more from each example. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-knowledge-distillation)
+**A. Training a small student to match a larger teacher's outputs**. Training a smaller student model to imitate a larger teacher by matching the teacher's full output probabilities, not just the hard labels. The soft probabilities carry extra information, such as which wrong classes are close to the right one, so the student learns more from each example. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-knowledge-distillation)
 
 </details>
 
@@ -1032,7 +1032,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. True.** [Longer answer →](https://www.datasciencetrivia.com/questions/a-categorical-feature-is-a-feature-that-can-only-take-a-limited-number-of-possible-values)
+**A. True**. [Longer answer →](https://www.datasciencetrivia.com/questions/a-categorical-feature-is-a-feature-that-can-only-take-a-limited-number-of-possible-values)
 
 </details>
 
@@ -1044,7 +1044,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/one-hot-encoding-is-an-excellent-solution-to-transform-categorical-features-with-high)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/one-hot-encoding-is-an-excellent-solution-to-transform-categorical-features-with-high)
 
 </details>
 
@@ -1058,7 +1058,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. True: each input gets exactly one of three or more classes.** True, when there are three or more classes: each input gets exactly one label. With two classes it's binary classification; when an input can carry several labels at once, it's multi-label classification. [Longer answer →](https://www.datasciencetrivia.com/questions/the-type-of-problem-where-you-need-to-classify-the-input-into-a-single-class-is-called)
+**D. True: each input gets exactly one of three or more classes**. True, when there are three or more classes: each input gets exactly one label. With two classes it's binary classification; when an input can carry several labels at once, it's multi-label classification. [Longer answer →](https://www.datasciencetrivia.com/questions/the-type-of-problem-where-you-need-to-classify-the-input-into-a-single-class-is-called)
 
 </details>
 
@@ -1070,7 +1070,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. True.** [Longer answer →](https://www.datasciencetrivia.com/questions/precision-is-a-performance-metric-that-defines-a-classification-models-ability-to)
+**A. True**. [Longer answer →](https://www.datasciencetrivia.com/questions/precision-is-a-performance-metric-that-defines-a-classification-models-ability-to)
 
 </details>
 
@@ -1082,7 +1082,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. True.** [Longer answer →](https://www.datasciencetrivia.com/questions/recall-is-a-performance-metric-that-defines-a-classification-models-ability-to-identify)
+**A. True**. [Longer answer →](https://www.datasciencetrivia.com/questions/recall-is-a-performance-metric-that-defines-a-classification-models-ability-to-identify)
 
 </details>
 
@@ -1098,7 +1098,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Yes: Richard Price presented it two years later, in 1763.** Yes. Bayes died in 1761, and his friend Richard Price edited his essay and presented it to the Royal Society in December 1763, two years later. Pierre-Simon Laplace, working independently, stated the same principle in 1774 and developed it further over the following decades, notably in his Théorie analytique des probabilités (1812). [Longer answer →](https://www.datasciencetrivia.com/questions/was-bayess-theorem-published-after-his-death)
+**B. Yes: Richard Price presented it two years later, in 1763**. Bayes died in 1761, and his friend Richard Price edited his essay and presented it to the Royal Society in December 1763, two years later. Pierre-Simon Laplace, working independently, stated the same principle in 1774 and developed it further over the following decades, notably in his Théorie analytique des probabilités (1812). [Longer answer →](https://www.datasciencetrivia.com/questions/was-bayess-theorem-published-after-his-death)
 
 </details>
 
@@ -1112,7 +1112,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Adrien-Marie Legendre.** [Longer answer →](https://www.datasciencetrivia.com/questions/the-least-squares-method-was-published-by-a-famous-french-mathematician-called)
+**D. Adrien-Marie Legendre**. [Longer answer →](https://www.datasciencetrivia.com/questions/the-least-squares-method-was-published-by-a-famous-french-mathematician-called)
 
 </details>
 
@@ -1126,7 +1126,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Bayes' theorem.** Bayes' theorem, which Laplace had found independently in 1774 and set out here as a general principle for inferring causes from observed events. The same book is also known for Laplace's central limit theorem. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1812-laplace-published-theorie-analytique-des-probabilites-in-which-he-defines-a)
+**A. Bayes' theorem**, which Laplace had found independently in 1774 and set out here as a general principle for inferring causes from observed events. The same book is also known for Laplace's central limit theorem. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1812-laplace-published-theorie-analytique-des-probabilites-in-which-he-defines-a)
 
 </details>
 
@@ -1140,7 +1140,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. False: the chains date from a 1906 paper, before the poem study.** False. Markov introduced the chains in a 1906 paper on the law of large numbers for dependent variables. His 1913 study of vowel and consonant sequences in the first 20,000 letters of Pushkin's Eugene Onegin was their first application to real data, not their origin. [Longer answer →](https://www.datasciencetrivia.com/questions/andrey-markov-first-describes-techniques-he-used-to-analyse-a-poem-later-this-techniques)
+**A. False: the chains date from a 1906 paper, before the poem study**. Markov introduced the chains in a 1906 paper on the law of large numbers for dependent variables. His 1913 study of vowel and consonant sequences in the first 20,000 letters of Pushkin's Eugene Onegin was their first application to real data, not their origin. [Longer answer →](https://www.datasciencetrivia.com/questions/andrey-markov-first-describes-techniques-he-used-to-analyse-a-poem-later-this-techniques)
 
 </details>
 
@@ -1156,7 +1156,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. 1950.** 1950, in Turing's paper "Computing Machinery and Intelligence", which swapped the question of whether machines think for an imitation game judged over text. Its weakness is that it rewards convincing conversation rather than understanding — a critique now aimed straight at LLMs. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-turing-test-created)
+**C. 1950**, in Turing's paper "Computing Machinery and Intelligence", which swapped the question of whether machines think for an imitation game judged over text. Its weakness is that it rewards convincing conversation rather than understanding — a critique now aimed straight at LLMs. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-turing-test-created)
 
 </details>
 
@@ -1170,7 +1170,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. 1951, in a report by Fix and Hodges.** 1951: Evelyn Fix and Joseph Hodges introduced nearest neighbor classification in a US Air Force report. The often-quoted 1967 is Thomas Cover and Peter Hart's paper proving that 1-NN's error is at most twice the Bayes error. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-nearest-neighbor-algorithm-was-created)
+**D. 1951, in a report by Fix and Hodges**. 1951: Evelyn Fix and Joseph Hodges introduced nearest neighbor classification in a US Air Force report. The often-quoted 1967 is Thomas Cover and Peter Hart's paper proving that 1-NN's error is at most twice the Bayes error. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-nearest-neighbor-algorithm-was-created)
 
 </details>
 
@@ -1184,7 +1184,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. SNARC.** [Longer answer →](https://www.datasciencetrivia.com/questions/in-1951-marvin-minsky-and-dean-edmonds-conceived-what-is-known-as-the-firts-neural)
+**C. SNARC**. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1951-marvin-minsky-and-dean-edmonds-conceived-what-is-known-as-the-firts-neural)
 
 </details>
 
@@ -1198,7 +1198,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. Frank Rosenblatt.** Bonus. The invention of the perceptron generated a great deal of excitement and was widely covered in the media. [Longer answer →](https://www.datasciencetrivia.com/questions/who-invented-the-perceptron)
+**C. Frank Rosenblatt**. Bonus. The invention of the perceptron generated a great deal of excitement and was widely covered in the media. [Longer answer →](https://www.datasciencetrivia.com/questions/who-invented-the-perceptron)
 
 </details>
 
@@ -1212,7 +1212,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Backpropagation.** Backpropagation — reverse-mode automatic differentiation, which gets the gradient of a scalar loss with respect to every parameter in roughly one backward pass. Rumelhart, Hinton and Williams rediscovered and popularised it for neural networks in 1986. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1970-seppo-linnainmaa-published-the-general-method-for-automatic-differentiation-this)
+**B. Backpropagation** — reverse-mode automatic differentiation, which gets the gradient of a scalar loss with respect to every parameter in roughly one backward pass. Rumelhart, Hinton and Williams rediscovered and popularised it for neural networks in 1986. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1970-seppo-linnainmaa-published-the-general-method-for-automatic-differentiation-this)
 
 </details>
 
@@ -1226,7 +1226,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. Yann LeCun.** Yann LeCun, who at AT&T Bell Labs in 1989 trained convolutional networks end to end with backpropagation to read handwritten zip codes (later LeNet). The architecture builds on Kunihiko Fukushima's 1980 neocognitron. [Longer answer →](https://www.datasciencetrivia.com/questions/who-is-known-of-the-founding-father-of-convolutional-nets)
+**C. Yann LeCun**, who at AT&T Bell Labs in 1989 trained convolutional networks end to end with backpropagation to read handwritten zip codes (later LeNet). The architecture builds on Kunihiko Fukushima's 1980 neocognitron. [Longer answer →](https://www.datasciencetrivia.com/questions/who-is-known-of-the-founding-father-of-convolutional-nets)
 
 </details>
 
@@ -1240,7 +1240,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Q-learning.** [Longer answer →](https://www.datasciencetrivia.com/questions/in-1989-christopher-watkins-published-his-phd-thesis-learning-from-delayed-rewards-where)
+**A. Q-learning**. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1989-christopher-watkins-published-his-phd-thesis-learning-from-delayed-rewards-where)
 
 </details>
 
@@ -1256,7 +1256,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Yes: by two statisticians at the University of Auckland.** Yes. [Longer answer →](https://www.datasciencetrivia.com/questions/the-r-language-was-designed-by-statisticians)
+**D. Yes: by two statisticians at the University of Auckland**. [Longer answer →](https://www.datasciencetrivia.com/questions/the-r-language-was-designed-by-statisticians)
 
 </details>
 
@@ -1270,7 +1270,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Ross Ihaka and Robert Gentleman.** [Longer answer →](https://www.datasciencetrivia.com/questions/who-are-credited-by-the-creation-of-r)
+**D. Ross Ihaka and Robert Gentleman**. [Longer answer →](https://www.datasciencetrivia.com/questions/who-are-credited-by-the-creation-of-r)
 
 </details>
 
@@ -1284,7 +1284,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. The 1990s.** 90s (1995). [Longer answer →](https://www.datasciencetrivia.com/questions/in-which-decade-does-tin-kam-ho-published-a-paper-describing-random-decision-forests)
+**C. The 1990s**. 90s (1995). [Longer answer →](https://www.datasciencetrivia.com/questions/in-which-decade-does-tin-kam-ho-published-a-paper-describing-random-decision-forests)
 
 </details>
 
@@ -1298,7 +1298,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Support vector machines.** [Longer answer →](https://www.datasciencetrivia.com/questions/in-1995-corinna-cortes-and-vladimir-vapnik-publish-their-work-explaining-a-new-supervised)
+**A. Support vector machines**. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1995-corinna-cortes-and-vladimir-vapnik-publish-their-work-explaining-a-new-supervised)
 
 </details>
 
@@ -1312,7 +1312,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. Sepp Hochreiter and Jürgen Schmidhuber.** Sepp Hochreiter and Jürgen Schmidhuber in 1997. [Longer answer →](https://www.datasciencetrivia.com/questions/who-invented-the-lstm-architecture-in-deep-learning)
+**C. Sepp Hochreiter and Jürgen Schmidhuber** in 1997. [Longer answer →](https://www.datasciencetrivia.com/questions/who-invented-the-lstm-architecture-in-deep-learning)
 
 </details>
 
@@ -1326,7 +1326,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Deep Blue.** Deep Blue, built by IBM. It won a game against Garry Kasparov in 1996 but lost that match, then won the 1997 rematch 3½-2½. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-name-of-the-first-computer-that-beat-against-the-the-world-champion-at-chess)
+**A. Deep Blue**, built by IBM. It won a game against Garry Kasparov in 1996 but lost that match, then won the 1997 rematch 3½-2½. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-name-of-the-first-computer-that-beat-against-the-the-world-champion-at-chess)
 
 </details>
 
@@ -1340,7 +1340,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. MNIST.** MNIST dataset. [Longer answer →](https://www.datasciencetrivia.com/questions/lecun-cortes-and-burges-compiled-a-very-famous-dataset-containing-60000-images-of)
+**D. MNIST** dataset. [Longer answer →](https://www.datasciencetrivia.com/questions/lecun-cortes-and-burges-compiled-a-very-famous-dataset-containing-60000-images-of)
 
 </details>
 
@@ -1354,7 +1354,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. 2002.** 2002, when Ronan Collobert, Samy Bengio and Johnny Mariéthoz at IDIAP described the C++ library. The better-known Lua-based Torch7 followed in 2011. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-torch-released)
+**B. 2002**, when Ronan Collobert, Samy Bengio and Johnny Mariéthoz at IDIAP described the C++ library. The better-known Lua-based Torch7 followed in 2011. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-torch-released)
 
 </details>
 
@@ -1368,7 +1368,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Geoffrey Hinton.** Geoffrey Hinton is usually credited: his 2006 deep belief net paper with Osindero and Teh made the term popular. Strictly, he didn't coin it. Rina Dechter used "deep learning" in 1986, and Igor Aizenberg and colleagues applied it to neural networks in 2000. [Longer answer →](https://www.datasciencetrivia.com/questions/how-coined-the-term-deep-learning-in-2006)
+**B. Geoffrey Hinton** is usually credited: his 2006 deep belief net paper with Osindero and Teh made the term popular. Strictly, he didn't coin it. Rina Dechter used "deep learning" in 1986, and Igor Aizenberg and colleagues applied it to neural networks in 2000. [Longer answer →](https://www.datasciencetrivia.com/questions/how-coined-the-term-deep-learning-in-2006)
 
 </details>
 
@@ -1382,7 +1382,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Theano.** [Longer answer →](https://www.datasciencetrivia.com/questions/what-defunct-deep-learning-library-was-published-in-2007-by-montreal-institute-for)
+**D. Theano**. [Longer answer →](https://www.datasciencetrivia.com/questions/what-defunct-deep-learning-library-was-published-in-2007-by-montreal-institute-for)
 
 </details>
 
@@ -1396,7 +1396,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Fei-Fei Li.** Fei-Fei Li, who argued from 2007 that models were starved of data rather than ideas and used crowdsourced labelling to reach roughly 14 million images across 20,000+ categories. The 2012 ILSVRC contest run on it is where AlexNet made deep learning mainstream. [Longer answer →](https://www.datasciencetrivia.com/questions/who-envisioned-and-created-the-imagenet-dataset)
+**B. Fei-Fei Li**, who argued from 2007 that models were starved of data rather than ideas and used crowdsourced labelling to reach roughly 14 million images across 20,000+ categories. The 2012 ILSVRC contest run on it is where AlexNet made deep learning mainstream. [Longer answer →](https://www.datasciencetrivia.com/questions/who-envisioned-and-created-the-imagenet-dataset)
 
 </details>
 
@@ -1412,7 +1412,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. CUDA and C++.** CUDA and C++, in Alex Krizhevsky's cuda-convnet code, with Python scripts driving training. [Longer answer →](https://www.datasciencetrivia.com/questions/what-language-was-the-original-alexnet-ilsvrc-2012-written-in)
+**B. CUDA and C++**, in Alex Krizhevsky's cuda-convnet code, with Python scripts driving training. [Longer answer →](https://www.datasciencetrivia.com/questions/what-language-was-the-original-alexnet-ilsvrc-2012-written-in)
 
 </details>
 
@@ -1426,7 +1426,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Ian Goodfellow.** [Longer answer →](https://www.datasciencetrivia.com/questions/who-is-knows-as-the-creator-of-the-gans-architecture)
+**B. Ian Goodfellow**. [Longer answer →](https://www.datasciencetrivia.com/questions/who-is-knows-as-the-creator-of-the-gans-architecture)
 
 </details>
 
@@ -1440,7 +1440,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. 2015.** [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-tensorflow-launched)
+**B. 2015**. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-tensorflow-launched)
 
 </details>
 
@@ -1454,7 +1454,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. François Chollet.** [Longer answer →](https://www.datasciencetrivia.com/questions/how-is-the-creator-of-keras)
+**B. François Chollet**. [Longer answer →](https://www.datasciencetrivia.com/questions/how-is-the-creator-of-keras)
 
 </details>
 
@@ -1468,7 +1468,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Facebook.** [Longer answer →](https://www.datasciencetrivia.com/questions/pytorch-was-primarily-developed-by-which-company)
+**B. Facebook**. [Longer answer →](https://www.datasciencetrivia.com/questions/pytorch-was-primarily-developed-by-which-company)
 
 </details>
 
@@ -1482,7 +1482,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. AlphaGo.** AlphaGo, by Google DeepMind. It beat European champion Fan Hui 5-0 in October 2015, the first win by a computer over a professional on a full 19 × 19 board without handicap. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-name-of-the-computer-that-beat-a-professional-player-at-go)
+**B. AlphaGo**, by Google DeepMind. It beat European champion Fan Hui 5-0 in October 2015, the first win by a computer over a professional on a full 19 × 19 board without handicap. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-name-of-the-computer-that-beat-a-professional-player-at-go)
 
 </details>
 
@@ -1496,7 +1496,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. 4-1 to AlphaGo.** 4-1 to AlphaGo: it won games 1, 2, 3 and 5, and Lee Sedol won game 4. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-final-score-of-the-2016-match-between-google-deepminds-alphago-and-go)
+**B. 4-1 to AlphaGo**: it won games 1, 2, 3 and 5, and Lee Sedol won game 4. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-final-score-of-the-2016-match-between-google-deepminds-alphago-and-go)
 
 </details>
 
@@ -1510,7 +1510,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. Tensor Processing Units (TPUs).** Tensor Processing Unit (TPU). [Longer answer →](https://www.datasciencetrivia.com/questions/in-2016-googles-alphago-won-four-out-of-five-games-of-go-against-lee-sedol-a-professional)
+**A. Tensor Processing Units (TPUs)**. Tensor Processing Unit (TPU). [Longer answer →](https://www.datasciencetrivia.com/questions/in-2016-googles-alphago-won-four-out-of-five-games-of-go-against-lee-sedol-a-professional)
 
 </details>
 
@@ -1524,7 +1524,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**A. A cake.** Cake [Longer answer →](https://www.datasciencetrivia.com/questions/what-object-did-yann-lecunn-use-in-nips-2016-to-describe-the-layers-of-intelligence)
+**A. A cake**. Cake [Longer answer →](https://www.datasciencetrivia.com/questions/what-object-did-yann-lecunn-use-in-nips-2016-to-describe-the-layers-of-intelligence)
 
 </details>
 
@@ -1538,7 +1538,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. 512.** 512 (d\_model) in the base model. The larger Transformer (big) in the same paper used 1024. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-dimension-of-all-the-embedding-and-sublayers-of-the-original-transformer)
+**B. 512** (d\_model) in the base model. The larger Transformer (big) in the same paper used 1024. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-dimension-of-all-the-embedding-and-sublayers-of-the-original-transformer)
 
 </details>
 
@@ -1554,7 +1554,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. Geoffrey Hinton, Yann LeCun and Yoshua Bengio.** Geoffrey Hinton, Yann LeCun and Yoshua Bengio, the three researchers whose work underpins modern deep learning. They shared the 2018 ACM Turing Award for making deep neural networks a critical component of computing. [Longer answer →](https://www.datasciencetrivia.com/questions/who-are-the-godfathers-of-ai)
+**D. Geoffrey Hinton, Yann LeCun and Yoshua Bengio**, the three researchers whose work underpins modern deep learning. They shared the 2018 ACM Turing Award for making deep neural networks a critical component of computing. [Longer answer →](https://www.datasciencetrivia.com/questions/who-are-the-godfathers-of-ai)
 
 </details>
 
@@ -1568,7 +1568,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Geoffrey Hinton.** Salakhutdinov and Sutskever did their PhDs with him at the University of Toronto; LeCun was his postdoc there from 1987 to 1988. [Longer answer →](https://www.datasciencetrivia.com/questions/this-persons-notable-students-include-ruslan-salakhutdinov-ilya-sutskever-and-yann-lecun)
+**B. Geoffrey Hinton**. Salakhutdinov and Sutskever did their PhDs with him at the University of Toronto; LeCun was his postdoc there from 1987 to 1988. [Longer answer →](https://www.datasciencetrivia.com/questions/this-persons-notable-students-include-ruslan-salakhutdinov-ilya-sutskever-and-yann-lecun)
 
 </details>
 

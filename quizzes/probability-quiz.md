@@ -25,7 +25,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**C. 1/6.** Of the 36 equally likely outcomes, six sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1). [Longer answer →](https://www.datasciencetrivia.com/questions/probability-two-dice-sum-to-7)
+**C. 1/6**. Of the 36 equally likely outcomes, six sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1). [Longer answer →](https://www.datasciencetrivia.com/questions/probability-two-dice-sum-to-7)
 
 </details>
 
@@ -39,7 +39,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. About 52%.** About 52%: 1 − (5/6)⁴ = 671/1296 ≈ 0.518. Take the complement, the chance of no six in four rolls. [Longer answer →](https://www.datasciencetrivia.com/questions/probability-of-at-least-one-six-in-four-rolls)
+**D. About 52%**: 1 − (5/6)⁴ = 671/1296 ≈ 0.518. Take the complement, the chance of no six in four rolls. [Longer answer →](https://www.datasciencetrivia.com/questions/probability-of-at-least-one-six-in-four-rolls)
 
 </details>
 
@@ -53,7 +53,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**C. 3/8.** Three of the eight equally likely sequences have exactly two heads: HHT, HTH and THH. [Longer answer →](https://www.datasciencetrivia.com/questions/probability-of-exactly-two-heads-in-three-coin-flips)
+**C. 3/8**. Three of the eight equally likely sequences have exactly two heads: HHT, HTH and THH. [Longer answer →](https://www.datasciencetrivia.com/questions/probability-of-exactly-two-heads-in-three-coin-flips)
 
 </details>
 
@@ -67,7 +67,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. 1/221.** The first card is an ace with probability 4/52 and, given that, the second with probability 3/51: (4/52) × (3/51) = 12/2652 = 1/221. [Longer answer →](https://www.datasciencetrivia.com/questions/probability-of-drawing-two-aces-without-replacement)
+**A. 1/221**. The first card is an ace with probability 4/52 and, given that, the second with probability 3/51: (4/52) × (3/51) = 12/2652 = 1/221. [Longer answer →](https://www.datasciencetrivia.com/questions/probability-of-drawing-two-aces-without-replacement)
 
 </details>
 
@@ -81,7 +81,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. 1/2.** The flips are independent, so the coin has no memory of the streak. [Longer answer →](https://www.datasciencetrivia.com/questions/probability-of-heads-after-five-heads-in-a-row)
+**A. 1/2**. The flips are independent, so the coin has no memory of the streak. [Longer answer →](https://www.datasciencetrivia.com/questions/probability-of-heads-after-five-heads-in-a-row)
 
 </details>
 
@@ -95,7 +95,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. About 17%.** About 17%, or 1 in 6. Of 10,000 people, 99 of the 100 who are sick test positive and so do 495 of the 9,900 who are healthy, so only 99 of the 594 positives are sick. [Longer answer →](https://www.datasciencetrivia.com/questions/probability-of-disease-given-a-positive-test)
+**D. About 17%**, or 1 in 6. Of 10,000 people, 99 of the 100 who are sick test positive and so do 495 of the 9,900 who are healthy, so only 99 of the 594 positives are sick. [Longer answer →](https://www.datasciencetrivia.com/questions/probability-of-disease-given-a-positive-test)
 
 </details>
 
@@ -109,7 +109,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**C. About 51%.** The two-headed coin always gives ten heads; a fair coin does so once in 1,024 tries. Weighing 1 two-headed coin against 999 fair ones gives 1 / (1 + 999/1024) = 1024/2023 ≈ 0.506. [Longer answer →](https://www.datasciencetrivia.com/questions/two-headed-coin-ten-heads-in-a-row-probability)
+**C. About 51%**. The two-headed coin always gives ten heads; a fair coin does so once in 1,024 tries. Weighing 1 two-headed coin against 999 fair ones gives 1 / (1 + 999/1024) = 1024/2023 ≈ 0.506. [Longer answer →](https://www.datasciencetrivia.com/questions/two-headed-coin-ten-heads-in-a-row-probability)
 
 </details>
 
@@ -123,7 +123,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. 23.** With 23 people the chance that at least two share a birthday is about 50.7%, assuming 365 equally likely birthdays. [Longer answer →](https://www.datasciencetrivia.com/questions/birthday-problem-how-many-people-for-a-50-percent-chance)
+**B. 23**. With 23 people the chance that at least two share a birthday is about 50.7%, assuming 365 equally likely birthdays. [Longer answer →](https://www.datasciencetrivia.com/questions/birthday-problem-how-many-people-for-a-50-percent-chance)
 
 </details>
 
@@ -137,7 +137,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. 2/3.** Your first pick is right 1/3 of the time. The other 2/3 of the time the car is behind one of the two other doors, and the host has just removed the wrong one. [Longer answer →](https://www.datasciencetrivia.com/questions/monty-hall-problem-probability-of-winning-if-you-switch)
+**D. 2/3**. Your first pick is right 1/3 of the time. The other 2/3 of the time the car is behind one of the two other doors, and the host has just removed the wrong one. [Longer answer →](https://www.datasciencetrivia.com/questions/monty-hall-problem-probability-of-winning-if-you-switch)
 
 </details>
 
@@ -151,7 +151,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. 6.** Any two given flips are both heads with probability 1/4, but a tail after the first head sends you back to the start, so the wait is longer than 4. [Longer answer →](https://www.datasciencetrivia.com/questions/expected-coin-flips-to-get-two-heads-in-a-row)
+**D. 6**. Any two given flips are both heads with probability 1/4, but a tail after the first head sends you back to the start, so the wait is longer than 4. [Longer answer →](https://www.datasciencetrivia.com/questions/expected-coin-flips-to-get-two-heads-in-a-row)
 
 </details>
 
@@ -165,7 +165,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. 15.** About 15 (14.7 exactly). The waits for each new face average 6/6, 6/5, 6/4, 6/3, 6/2 and 6/1 rolls, which add up to 14.7. [Longer answer →](https://www.datasciencetrivia.com/questions/expected-die-rolls-to-see-all-six-faces)
+**B. 15**. About 15 (14.7 exactly). The waits for each new face average 6/6, 6/5, 6/4, 6/3, 6/2 and 6/1 rolls, which add up to 14.7. [Longer answer →](https://www.datasciencetrivia.com/questions/expected-die-rolls-to-see-all-six-faces)
 
 </details>
 
@@ -179,7 +179,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. $4.25.** A single roll is worth $3.50 on average, so keep a 4, 5 or 6 and reroll a 1, 2 or 3: (1/2)(5) + (1/2)(3.5) = 4.25. [Longer answer →](https://www.datasciencetrivia.com/questions/expected-value-of-a-die-roll-with-one-reroll)
+**B. $4.25**. A single roll is worth $3.50 on average, so keep a 4, 5 or 6 and reroll a 1, 2 or 3: (1/2)(5) + (1/2)(3.5) = 4.25. [Longer answer →](https://www.datasciencetrivia.com/questions/expected-value-of-a-die-roll-with-one-reroll)
 
 </details>
 
@@ -195,7 +195,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. The probability of A given that B has happened.** The probability of an event given that another event has happened: P(A \| B) = P(A and B) / P(B). Knowing that B happened shrinks the outcomes to those where B holds, and A's probability is recomputed within them. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-conditional-probability)
+**B. The probability of A given that B has happened**. The probability of an event given that another event has happened: P(A \| B) = P(A and B) / P(B). Knowing that B happened shrinks the outcomes to those where B holds, and A's probability is recomputed within them. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-conditional-probability)
 
 </details>
 
@@ -209,7 +209,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. P(A) is the sum of P(A \| Bᵢ) P(Bᵢ) over a partition Bᵢ.** A way to get an overall probability by splitting into cases: if B₁, …, Bₙ partition the possible outcomes, P(A) = Σ P(A \| Bᵢ) P(Bᵢ). The overall probability is a weighted average of the conditional ones, weighted by how common each case is. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-law-of-total-probability)
+**D. P(A) is the sum of P(A \| Bᵢ) P(Bᵢ) over a partition Bᵢ**. A way to get an overall probability by splitting into cases: if B₁, …, Bₙ partition the possible outcomes, P(A) = Σ P(A \| Bᵢ) P(Bᵢ). The overall probability is a weighted average of the conditional ones, weighted by how common each case is. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-law-of-total-probability)
 
 </details>
 
@@ -223,7 +223,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**C. P(A \| B) = P(B \| A) P(A) / P(B).** A rule for reversing a conditional probability: P(A \| B) = P(B \| A) P(A) / P(B). It updates a prior belief P(A) with evidence B into a posterior P(A \| B), and it is why a positive test for a rare condition can still be more likely wrong than right. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-bayes-theorem)
+**C. P(A \| B) = P(B \| A) P(A) / P(B)**. A rule for reversing a conditional probability: P(A \| B) = P(B \| A) P(A) / P(B). It updates a prior belief P(A) with evidence B into a posterior P(A \| B), and it is why a positive test for a rare condition can still be more likely wrong than right. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-bayes-theorem)
 
 </details>
 
@@ -237,7 +237,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. Frequentists fix the parameters; Bayesians put a prior on them.** Frequentists treat parameters as fixed and probability as a long-run frequency, so they reason about how the data would vary over repeated samples. Bayesians treat parameters as uncertain, start from a prior distribution and update it with the data into a posterior. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-bayesian-and-frequentist-statistics)
+**B. Frequentists fix the parameters; Bayesians put a prior on them**. Frequentists treat parameters as fixed and probability as a long-run frequency, so they reason about how the data would vary over repeated samples. Bayesians treat parameters as uncertain, start from a prior distribution and update it with the data into a posterior. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-bayesian-and-frequentist-statistics)
 
 </details>
 
@@ -251,7 +251,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. A curve whose area over an interval gives the probability.** A function that describes a continuous random variable: the probability of landing in an interval is the area under the curve over that interval. Its value at a point is a density, not a probability, so it can exceed 1. The cumulative distribution function (CDF) gives P(X ≤ x). [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-probability-density-function)
+**A. A curve whose area over an interval gives the probability**. A function that describes a continuous random variable: the probability of landing in an interval is the area under the curve over that interval. Its value at a point is a density, not a probability, so it can exceed 1. The cumulative distribution function (CDF) gives P(X ≤ x). [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-probability-density-function)
 
 </details>
 
@@ -265,7 +265,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. Its mean and its standard deviation.** [Longer answer →](https://www.datasciencetrivia.com/questions/what-two-parameters-defined-a-normal-distribution)
+**A. Its mean and its standard deviation**. [Longer answer →](https://www.datasciencetrivia.com/questions/what-two-parameters-defined-a-normal-distribution)
 
 </details>
 
@@ -279,7 +279,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. The mean.** [Longer answer →](https://www.datasciencetrivia.com/questions/in-a-normal-distribution-which-parameter-indicates-where-the-bell-is-centered)
+**D. The mean**. [Longer answer →](https://www.datasciencetrivia.com/questions/in-a-normal-distribution-which-parameter-indicates-where-the-bell-is-centered)
 
 </details>
 
@@ -293,7 +293,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. The standard deviation.** [Longer answer →](https://www.datasciencetrivia.com/questions/in-a-normal-distribution-which-parameter-indicates-how-wide-is-the-bell)
+**B. The standard deviation**. [Longer answer →](https://www.datasciencetrivia.com/questions/in-a-normal-distribution-which-parameter-indicates-how-wide-is-the-bell)
 
 </details>
 
@@ -307,7 +307,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. The number of successes in n independent trials.** The distribution of the number of successes in n independent trials that each succeed with the same probability p: P(k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ. Its mean is np and its variance np(1 − p). [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-binomial-distribution)
+**D. The number of successes in n independent trials**. The distribution of the number of successes in n independent trials that each succeed with the same probability p: P(k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ. Its mean is np and its variance np(1 − p). [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-binomial-distribution)
 
 </details>
 
@@ -321,7 +321,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**C. The number of independent events in a fixed interval.** The distribution of the number of events in a fixed interval when events happen independently at a constant average rate λ: P(k) = λᵏ e^(−λ) / k!. Its mean and its variance are both λ. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-poisson-distribution)
+**C. The number of independent events in a fixed interval**. The distribution of the number of events in a fixed interval when events happen independently at a constant average rate λ: P(k) = λᵏ e^(−λ) / k!. Its mean and its variance are both λ. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-poisson-distribution)
 
 </details>
 
@@ -335,7 +335,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. Picking the parameters under which the data is most probable.** A way to fit a model's parameters by choosing the values that make the observed data most probable: maximize the likelihood L(θ) = Π p(xᵢ \| θ), in practice its logarithm. Least squares and logistic regression's log loss are both maximum likelihood under particular assumptions. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-maximum-likelihood-estimation)
+**A. Picking the parameters under which the data is most probable**. A way to fit a model's parameters by choosing the values that make the observed data most probable: maximize the likelihood L(θ) = Π p(xᵢ \| θ), in practice its logarithm. Least squares and logistic regression's log loss are both maximum likelihood under particular assumptions. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-maximum-likelihood-estimation)
 
 </details>
 
@@ -349,7 +349,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. The average of many independent trials nears the expected value.** A theorem stating that as the number of independent trials increases, the average of the results gets closer to the expected value. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-law-of-large-numbers)
+**B. The average of many independent trials nears the expected value**. A theorem stating that as the number of independent trials increases, the average of the results gets closer to the expected value. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-law-of-large-numbers)
 
 </details>
 
@@ -363,7 +363,7 @@ All 25 multiple-choice questions of the Probability Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. The Central Limit Theorem.** The Central Limit Theorem: the mean of n independent draws from a distribution with finite variance is approximately normal for large n, whatever the population's shape. That is what justifies normal-based confidence intervals and t-tests on non-normal data, provided the sample is large enough for the data's skew. [Longer answer →](https://www.datasciencetrivia.com/questions/the-normal-distribution-derives-its-importance-from-which-famous-theorem)
+**A. The Central Limit Theorem**: the mean of n independent draws from a distribution with finite variance is approximately normal for large n, whatever the population's shape. That is what justifies normal-based confidence intervals and t-tests on non-normal data, provided the sample is large enough for the data's skew. [Longer answer →](https://www.datasciencetrivia.com/questions/the-normal-distribution-derives-its-importance-from-which-famous-theorem)
 
 </details>
 

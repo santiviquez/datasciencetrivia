@@ -30,7 +30,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**D. The loss function.** A loss function. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-gradient-descent-tries-to-minimize)
+**D. The loss function**. A loss function. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-gradient-descent-tries-to-minimize)
 
 </details>
 
@@ -44,7 +44,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. How many examples each weight update uses.** How many examples each update uses: batch gradient descent uses the whole training set, stochastic gradient descent (SGD) one example, and mini-batch gradient descent a small batch, typically 32 to 512. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-batch-mini-batch-and-stochastic-gradient-descent)
+**B. How many examples each weight update uses**. How many examples each update uses: batch gradient descent uses the whole training set, stochastic gradient descent (SGD) one example, and mini-batch gradient descent a small batch, typically 32 to 512. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-batch-mini-batch-and-stochastic-gradient-descent)
 
 </details>
 
@@ -58,7 +58,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. One full pass over the entire training set.** A full training pass over the entire dataset such that each example has been seen once. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-epoch)
+**C. One full pass over the entire training set**. A full training pass over the entire dataset such that each example has been seen once. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-epoch)
 
 </details>
 
@@ -72,7 +72,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. The examples processed together for one weight update.** The set of training examples processed together in one forward and one backward pass, producing one weight update. The number of examples in it is the batch size. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-batch)
+**B. The examples processed together for one weight update**. The set of training examples processed together in one forward and one backward pass, producing one weight update. The number of examples in it is the batch size. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-batch)
 
 </details>
 
@@ -86,7 +86,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. True: each update needs only one example or one small batch.** True [Longer answer →](https://www.datasciencetrivia.com/questions/stochastic-gradient-descent-is-the-proper-technique-to-use-when-the-full-dataset-doesnt)
+**C. True: each update needs only one example or one small batch**. [Longer answer →](https://www.datasciencetrivia.com/questions/stochastic-gradient-descent-is-the-proper-technique-to-use-when-the-full-dataset-doesnt)
 
 </details>
 
@@ -98,7 +98,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/gradient-descent-is-an-algorithm-used-to-minimize-overfitting-in-neural-networks)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/gradient-descent-is-an-algorithm-used-to-minimize-overfitting-in-neural-networks)
 
 </details>
 
@@ -112,7 +112,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. An optimizer that gives each parameter its own learning rate.** A sophisticated gradient descent algorithm that rescales the gradients of each parameter, effectively giving each parameter an independent learning rate. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-adagrad)
+**C. An optimizer that gives each parameter its own learning rate**. A sophisticated gradient descent algorithm that rescales the gradients of each parameter, effectively giving each parameter an independent learning rate. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-adagrad)
 
 </details>
 
@@ -126,7 +126,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. The step size of each gradient descent update.** The step size of gradient descent: each update moves the weights by the learning rate times the gradient. Too high and the loss oscillates or diverges; too low and training crawls. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-learning-rate)
+**A. The step size of each gradient descent update**. The step size of gradient descent: each update moves the weights by the learning rate times the gradient. Too high and the loss oscillates or diverges; too low and training crawls. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-learning-rate)
 
 </details>
 
@@ -140,7 +140,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. The units in each layer all learn the same thing.** The network can't learn useful features: every unit in a layer computes the same output and gets the same gradient, so the symmetry never breaks. With tanh or ReLU the weights don't move at all; with sigmoid they move in lockstep. Use small random weights instead. [Longer answer →](https://www.datasciencetrivia.com/questions/what-if-we-set-all-the-weights-of-a-neural-network-to-0)
+**C. The units in each layer all learn the same thing**. The network can't learn useful features: every unit in a layer computes the same output and gets the same gradient, so the symmetry never breaks. With tanh or ReLU the weights don't move at all; with sigmoid they move in lockstep. Use small random weights instead. [Longer answer →](https://www.datasciencetrivia.com/questions/what-if-we-set-all-the-weights-of-a-neural-network-to-0)
 
 </details>
 
@@ -152,7 +152,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. False.** False: with zero weights every unit in a layer computes the same thing and receives the same gradient, so the symmetry never breaks and the layer behaves like a single neuron. Use small random values scaled to the layer's size: He (variance 2/fan\_in) for ReLU, Xavier (variance 2/(fan\_in + fan\_out)) for tanh. Biases can start at zero. [Longer answer →](https://www.datasciencetrivia.com/questions/initializing-a-neural-networks-weights-with-zero-is-our-best-bet-to-allow-the-network-to)
+**B. False**: with zero weights every unit in a layer computes the same thing and receives the same gradient, so the symmetry never breaks and the layer behaves like a single neuron. Use small random values scaled to the layer's size: He (variance 2/fan\_in) for ReLU, Xavier (variance 2/(fan\_in + fan\_out)) for tanh. Biases can start at zero. [Longer answer →](https://www.datasciencetrivia.com/questions/initializing-a-neural-networks-weights-with-zero-is-our-best-bet-to-allow-the-network-to)
 
 </details>
 
@@ -166,7 +166,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. PyTorch, TensorFlow and JAX.** Keras is a popular high-level API that runs on top of them; older frameworks include Caffe and Theano. [Longer answer →](https://www.datasciencetrivia.com/questions/name-three-different-deep-learning-frameworks)
+**B. PyTorch, TensorFlow and JAX**. Keras is a popular high-level API that runs on top of them; older frameworks include Caffe and Theano. [Longer answer →](https://www.datasciencetrivia.com/questions/name-three-different-deep-learning-frameworks)
 
 </details>
 
@@ -182,7 +182,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**D. Without them, stacked layers collapse into one linear map.** Without a nonlinear activation, stacked layers collapse into one linear map: W₂(W₁x + b₁) + b₂ is just another linear function of x. Activation functions add the nonlinearity that lets a neural network learn complex functions, such as XOR, that no linear model can represent. [Longer answer →](https://www.datasciencetrivia.com/questions/why-do-we-need-activation-functions)
+**D. Without them, stacked layers collapse into one linear map**. Without a nonlinear activation, stacked layers collapse into one linear map: W₂(W₁x + b₁) + b₂ is just another linear function of x. Activation functions add the nonlinearity that lets a neural network learn complex functions, such as XOR, that no linear model can represent. [Longer answer →](https://www.datasciencetrivia.com/questions/why-do-we-need-activation-functions)
 
 </details>
 
@@ -196,7 +196,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. False: its essential role is to add nonlinearity.** False. The fire-or-not idea comes from early step-function neurons. An activation function's essential role is to add nonlinearity, without which stacked layers collapse into one linear map. [Longer answer →](https://www.datasciencetrivia.com/questions/in-neural-networks-an-activation-functions-most-essential-role-is-to-decide-whether-a)
+**C. False: its essential role is to add nonlinearity**. The fire-or-not idea comes from early step-function neurons. An activation function's essential role is to add nonlinearity, without which stacked layers collapse into one linear map. [Longer answer →](https://www.datasciencetrivia.com/questions/in-neural-networks-an-activation-functions-most-essential-role-is-to-decide-whether-a)
 
 </details>
 
@@ -210,7 +210,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. ReLU.** ReLU, the rectified linear unit, max(0, x). It is cheap and its gradient is exactly 1 on the positive side, so it does not saturate as sigmoid and tanh do, which is much of why deep stacks became trainable. Its failure mode is dead units stuck at zero. [Longer answer →](https://www.datasciencetrivia.com/questions/which-activation-function-follows-these-rules-if-input-is-negative-or-zero-output-is-0)
+**A. ReLU**, the rectified linear unit, max(0, x). It is cheap and its gradient is exactly 1 on the positive side, so it does not saturate as sigmoid and tanh do, which is much of why deep stacks became trainable. Its failure mode is dead units stuck at zero. [Longer answer →](https://www.datasciencetrivia.com/questions/which-activation-function-follows-these-rules-if-input-is-negative-or-zero-output-is-0)
 
 </details>
 
@@ -224,7 +224,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. max(0, x): no saturation for positive inputs, and cheap to compute.** ReLU, max(0, x), zeroes negative inputs and passes positive ones through. Unlike sigmoid it doesn't saturate for positive inputs, where its gradient is 1, so it greatly reduces vanishing gradients in deep networks, and it is cheaper to compute. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-relu-how-is-it-better-than-sigmoid)
+**B. max(0, x): no saturation for positive inputs, and cheap to compute**. ReLU, max(0, x), zeroes negative inputs and passes positive ones through. Unlike sigmoid it doesn't saturate for positive inputs, where its gradient is 1, so it greatly reduces vanishing gradients in deep networks, and it is cheaper to compute. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-relu-how-is-it-better-than-sigmoid)
 
 </details>
 
@@ -238,7 +238,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. It saturates at both ends, so gradients vanish.** It saturates: for large positive or negative inputs its gradient is nearly zero, which causes vanishing gradients in deep networks. Its outputs are also always positive rather than zero-centered. Tanh fixes the centering but still saturates, which is why ReLU took over. [Longer answer →](https://www.datasciencetrivia.com/questions/what-are-the-problems-with-sigmoid-as-an-activation-function)
+**C. It saturates at both ends, so gradients vanish**. It saturates: for large positive or negative inputs its gradient is nearly zero, which causes vanishing gradients in deep networks. Its outputs are also always positive rather than zero-centered. Tanh fixes the centering but still saturates, which is why ReLU took over. [Longer answer →](https://www.datasciencetrivia.com/questions/what-are-the-problems-with-sigmoid-as-an-activation-function)
 
 </details>
 
@@ -252,7 +252,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. 0 and 1.** 0 and 1, which is what makes it the right output layer for a binary probability. Inside a deep network it is a poor choice: gradients vanish once inputs saturate at either tail, and its output is not zero-centered, so ReLU-family activations replaced it in hidden layers. [Longer answer →](https://www.datasciencetrivia.com/questions/sigmoid-squishes-values-to-be-between)
+**B. 0 and 1**, which is what makes it the right output layer for a binary probability. Inside a deep network it is a poor choice: gradients vanish once inputs saturate at either tail, and its output is not zero-centered, so ReLU-family activations replaced it in hidden layers. [Longer answer →](https://www.datasciencetrivia.com/questions/sigmoid-squishes-values-to-be-between)
 
 </details>
 
@@ -266,7 +266,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. Turns scores into class probabilities that sum to 1.** Provides probabilities for each possible class in a multi-class classification model. The probabilities add up to exactly 1. [Longer answer →](https://www.datasciencetrivia.com/questions/explain-what-a-softmax-function-does)
+**C. Turns scores into class probabilities that sum to 1**. Provides probabilities for each possible class in a multi-class classification model. The probabilities add up to exactly 1. [Longer answer →](https://www.datasciencetrivia.com/questions/explain-what-a-softmax-function-does)
 
 </details>
 
@@ -278,7 +278,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/softmax-is-an-activation-function-that-always-returns-the-input-value-if-its-positive-and)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/softmax-is-an-activation-function-that-always-returns-the-input-value-if-its-positive-and)
 
 </details>
 
@@ -290,7 +290,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/relu-is-an-activation-function-that-given-an-input-vector-generates-an-output-where-the)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/relu-is-an-activation-function-that-given-an-input-vector-generates-an-output-where-the)
 
 </details>
 
@@ -306,7 +306,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**D. Each unit is zeroed at random during training.** During training, each unit in a layer is set to zero independently with probability p on every forward pass, so each gradient step trains a different random sub-network. At inference no units are dropped. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-dropout-regularization-works-in-deep-learning)
+**D. Each unit is zeroed at random during training**. During training, each unit in a layer is set to zero independently with probability p on every forward pass, so each gradient step trains a different random sub-network. At inference no units are dropped. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-dropout-regularization-works-in-deep-learning)
 
 </details>
 
@@ -318,7 +318,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/as-the-dropout-ratio-used-in-a-neural-network-increases-the-networks-capacity-also)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/as-the-dropout-ratio-used-in-a-neural-network-increases-the-networks-capacity-also)
 
 </details>
 
@@ -330,7 +330,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/dropout-is-an-excellent-regularization-technique-that-speeds-the-training-process)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/dropout-is-an-excellent-regularization-technique-that-speeds-the-training-process)
 
 </details>
 
@@ -342,7 +342,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. False.** False: it is a normalization layer, not a backpropagation technique. It standardizes each activation across the mini-batch, then rescales with learned parameters, which smooths optimization and allows higher learning rates. Batch statistics also add noise, so it regularizes mildly. [Longer answer →](https://www.datasciencetrivia.com/questions/batch-normalization-is-an-efficient-backpropagation-technique-that-allows-neural-networks)
+**B. False**: it is a normalization layer, not a backpropagation technique. It standardizes each activation across the mini-batch, then rescales with learned parameters, which smooths optimization and allows higher learning rates. Batch statistics also add noise, so it regularizes mildly. [Longer answer →](https://www.datasciencetrivia.com/questions/batch-normalization-is-an-efficient-backpropagation-technique-that-allows-neural-networks)
 
 </details>
 
@@ -354,7 +354,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. True.** [Longer answer →](https://www.datasciencetrivia.com/questions/as-the-number-of-hidden-layers-increases-in-a-neural-network-its-capacity-also-increases)
+**A. True**. [Longer answer →](https://www.datasciencetrivia.com/questions/as-the-number-of-hidden-layers-increases-in-a-neural-network-its-capacity-also-increases)
 
 </details>
 
@@ -368,7 +368,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. True: for continuous functions, given a wide enough hidden layer.** True with conditions: by the universal approximation theorem, one hidden layer with enough units and a non-polynomial activation can approximate any continuous function on a closed, bounded domain. With no hidden layer, a network only draws linear boundaries and can't even fit XOR. [Longer answer →](https://www.datasciencetrivia.com/questions/a-neural-network-with-a-single-layer-is-capable-of-approximating-any-function)
+**B. True: for continuous functions, given a wide enough hidden layer**. True with conditions: by the universal approximation theorem, one hidden layer with enough units and a non-polynomial activation can approximate any continuous function on a closed, bounded domain. With no hidden layer, a network only draws linear boundaries and can't even fit XOR. [Longer answer →](https://www.datasciencetrivia.com/questions/a-neural-network-with-a-single-layer-is-capable-of-approximating-any-function)
 
 </details>
 
@@ -384,7 +384,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. A filter and a slice of the input matrix.** Convolutional filter and a slice of an input matrix. [Longer answer →](https://www.datasciencetrivia.com/questions/which-ones-are-two-actors-in-a-convolutional-operation)
+**B. A filter and a slice of the input matrix**. Convolutional filter and a slice of an input matrix. [Longer answer →](https://www.datasciencetrivia.com/questions/which-ones-are-two-actors-in-a-convolutional-operation)
 
 </details>
 
@@ -398,7 +398,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. Downsampling feature maps by summarizing small windows.** Pooling downsamples each feature map by summarizing small windows, usually with the max or the average. It reduces spatial size and computation, lets deeper layers cover a larger part of the input, and makes features somewhat robust to small shifts. It has no learned weights. [Longer answer →](https://www.datasciencetrivia.com/questions/whats-pooling-in-cnn-why-do-we-need-it)
+**A. Downsampling feature maps by summarizing small windows**. Pooling downsamples each feature map by summarizing small windows, usually with the max or the average. It reduces spatial size and computation, lets deeper layers cover a larger part of the input, and makes features somewhat robust to small shifts. It has no learned weights. [Longer answer →](https://www.datasciencetrivia.com/questions/whats-pooling-in-cnn-why-do-we-need-it)
 
 </details>
 
@@ -412,7 +412,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. False: convolution is translation equivariant, not invariant.** False as stated: convolution layers are translation equivariant, and pooling makes a CNN only approximately invariant to small shifts. [Longer answer →](https://www.datasciencetrivia.com/questions/convolutional-neural-networks-are-translation-invariant)
+**C. False: convolution is translation equivariant, not invariant**. False as stated: convolution layers are translation equivariant, and pooling makes a CNN only approximately invariant to small shifts. [Longer answer →](https://www.datasciencetrivia.com/questions/convolutional-neural-networks-are-translation-invariant)
 
 </details>
 
@@ -426,7 +426,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**D. A recurrent network with a cell state and three gates.** A Long Short-Term Memory network: a recurrent neural network with a cell state and three gates (forget, input and output) that decide what to erase, write and expose at each step, which lets it learn dependencies across long sequences. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-lstm)
+**D. A recurrent network with a cell state and three gates**. A Long Short-Term Memory network: a recurrent neural network with a cell state and three gates (forget, input and output) that decide what to erase, write and expose at each step, which lets it learn dependencies across long sequences. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-lstm)
 
 </details>
 
@@ -440,7 +440,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. A recurrent cell with two gates and no separate cell state.** A Gated Recurrent Unit: a recurrent neural network cell with two gates, reset and update, and no separate cell state. It is a simpler alternative to the LSTM, with about 25% fewer parameters, and it usually performs about as well. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-gru)
+**C. A recurrent cell with two gates and no separate cell state**. A Gated Recurrent Unit: a recurrent neural network cell with two gates, reset and update, and no separate cell state. It is a simpler alternative to the LSTM, with about 25% fewer parameters, and it usually performs about as well. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-gru)
 
 </details>
 
@@ -454,7 +454,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. A generator and a discriminator.** A generator that turns noise into samples and a discriminator that judges them real or fake, trained against each other in a minimax game. The tension is the point and also the difficulty: unstable training and mode collapse, where the generator serves one convincing output. [Longer answer →](https://www.datasciencetrivia.com/questions/which-are-the-two-components-of-a-generative-adversarial-network)
+**B. A generator and a discriminator**. A generator that turns noise into samples and a discriminator that judges them real or fake, trained against each other in a minimax game. The tension is the point and also the difficulty: unstable training and mode collapse, where the generator serves one convincing output. [Longer answer →](https://www.datasciencetrivia.com/questions/which-are-the-two-components-of-a-generative-adversarial-network)
 
 </details>
 
@@ -468,7 +468,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. It creates new examples from random noise.** It creates new examples. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-function-of-the-generator-in-a-gan)
+**B. It creates new examples from random noise**. It creates new examples. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-function-of-the-generator-in-a-gan)
 
 </details>
 
@@ -482,7 +482,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**D. It tells real examples from generated ones.** Determine whether examples are real or fake. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-function-of-the-discriminator-in-a-gan)
+**D. It tells real examples from generated ones**. Determine whether examples are real or fake. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-function-of-the-discriminator-in-a-gan)
 
 </details>
 
@@ -496,7 +496,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**D. A network that learns to reproduce its input through a small code.** A neural network trained to reproduce its input: an encoder compresses it into a small code and a decoder rebuilds it. The input is its own target, so it needs no labels and counts as unsupervised, or self-supervised, learning. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-autoencoder)
+**D. A network that learns to reproduce its input through a small code**. A neural network trained to reproduce its input: an encoder compresses it into a small code and a decoder rebuilds it. The input is its own target, so it needs no labels and counts as unsupervised, or self-supervised, learning. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-an-autoencoder)
 
 </details>
 
@@ -512,7 +512,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. Each token is rebuilt as a weighted mix of every token's values.** A layer in which each token builds its new representation as a weighted average of every token's value vector, with the weights set by how well its query matches their keys: softmax(QKᵀ / √dₖ)V. Each token can draw on any other token directly, whatever the distance between them. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-self-attention)
+**C. Each token is rebuilt as a weighted mix of every token's values**. A layer in which each token builds its new representation as a weighted average of every token's value vector, with the weights set by how well its query matches their keys: softmax(QKᵀ / √dₖ)V. Each token can draw on any other token directly, whatever the distance between them. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-self-attention)
 
 </details>
 
@@ -526,7 +526,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. Several attention operations run in parallel, then combined.** Running several attention operations in parallel, each with its own learned projections of the queries, keys and values into a smaller subspace, then concatenating the results and projecting them back. Different heads can track different relationships, such as nearby words, syntax or what a pronoun refers to, within the same layer. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-multi-head-attention)
+**A. Several attention operations run in parallel, then combined**. Running several attention operations in parallel, each with its own learned projections of the queries, keys and values into a smaller subspace, then concatenating the results and projecting them back. Different heads can track different relationships, such as nearby words, syntax or what a pronoun refers to, within the same layer. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-multi-head-attention)
 
 </details>
 
@@ -540,7 +540,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**D. Information about each token's position in the sequence.** Information about each token's position, added to or mixed into its representation, because self-attention on its own treats the input as an unordered set. The original Transformer added fixed sine and cosine waves of different frequencies; most current LLMs use rotary position embeddings (RoPE) instead. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-positional-encoding-in-transformers)
+**D. Information about each token's position in the sequence**. Information about each token's position, added to or mixed into its representation, because self-attention on its own treats the input as an unordered set. The original Transformer added fixed sine and cosine waves of different frequencies; most current LLMs use rotary position embeddings (RoPE) instead. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-positional-encoding-in-transformers)
 
 </details>
 
@@ -554,7 +554,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. Because of the residual connections.** [Longer answer →](https://www.datasciencetrivia.com/questions/why-did-the-output-dimension-of-all-the-embedding-and-sublayers-of-original-transformer)
+**C. Because of the residual connections**. [Longer answer →](https://www.datasciencetrivia.com/questions/why-did-the-output-dimension-of-all-the-embedding-and-sublayers-of-original-transformer)
 
 </details>
 
@@ -568,7 +568,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. Decoding that keeps the k best partial sequences at each step.** A decoding method that keeps the k most probable partial sequences, the beam, at each step instead of only the single best next token. It finds higher-probability outputs than greedy decoding, which can commit early to a token that leads nowhere, at roughly k times the cost. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-beam-search)
+**B. Decoding that keeps the k best partial sequences at each step**. A decoding method that keeps the k most probable partial sequences, the beam, at each step instead of only the single best next token. It finds higher-probability outputs than greedy decoding, which can commit early to a token that leads nowhere, at roughly k times the cost. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-beam-search)
 
 </details>
 
@@ -584,7 +584,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. Area of overlap divided by area of union.** A measure of overlap between a predicted region and the ground truth: the area of their intersection divided by the area of their union. It runs from 0 for no overlap to 1 for a perfect match and is the standard score for detection boxes and segmentation masks. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-intersection-over-union-iou)
+**A. Area of overlap divided by area of union**. A measure of overlap between a predicted region and the ground truth: the area of their intersection divided by the area of their union. It runs from 0 for no overlap to 1 for a perfect match and is the standard score for detection boxes and segmentation masks. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-intersection-over-union-iou)
 
 </details>
 
@@ -598,7 +598,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**D. Cross-entropy that down-weights easy examples.** A version of cross-entropy that down-weights easy examples: FL = −(1 − p\_t)^γ log(p\_t), where p\_t is the probability given to the true class. With γ \> 0, well-classified examples contribute little, so training concentrates on the hard ones; γ = 0 gives back cross-entropy. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-focal-loss)
+**D. Cross-entropy that down-weights easy examples**. A version of cross-entropy that down-weights easy examples: FL = −(1 − p\_t)^γ log(p\_t), where p\_t is the probability given to the true class. With γ \> 0, well-classified examples contribute little, so training concentrates on the hard ones; γ = 0 gives back cross-entropy. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-focal-loss)
 
 </details>
 
@@ -612,7 +612,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. Pulling related pairs together and pushing unrelated ones apart.** Learning representations by pulling the embeddings of related pairs together and pushing unrelated ones apart, for example two augmented crops of the same photo, or an image and its caption. It needs no class labels, only a way to say which examples belong together. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-contrastive-learning)
+**A. Pulling related pairs together and pushing unrelated ones apart**. Learning representations by pulling the embeddings of related pairs together and pushing unrelated ones apart, for example two augmented crops of the same photo, or an image and its caption. It needs no class labels, only a way to say which examples belong together. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-contrastive-learning)
 
 </details>
 
@@ -626,7 +626,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. Training a small student to match a larger teacher's outputs.** Training a smaller student model to imitate a larger teacher by matching the teacher's full output probabilities, not just the hard labels. The soft probabilities carry extra information, such as which wrong classes are close to the right one, so the student learns more from each example. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-knowledge-distillation)
+**A. Training a small student to match a larger teacher's outputs**. Training a smaller student model to imitate a larger teacher by matching the teacher's full output probabilities, not just the hard labels. The soft probabilities carry extra information, such as which wrong classes are close to the right one, so the student learns more from each example. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-knowledge-distillation)
 
 </details>
 
@@ -640,7 +640,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. True.** [Longer answer →](https://www.datasciencetrivia.com/questions/a-categorical-feature-is-a-feature-that-can-only-take-a-limited-number-of-possible-values)
+**A. True**. [Longer answer →](https://www.datasciencetrivia.com/questions/a-categorical-feature-is-a-feature-that-can-only-take-a-limited-number-of-possible-values)
 
 </details>
 
@@ -652,7 +652,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**B. False.** [Longer answer →](https://www.datasciencetrivia.com/questions/one-hot-encoding-is-an-excellent-solution-to-transform-categorical-features-with-high)
+**B. False**. [Longer answer →](https://www.datasciencetrivia.com/questions/one-hot-encoding-is-an-excellent-solution-to-transform-categorical-features-with-high)
 
 </details>
 
@@ -666,7 +666,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**D. True: each input gets exactly one of three or more classes.** True, when there are three or more classes: each input gets exactly one label. With two classes it's binary classification; when an input can carry several labels at once, it's multi-label classification. [Longer answer →](https://www.datasciencetrivia.com/questions/the-type-of-problem-where-you-need-to-classify-the-input-into-a-single-class-is-called)
+**D. True: each input gets exactly one of three or more classes**. True, when there are three or more classes: each input gets exactly one label. With two classes it's binary classification; when an input can carry several labels at once, it's multi-label classification. [Longer answer →](https://www.datasciencetrivia.com/questions/the-type-of-problem-where-you-need-to-classify-the-input-into-a-single-class-is-called)
 
 </details>
 
@@ -678,7 +678,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. True.** [Longer answer →](https://www.datasciencetrivia.com/questions/precision-is-a-performance-metric-that-defines-a-classification-models-ability-to)
+**A. True**. [Longer answer →](https://www.datasciencetrivia.com/questions/precision-is-a-performance-metric-that-defines-a-classification-models-ability-to)
 
 </details>
 
@@ -690,7 +690,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. True.** [Longer answer →](https://www.datasciencetrivia.com/questions/recall-is-a-performance-metric-that-defines-a-classification-models-ability-to-identify)
+**A. True**. [Longer answer →](https://www.datasciencetrivia.com/questions/recall-is-a-performance-metric-that-defines-a-classification-models-ability-to-identify)
 
 </details>
 

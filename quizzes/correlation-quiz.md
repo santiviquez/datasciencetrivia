@@ -18,7 +18,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**C. r = −0.85.** Strength is how close r is to 1 or −1, so compare absolute values; the sign only gives the direction. [Longer answer →](https://www.datasciencetrivia.com/questions/which-correlation-coefficient-is-the-strongest)
+**C. r = −0.85**. Strength is how close r is to 1 or −1, so compare absolute values; the sign only gives the direction. [Longer answer →](https://www.datasciencetrivia.com/questions/which-correlation-coefficient-is-the-strongest)
 
 </details>
 
@@ -32,7 +32,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. Correlation is covariance scaled to a unitless range of −1 to 1.** Correlation is covariance divided by the two standard deviations, so it is unitless and bounded in \[-1, 1\], while covariance carries the units of both variables and has no fixed scale. That is what makes correlation comparable across pairs; both only capture linear association. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-covariance-and-correlation)
+**A. Correlation is covariance scaled to a unitless range of −1 to 1**. Correlation is covariance divided by the two standard deviations, so it is unitless and bounded in \[-1, 1\], while covariance carries the units of both variables and has no fixed scale. That is what makes correlation comparable across pairs; both only capture linear association. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-covariance-and-correlation)
 
 </details>
 
@@ -46,7 +46,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. 0.65.** Divide the covariance by the product of the two standard deviations: 13 / (4 × 5) = 0.65. [Longer answer →](https://www.datasciencetrivia.com/questions/correlation-from-covariance-and-standard-deviations)
+**A. 0.65**. Divide the covariance by the product of the two standard deviations: 13 / (4 × 5) = 0.65. [Longer answer →](https://www.datasciencetrivia.com/questions/correlation-from-covariance-and-standard-deviations)
 
 </details>
 
@@ -60,7 +60,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. −0.7.** Adding a constant changes nothing, and multiplying by a negative number flips the sign of r without changing its size. [Longer answer →](https://www.datasciencetrivia.com/questions/correlation-after-rescaling-or-shifting-a-variable)
+**B. −0.7**. Adding a constant changes nothing, and multiplying by a negative number flips the sign of r without changing its size. [Longer answer →](https://www.datasciencetrivia.com/questions/correlation-after-rescaling-or-shifting-a-variable)
 
 </details>
 
@@ -74,7 +74,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. −1.** Points that all sit on a downward-sloping line have a perfect negative correlation, however steep the line is. [Longer answer →](https://www.datasciencetrivia.com/questions/correlation-when-every-point-lies-on-a-line)
+**D. −1**. Points that all sit on a downward-sloping line have a perfect negative correlation, however steep the line is. [Longer answer →](https://www.datasciencetrivia.com/questions/correlation-when-every-point-lies-on-a-line)
 
 </details>
 
@@ -88,7 +88,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. No: the slope is r times the ratio of the standard deviations.** No. That would be the slope, and the slope is r multiplied by the ratio of the standard deviations: b = r · (σy / σx). The two match when x and y have the same standard deviation. [Longer answer →](https://www.datasciencetrivia.com/questions/is-the-correlation-coefficient-the-regression-slope)
+**A. No: the slope is r times the ratio of the standard deviations**. That would be the slope, and the slope is r multiplied by the ratio of the standard deviations: b = r · (σy / σx). The two match when x and y have the same standard deviation. [Longer answer →](https://www.datasciencetrivia.com/questions/is-the-correlation-coefficient-the-regression-slope)
 
 </details>
 
@@ -102,7 +102,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**C. 0.36.** In a simple linear regression, R² is the square of the correlation: 0.6² = 0.36, so the line explains 36% of the variance in y. [Longer answer →](https://www.datasciencetrivia.com/questions/r-squared-from-the-correlation-coefficient)
+**C. 0.36**. In a simple linear regression, R² is the square of the correlation: 0.6² = 0.36, so the line explains 36% of the variance in y. [Longer answer →](https://www.datasciencetrivia.com/questions/r-squared-from-the-correlation-coefficient)
 
 </details>
 
@@ -116,7 +116,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. 1 standard deviation above the mean.** The predicted z-score is r times the father's: 0.5 × 2 = 1. That pull toward the average is regression to the mean. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-regression-to-the-mean)
+**B. 1 standard deviation above the mean**. The predicted z-score is r times the father's: 0.5 × 2 = 1. That pull toward the average is regression to the mean. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-regression-to-the-mean)
 
 </details>
 
@@ -130,7 +130,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. No: it only rules out a linear relationship.** No. A Pearson correlation of 0 only rules out a linear relationship. Two variables can be strongly related in a non-linear way, like y = x² with x symmetric around zero, and still have a correlation of exactly 0. [Longer answer →](https://www.datasciencetrivia.com/questions/if-pearson-correlation-is-0-between-two-variables-can-we-assume-that-there-isnt-any)
+**A. No: it only rules out a linear relationship**. A Pearson correlation of 0 only rules out a linear relationship. Two variables can be strongly related in a non-linear way, like y = x² with x symmetric around zero, and still have a correlation of exactly 0. [Longer answer →](https://www.datasciencetrivia.com/questions/if-pearson-correlation-is-0-between-two-variables-can-we-assume-that-there-isnt-any)
 
 </details>
 
@@ -144,7 +144,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. It can create, hide or reverse a correlation.** It can change r a lot in either direction. One extreme point can create a strong correlation where there is none, hide a real one, or flip the sign. [Longer answer →](https://www.datasciencetrivia.com/questions/how-outliers-affect-the-correlation-coefficient)
+**D. It can create, hide or reverse a correlation**. It can change r a lot in either direction. One extreme point can create a strong correlation where there is none, hide a real one, or flip the sign. [Longer answer →](https://www.datasciencetrivia.com/questions/how-outliers-affect-the-correlation-coefficient)
 
 </details>
 
@@ -158,7 +158,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. Datasets with near-identical statistics can look nothing alike.** That datasets with nearly identical summary statistics, including the same correlation, can look completely different when plotted. Always graph the data. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-anscombes-quartet)
+**D. Datasets with near-identical statistics can look nothing alike**. That datasets with nearly identical summary statistics, including the same correlation, can look completely different when plotted. Always graph the data. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-anscombes-quartet)
 
 </details>
 
@@ -172,7 +172,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. When the relationship is monotonic but not linear.** When the relationship is monotonic but not linear, when the data are ranks or ordinal, or when outliers would distort Pearson's r. Spearman's is Pearson's correlation computed on the ranks. [Longer answer →](https://www.datasciencetrivia.com/questions/spearman-vs-pearson-correlation)
+**A. When the relationship is monotonic but not linear**, when the data are ranks or ordinal, or when outliers would distort Pearson's r. Spearman's is Pearson's correlation computed on the ranks. [Longer answer →](https://www.datasciencetrivia.com/questions/spearman-vs-pearson-correlation)
 
 </details>
 
@@ -186,7 +186,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**C. Spearman's is 1; Pearson's is about 0.98.** Spearman's is exactly 1 and Pearson's is about 0.98. y always rises with x, so the ranks agree perfectly, but the points curve away from a straight line. [Longer answer →](https://www.datasciencetrivia.com/questions/pearson-and-spearman-correlation-of-a-curve)
+**C. Spearman's is 1; Pearson's is about 0.98**. Spearman's is exactly 1 and Pearson's is about 0.98. y always rises with x, so the ranks agree perfectly, but the points curve away from a straight line. [Longer answer →](https://www.datasciencetrivia.com/questions/pearson-and-spearman-correlation-of-a-curve)
 
 </details>
 
@@ -200,7 +200,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**D. Yes: point-biserial correlation, or eta squared from ANOVA.** Yes. Use the point-biserial correlation when the category has two levels, or one-way ANOVA with eta squared (the squared correlation ratio) for more levels; Kruskal-Wallis if the data are skewed. ANCOVA answers a different question: it compares group means while adjusting for a continuous covariate. [Longer answer →](https://www.datasciencetrivia.com/questions/is-it-possible-capture-the-correlation-between-continuous-and-categorical-variable)
+**D. Yes: point-biserial correlation, or eta squared from ANOVA**. Use the point-biserial correlation when the category has two levels, or one-way ANOVA with eta squared (the squared correlation ratio) for more levels; Kruskal-Wallis if the data are skewed. ANCOVA answers a different question: it compares group means while adjusting for a continuous covariate. [Longer answer →](https://www.datasciencetrivia.com/questions/is-it-possible-capture-the-correlation-between-continuous-and-categorical-variable)
 
 </details>
 
@@ -214,7 +214,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. There is good evidence it is not zero, but it is tiny.** That there is good evidence the population correlation is not zero, and that it is tiny: r² = 0.0009, so x accounts for less than 0.1% of the variance in y. Significant does not mean strong. [Longer answer →](https://www.datasciencetrivia.com/questions/statistically-significant-but-weak-correlation)
+**B. There is good evidence it is not zero, but it is tiny**. That there is good evidence the population correlation is not zero, and that it is tiny: r² = 0.0009, so x accounts for less than 0.1% of the variance in y. Significant does not mean strong. [Longer answer →](https://www.datasciencetrivia.com/questions/statistically-significant-but-weak-correlation)
 
 </details>
 
@@ -228,7 +228,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**B. Hiring by score narrows the range, which lowers r.** Range restriction. Only high scorers were hired, so the sample covers a narrow band of scores, and a correlation shrinks when the range of either variable is cut. [Longer answer →](https://www.datasciencetrivia.com/questions/restriction-of-range-and-correlation)
+**B. Hiring by score narrows the range, which lowers r**. Range restriction. Only high scorers were hired, so the sample covers a narrow band of scores, and a correlation shrinks when the range of either variable is cut. [Longer answer →](https://www.datasciencetrivia.com/questions/restriction-of-range-and-correlation)
 
 </details>
 
@@ -242,7 +242,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. It is usually much weaker, since averaging hides variation.** Very little. The correlation among individuals is usually much weaker and can even have the opposite sign. Reading a group-level correlation as if it held for individuals is the ecological fallacy. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-ecological-fallacy)
+**A. It is usually much weaker, since averaging hides variation**. Very little. The correlation among individuals is usually much weaker and can even have the opposite sign. Reading a group-level correlation as if it held for individuals is the ecological fallacy. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-ecological-fallacy)
 
 </details>
 
@@ -256,7 +256,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**C. Both trend over time, and any two trends correlate.** Because both trend over time. Any two series that drift steadily up or down correlate strongly, whether or not they have anything to do with each other. Correlate their period-to-period changes instead. [Longer answer →](https://www.datasciencetrivia.com/questions/spurious-correlation-between-time-series)
+**C. Both trend over time, and any two trends correlate**. Because both trend over time. Any two series that drift steadily up or down correlate strongly, whether or not they have anything to do with each other. Correlate their period-to-period changes instead. [Longer answer →](https://www.datasciencetrivia.com/questions/spurious-correlation-between-time-series)
 
 </details>
 
@@ -270,7 +270,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. The correlation of two variables after controlling for other variables.** The correlation between two variables after the linear effect of one or more other variables has been removed from both. It shows how much of their association is left once those controls are accounted for. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-partial-correlation)
+**A. The correlation of two variables after controlling for other variables**. The correlation between two variables after the linear effect of one or more other variables has been removed from both. It shows how much of their association is left once those controls are accounted for. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-partial-correlation)
 
 </details>
 
@@ -284,7 +284,7 @@ All 20 multiple-choice questions of the Correlation Quiz from [Data Science Triv
 <details>
 <summary>Answer</summary>
 
-**A. A confounder or reverse causation can produce a correlation.** Because an association can come from a confounder that drives both variables, from causation running the other way, from how the data were selected, or from chance. Only an experiment, or careful causal analysis of observational data, shows that changing one changes the other. [Longer answer →](https://www.datasciencetrivia.com/questions/why-doesnt-correlation-imply-causation)
+**A. A confounder or reverse causation can produce a correlation**. Because an association can come from a confounder that drives both variables, from causation running the other way, from how the data were selected, or from chance. Only an experiment, or careful causal analysis of observational data, shows that changing one changes the other. [Longer answer →](https://www.datasciencetrivia.com/questions/why-doesnt-correlation-imply-causation)
 
 </details>
 
