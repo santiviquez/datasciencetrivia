@@ -94,14 +94,21 @@ const sizeOf = (cards, choices) =>
   `${cards.length} ${cards.every((q) => choices[q.id]) ? "multiple-choice questions" : "questions"}`;
 
 /**
- * What a card's answer adds to the right option. Many answers are the option
- * itself, or open with it as a sentence of its own; that part isn't repeated.
+ * What a printed answer says after "B. <the right option>", so that nothing is
+ * said twice: an answer that opens with the option, or with its verdict
+ * ("Yes." after "Yes: …"), carries on from there. Mirrors answerAfterOption in
+ * lib/quiz.ts.
  */
-function afterOption(answer, right) {
-  const isOption = (text) => text.toLowerCase() === right.toLowerCase();
-  if (isOption(answer.replace(/\.$/, ""))) return "";
-  const opensWithIt = isOption(answer.slice(0, right.length)) && answer.startsWith(". ", right.length);
-  return opensWithIt ? answer.slice(right.length + 2) : answer;
+function answerAfterOption(answer, option) {
+  const opensWith = (text) => answer.slice(0, text.length).toLowerCase() === text.toLowerCase();
+  // "2" must not match an answer that opens "23 people…".
+  const rest = answer.slice(option.length);
+  if (opensWith(option) && !/^[\p{L}\p{N}]/u.test(rest)) return rest || ".";
+  // "Yes: Richard Price presented it…" answered by "Yes. Bayes died in 1761…".
+  const verdict = option.split(": ")[0];
+  const afterVerdict = answer.slice(verdict.length);
+  if (verdict !== option && opensWith(verdict) && /^(\.( |$)|$)/.test(afterVerdict)) return afterVerdict || ".";
+  return `. ${answer}`;
 }
 
 function renderQuestion(q, n, choices) {
@@ -111,14 +118,12 @@ function renderQuestion(q, n, choices) {
   if (picked) {
     lines.push(...picked.options.map((option, i) => `- ${LETTERS[i]}. ${md(option)}`), "");
   }
-  const parts = [md(q.answer), longer];
+  let answer = md(q.answer);
   if (picked) {
     const right = picked.options[picked.correct];
-    parts[0] = `**${LETTERS[picked.correct]}. ${md(right)}.**`;
-    const rest = afterOption(q.answer, right);
-    if (rest) parts.splice(1, 0, md(rest));
+    answer = `**${LETTERS[picked.correct]}. ${md(right)}**${md(answerAfterOption(q.answer, right))}`;
   }
-  lines.push("<details>", "<summary>Answer</summary>", "", parts.join(" "), "", "</details>");
+  lines.push("<details>", "<summary>Answer</summary>", "", `${answer} ${longer}`, "", "</details>");
   return lines;
 }
 

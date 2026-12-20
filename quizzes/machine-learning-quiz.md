@@ -31,7 +31,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Finding structure in data that has no labels.** Machine learning on data without labels: the algorithm finds structure in the inputs alone, through clustering, dimensionality reduction or anomaly detection. Examples include k-means, PCA, DBSCAN, hierarchical clustering, Gaussian mixture models and isolation forest. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-unsupervised-learning)
+**A. Finding structure in data that has no labels**. Machine learning on data without labels: the algorithm finds structure in the inputs alone, through clustering, dimensionality reduction or anomaly detection. Examples include k-means, PCA, DBSCAN, hierarchical clustering, Gaussian mixture models and isolation forest. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-unsupervised-learning)
 
 </details>
 
@@ -45,7 +45,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Learning from examples labeled with the correct output.** Machine learning that learns from labeled data: examples paired with the correct output. Classification predicts a category and regression a number; common algorithms include linear and logistic regression, decision trees, random forests, gradient boosting, SVMs, k-nearest neighbors and neural networks. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-supervised-learning)
+**C. Learning from examples labeled with the correct output**. Machine learning that learns from labeled data: examples paired with the correct output. Classification predicts a category and regression a number; common algorithms include linear and logistic regression, decision trees, random forests, gradient boosting, SVMs, k-nearest neighbors and neural networks. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-supervised-learning)
 
 </details>
 
@@ -59,7 +59,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Grouping similar points without using labels.** Clustering algorithms group objects such that similar feature points are put into the same groups (clusters). [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-clustering)
+**B. Grouping similar points without using labels**. Clustering algorithms group objects such that similar feature points are put into the same groups (clusters). [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-clustering)
 
 </details>
 
@@ -73,7 +73,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. 3.** [Longer answer →](https://www.datasciencetrivia.com/questions/how-many-centroids-a-k-means-algorithm-with-k-3-would-find)
+**B. 3**. [Longer answer →](https://www.datasciencetrivia.com/questions/how-many-centroids-a-k-means-algorithm-with-k-3-would-find)
 
 </details>
 
@@ -87,7 +87,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. No: it is supervised and predicts from labeled neighbors.** No. KNN (k-nearest neighbors) is a supervised algorithm for classification and regression that predicts from the labels of the k closest training points. The clustering algorithm with a k is k-means, which groups unlabeled data into k clusters. [Longer answer →](https://www.datasciencetrivia.com/questions/is-knn-a-clustering-algorithm)
+**A. No: it is supervised and predicts from labeled neighbors**. KNN (k-nearest neighbors) is a supervised algorithm for classification and regression that predicts from the labels of the k closest training points. The clustering algorithm with a k is k-means, which groups unlabeled data into k clusters. [Longer answer →](https://www.datasciencetrivia.com/questions/is-knn-a-clustering-algorithm)
 
 </details>
 
@@ -101,7 +101,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Batch trains on all data at once; online updates as data arrives.** Batch (offline) learning trains on the whole dataset at once and must be retrained to absorb new data. Online learning updates the model incrementally as each new example, or small group of examples, arrives. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-online-and-batch-learning)
+**C. Batch trains on all data at once; online updates as data arrives**. Batch (offline) learning trains on the whole dataset at once and must be retrained to absorb new data. Online learning updates the model incrementally as each new example, or small group of examples, arrives. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-online-and-batch-learning)
 
 </details>
 
@@ -115,7 +115,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. Directed acyclic graphs.** Graphs! More specifically, directed acyclic graphs. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-main-data-structure-used-in-causal-modelling)
+**D. Directed acyclic graphs**. Graphs! More specifically, directed acyclic graphs. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-main-data-structure-used-in-causal-modelling)
 
 </details>
 
@@ -131,7 +131,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Yes: the log-odds are linear in the inputs.** Yes. It is a generalized linear model: it computes a linear score w·x + b and passes it through a sigmoid, so the log-odds are linear in the inputs and the decision boundary is a straight line or flat hyperplane. [Longer answer →](https://www.datasciencetrivia.com/questions/is-logistic-regression-a-linear-model-why)
+**B. Yes: the log-odds are linear in the inputs**. It is a generalized linear model: it computes a linear score w·x + b and passes it through a sigmoid, so the log-odds are linear in the inputs and the decision boundary is a straight line or flat hyperplane. [Longer answer →](https://www.datasciencetrivia.com/questions/is-logistic-regression-a-linear-model-why)
 
 </details>
 
@@ -145,7 +145,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. No: its target is a category, not a number.** No. Logistic regression models a categorical, usually binary, outcome: its output is the probability, between 0 and 1, that an example is in the positive class, not an estimate of a continuous target such as a price. [Longer answer →](https://www.datasciencetrivia.com/questions/logistic-regression-is-useful-for-estimating-continuous-variables)
+**A. No: its target is a category, not a number**. Logistic regression models a categorical, usually binary, outcome: its output is the probability, between 0 and 1, that an example is in the positive class, not an estimate of a continuous target such as a price. [Longer answer →](https://www.datasciencetrivia.com/questions/logistic-regression-is-useful-for-estimating-continuous-variables)
 
 </details>
 
@@ -159,7 +159,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. No, but it speeds up convergence and keeps penalties even.** No — rescaling a feature just rescales its coefficient, so the predictions are unchanged. It still matters in practice: gradient descent converges far faster when features share a scale, and any L1 or L2 penalty is scale-dependent, so unscaled features get penalised unevenly. [Longer answer →](https://www.datasciencetrivia.com/questions/standardization-of-features-is-required-before-training-a-logistic-regression)
+**A. No, but it speeds up convergence and keeps penalties even**. No — rescaling a feature just rescales its coefficient, so the predictions are unchanged. It still matters in practice: gradient descent converges far faster when features share a scale, and any L1 or L2 penalty is scale-dependent, so unscaled features get penalised unevenly. [Longer answer →](https://www.datasciencetrivia.com/questions/standardization-of-features-is-required-before-training-a-logistic-regression)
 
 </details>
 
@@ -173,7 +173,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. The coefficients are no longer unique.** The coefficients are no longer unique: z is a linear combination of x and y (perfect multicollinearity), so XᵀX is singular and infinitely many coefficient sets give the same fit. Predictions still work; drop z or use ridge regression. [Longer answer →](https://www.datasciencetrivia.com/questions/what-happens-to-our-linear-regression-if-we-have-columns-x-y-z-and-z-is-a-sum-of-x-and-y)
+**B. The coefficients are no longer unique**: z is a linear combination of x and y (perfect multicollinearity), so XᵀX is singular and infinitely many coefficient sets give the same fit. Predictions still work; drop z or use ridge regression. [Longer answer →](https://www.datasciencetrivia.com/questions/what-happens-to-our-linear-regression-if-we-have-columns-x-y-z-and-z-is-a-sum-of-x-and-y)
 
 </details>
 
@@ -187,7 +187,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Yes: a single neuron with no activation function.** Yes. [Longer answer →](https://www.datasciencetrivia.com/questions/it-is-possible-to-design-a-linear-regression-algorithm-using-a-neural-network)
+**A. Yes: a single neuron with no activation function**. [Longer answer →](https://www.datasciencetrivia.com/questions/it-is-possible-to-design-a-linear-regression-algorithm-using-a-neural-network)
 
 </details>
 
@@ -201,7 +201,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. Linear, polynomial and RBF.** Linear, polynomial and RBF (radial basis function), with sigmoid a fourth. A kernel computes inner products in a higher-dimensional space without ever building that space, so linear is the default for wide sparse text and RBF for low-dimensional, curved boundaries. [Longer answer →](https://www.datasciencetrivia.com/questions/name-three-types-of-kernels-in-svm)
+**D. Linear, polynomial and RBF** (radial basis function), with sigmoid a fourth. A kernel computes inner products in a higher-dimensional space without ever building that space, so linear is the default for wide sparse text and RBF for low-dimensional, curved boundaries. [Longer answer →](https://www.datasciencetrivia.com/questions/name-three-types-of-kernels-in-svm)
 
 </details>
 
@@ -215,7 +215,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. It assumes features are independent given the class.** Because it assumes the features are independent of each other given the class, so an example's likelihood is simply the product of each feature's likelihood. [Longer answer →](https://www.datasciencetrivia.com/questions/why-is-naive-bayes-naive)
+**A. It assumes features are independent given the class**. Because it assumes the features are independent of each other given the class, so an example's likelihood is simply the product of each feature's likelihood. [Longer answer →](https://www.datasciencetrivia.com/questions/why-is-naive-bayes-naive)
 
 </details>
 
@@ -231,7 +231,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Many trees, each on a bootstrap sample with random features, voting.** An ensemble of many decision trees, each trained on a bootstrap sample of the rows and choosing each split from a random subset of features. It predicts by majority vote or by averaging the trees' outputs; it doesn't pick one best tree. [Longer answer →](https://www.datasciencetrivia.com/questions/explain-the-basic-concept-of-random-forest)
+**B. Many trees, each on a bootstrap sample with random features, voting**. An ensemble of many decision trees, each trained on a bootstrap sample of the rows and choosing each split from a random subset of features. It predicts by majority vote or by averaging the trees' outputs; it doesn't pick one best tree. [Longer answer →](https://www.datasciencetrivia.com/questions/explain-the-basic-concept-of-random-forest)
 
 </details>
 
@@ -245,7 +245,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Random rows per tree and random features per split.** Two sources of randomness: each tree is trained on a bootstrap sample of the rows, and each split considers only a random subset of the features, drawn afresh at every split. Averaging these decorrelated trees reduces variance. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-random-means-in-the-random-forest-term)
+**A. Random rows per tree and random features per split**. Two sources of randomness: each tree is trained on a bootstrap sample of the rows, and each split considers only a random subset of the features, drawn afresh at every split. Averaging these decorrelated trees reduces variance. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-random-means-in-the-random-forest-term)
 
 </details>
 
@@ -259,7 +259,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Cutting back branches that add little predictive power.** Removing sub-nodes that do not earn their keep, so a fully grown tree stops fitting noise. Pre-pruning caps growth up front with max depth or minimum samples per leaf; post-pruning grows the tree, then collapses branches whose removal does not hurt held-out error. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-pruning-in-a-decision-tree)
+**A. Cutting back branches that add little predictive power**. Removing sub-nodes that do not earn their keep, so a fully grown tree stops fitting noise. Pre-pruning caps growth up front with max depth or minimum samples per leaf; post-pruning grows the tree, then collapses branches whose removal does not hurt held-out error. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-pruning-in-a-decision-tree)
 
 </details>
 
@@ -273,7 +273,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Neither: tree splits don't depend on feature scale.** They should give the same result because tree-based models are scale invariant. [Longer answer →](https://www.datasciencetrivia.com/questions/imagine-you-are-applying-a-decision-tree-based-model-to-a-numerical-dataset-and-you-run-a)
+**B. Neither: tree splits don't depend on feature scale**. They should give the same result because tree-based models are scale invariant. [Longer answer →](https://www.datasciencetrivia.com/questions/imagine-you-are-applying-a-decision-tree-based-model-to-a-numerical-dataset-and-you-run-a)
 
 </details>
 
@@ -287,7 +287,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Combining several models into one better predictor.** Combining individual models together with the purpose of improving the predictive power of the model. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-ensemble-learning)
+**B. Combining several models into one better predictor**. Combining individual models together with the purpose of improving the predictive power of the model. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-ensemble-learning)
 
 </details>
 
@@ -301,7 +301,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Training models on bootstrap samples and averaging them.** Bootstrap aggregating: train the same model on many bootstrap samples of the data, drawn with replacement, and average or vote their predictions. It mainly cuts variance, which is why it suits deep, unstable trees. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-bagging)
+**A. Training models on bootstrap samples and averaging them**. Bootstrap aggregating: train the same model on many bootstrap samples of the data, drawn with replacement, and average or vote their predictions. It mainly cuts variance, which is why it suits deep, unstable trees. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-bagging)
 
 </details>
 
@@ -315,7 +315,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. Training weak learners in turn, each fixing the last one's errors.** A family of ensemble methods that trains weak learners in sequence, each one focusing on the examples the previous ones got wrong, and combines them in a weighted vote or sum to form a strong learner. AdaBoost and gradient boosting are the best-known examples. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-boosting-when-referring-to-machine-learning-algorithms)
+**D. Training weak learners in turn, each fixing the last one's errors**. A family of ensemble methods that trains weak learners in sequence, each one focusing on the examples the previous ones got wrong, and combines them in a weighted vote or sum to form a strong learner. AdaBoost and gradient boosting are the best-known examples. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-boosting-when-referring-to-machine-learning-algorithms)
 
 </details>
 
@@ -329,7 +329,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Bagging: parallel, cuts variance. Boosting: sequential, cuts bias.** Bagging trains models independently on bootstrap samples and averages or votes their predictions, which mainly reduces variance. Boosting trains weak learners one after another, each focusing on the errors of the ensemble so far, and combines them in a weighted sum, which mainly reduces bias. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-boosting-and-bagging)
+**C. Bagging: parallel, cuts variance. Boosting: sequential, cuts bias**. Bagging trains models independently on bootstrap samples and averages or votes their predictions, which mainly reduces variance. Boosting trains weak learners one after another, each focusing on the errors of the ensemble so far, and combines them in a weighted sum, which mainly reduces bias. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-boosting-and-bagging)
 
 </details>
 
@@ -343,7 +343,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Random forest bags independent trees; boosting builds them in sequence.** The fundamental difference is, random forest uses bagging technique to make predictions. GBM uses boosting techniques to make predictions. [Longer answer →](https://www.datasciencetrivia.com/questions/how-is-random-forest-different-from-gradient-boosting-algorithm)
+**A. Random forest bags independent trees; boosting builds them in sequence**. The fundamental difference is, random forest uses bagging technique to make predictions. GBM uses boosting techniques to make predictions. [Longer answer →](https://www.datasciencetrivia.com/questions/how-is-random-forest-different-from-gradient-boosting-algorithm)
 
 </details>
 
@@ -359,7 +359,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. Lowering a model's bias tends to raise its variance.** The tension between underfitting and overfitting. Expected squared error splits into bias² (a model too simple for the truth), variance (sensitivity to the training sample) and irreducible noise. More complexity lowers bias and raises variance, so you tune it to minimize the sum. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-bias-variance-tradeoff)
+**D. Lowering a model's bias tends to raise its variance**. The tension between underfitting and overfitting. Expected squared error splits into bias² (a model too simple for the truth), variance (sensitivity to the training sample) and irreducible noise. More complexity lowers bias and raises variance, so you tune it to minimize the sum. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-bias-variance-tradeoff)
 
 </details>
 
@@ -373,7 +373,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Strong on training data, weak on new data: the model fit the noise.** When a model performs very well on its training set but poorly on new data, such as a test set, because it has fit the noise and quirks of the training data instead of only the underlying pattern. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-overfitting)
+**B. Strong on training data, weak on new data: the model fit the noise**. When a model performs very well on its training set but poorly on new data, such as a test set, because it has fit the noise and quirks of the training data instead of only the underlying pattern. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-overfitting)
 
 </details>
 
@@ -387,7 +387,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Overfitting.** Overfitting: the model has memorised noise particular to the training set, so training error keeps falling while validation error turns back up. The fixes matter as much as the name: more data, regularization, early stopping, a simpler model, and cross-validation to detect it. [Longer answer →](https://www.datasciencetrivia.com/questions/creating-a-model-that-matches-the-training-data-so-closely-that-the-model-fails-to-make)
+**C. Overfitting**: the model has memorised noise particular to the training set, so training error keeps falling while validation error turns back up. The fixes matter as much as the name: more data, regularization, early stopping, a simpler model, and cross-validation to detect it. [Longer answer →](https://www.datasciencetrivia.com/questions/creating-a-model-that-matches-the-training-data-so-closely-that-the-model-fails-to-make)
 
 </details>
 
@@ -401,7 +401,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Underfitting.** Underfitting: high bias, a model too simple for the signal, so training and validation error are both high and close to each other. Add capacity or better features, weaken the regularization, or train longer. More data will not rescue a model that cannot fit what it already has. [Longer answer →](https://www.datasciencetrivia.com/questions/producing-a-model-with-poor-predictive-ability-because-the-model-hasnt-captured-the)
+**C. Underfitting**: high bias, a model too simple for the signal, so training and validation error are both high and close to each other. Add capacity or better features, weaken the regularization, or train longer. More data will not rescue a model that cannot fit what it already has. [Longer answer →](https://www.datasciencetrivia.com/questions/producing-a-model-with-poor-predictive-ability-because-the-model-hasnt-captured-the)
 
 </details>
 
@@ -415,7 +415,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. Error from sensitivity to small changes in the training set.** Variance is the error that comes from a model's sensitivity to small fluctuations in the training set: trained on a different sample, a high-variance model makes noticeably different predictions. High variance can cause an algorithm to model the random noise in the training data, which is overfitting. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-variance-in-the-context-of-machine-learning)
+**D. Error from sensitivity to small changes in the training set**. Variance is the error that comes from a model's sensitivity to small fluctuations in the training set: trained on a different sample, a high-variance model makes noticeably different predictions. High variance can cause an algorithm to model the random noise in the training data, which is overfitting. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-variance-in-the-context-of-machine-learning)
 
 </details>
 
@@ -427,7 +427,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. True.** [Longer answer →](https://www.datasciencetrivia.com/questions/high-bias-can-cause-an-algorithm-to-underfit-true-or-false)
+**A. True**. [Longer answer →](https://www.datasciencetrivia.com/questions/high-bias-can-cause-an-algorithm-to-underfit-true-or-false)
 
 </details>
 
@@ -439,7 +439,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. True.** [Longer answer →](https://www.datasciencetrivia.com/questions/high-variance-can-cause-an-algorithm-to-overfit-true-of-false)
+**A. True**. [Longer answer →](https://www.datasciencetrivia.com/questions/high-variance-can-cause-an-algorithm-to-overfit-true-of-false)
 
 </details>
 
@@ -453,7 +453,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. No: fewer features usually reduce overfitting.** No. It actually could help to reduce overfitting. [Longer answer →](https://www.datasciencetrivia.com/questions/does-feature-selection-tends-to-increase-overfitting)
+**D. No: fewer features usually reduce overfitting**. It actually could help to reduce overfitting. [Longer answer →](https://www.datasciencetrivia.com/questions/does-feature-selection-tends-to-increase-overfitting)
 
 </details>
 
@@ -469,7 +469,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Regularization.** Regularization: a penalty on parameter size added to the loss, so the fit stays smooth rather than chasing every training point. L1 (lasso) zeroes weights outright and selects features, L2 (ridge) shrinks them all. Its strength is tuned on validation data, never training loss. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-process-of-adding-tuning-parameters-to-a-model-to-induce-smoothness-in-order)
+**C. Regularization**: a penalty on parameter size added to the loss, so the fit stays smooth rather than chasing every training point. L1 (lasso) zeroes weights outright and selects features, L2 (ridge) shrinks them all. Its strength is tuned on validation data, never training loss. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-process-of-adding-tuning-parameters-to-a-model-to-induce-smoothness-in-order)
 
 </details>
 
@@ -483,7 +483,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. L1 penalizes absolute weights and zeroes some; L2 penalizes squares.** L1 (lasso) adds the sum of the weights' absolute values to the loss and drives some weights exactly to zero. L2 (ridge, also called weight decay) adds the sum of their squares and shrinks every weight without zeroing any. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-l1-lasso-and-l2-ridge-regularization)
+**D. L1 penalizes absolute weights and zeroes some; L2 penalizes squares**. L1 (lasso) adds the sum of the weights' absolute values to the loss and drives some weights exactly to zero. L2 (ridge, also called weight decay) adds the sum of their squares and shrinks every weight without zeroing any. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-l1-lasso-and-l2-ridge-regularization)
 
 </details>
 
@@ -497,7 +497,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Yes: it drives weak features' coefficients to exactly zero.** Yes. The L1 penalty drives the coefficients of weak features to exactly zero, so fitting a Lasso and keeping the features with non-zero coefficients selects a subset of them. Stronger regularization keeps fewer features. [Longer answer →](https://www.datasciencetrivia.com/questions/can-we-use-l1-regularization-for-feature-selection)
+**A. Yes: it drives weak features' coefficients to exactly zero**. The L1 penalty drives the coefficients of weak features to exactly zero, so fitting a Lasso and keeping the features with non-zero coefficients selects a subset of them. Stronger regularization keeps fewer features. [Longer answer →](https://www.datasciencetrivia.com/questions/can-we-use-l1-regularization-for-feature-selection)
 
 </details>
 
@@ -511,7 +511,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. A penalty that combines L1 (lasso) and L2 (ridge).** A regularization that adds both the L1 (lasso) and L2 (ridge) penalties to the loss, so one linear model gets both: L1 sets some weights to zero and L2 keeps that selection stable when features are correlated. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-elastic-net-regularization)
+**A. A penalty that combines L1 (lasso) and L2 (ridge)**. A regularization that adds both the L1 (lasso) and L2 (ridge) penalties to the loss, so one linear model gets both: L1 sets some weights to zero and L2 keeps that selection stable when features are correlated. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-elastic-net-regularization)
 
 </details>
 
@@ -525,7 +525,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. None: it would make underfitting worse.** None: regularization fights overfitting, and adding it to an underfitting model makes things worse. If the model is already regularized, weaken or remove it, and add capacity or better features. [Longer answer →](https://www.datasciencetrivia.com/questions/which-regularization-would-you-use-if-your-model-is-underfitting)
+**B. None: it would make underfitting worse**. None: regularization fights overfitting, and adding it to an underfitting model makes things worse. If the model is already regularized, weaken or remove it, and add capacity or better features. [Longer answer →](https://www.datasciencetrivia.com/questions/which-regularization-would-you-use-if-your-model-is-underfitting)
 
 </details>
 
@@ -539,7 +539,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Ending training when validation loss starts to rise.** A method for regularization that involves ending model training before training loss finishes decreasing. In early stopping, you end model training when the loss on a validation dataset starts to increase. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-early-stopping)
+**A. Ending training when validation loss starts to rise**. A method for regularization that involves ending model training before training loss finishes decreasing. In early stopping, you end model training when the loss on a validation dataset starts to increase. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-early-stopping)
 
 </details>
 
@@ -555,7 +555,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. A table of predicted classes against actual classes.** A table that shows how a classifier's predicted classes compare with the actual classes. For binary classification it is a 2x2 grid of true positives, false positives, true negatives and false negatives; with k classes it is a k × k grid with correct predictions on the diagonal. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-confusion-matrix)
+**C. A table of predicted classes against actual classes**. A table that shows how a classifier's predicted classes compare with the actual classes. For binary classification it is a 2x2 grid of true positives, false positives, true negatives and false negatives; with k classes it is a k × k grid with correct predictions on the diagonal. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-confusion-matrix)
 
 </details>
 
@@ -569,7 +569,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Supervised: it compares predictions with true labels.** Supervised, specifically classification: it compares predicted classes with true labels. [Longer answer →](https://www.datasciencetrivia.com/questions/confusion-matrix-should-be-used-for-supervised-or-unsupervised-learning-problems)
+**C. Supervised: it compares predictions with true labels**. Supervised, specifically classification: it compares predicted classes with true labels. [Longer answer →](https://www.datasciencetrivia.com/questions/confusion-matrix-should-be-used-for-supervised-or-unsupervised-learning-problems)
 
 </details>
 
@@ -583,7 +583,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. Classification models.** [Longer answer →](https://www.datasciencetrivia.com/questions/accuracy-precision-recall-f1-score-are-metrics-to-evaluate-which-types-of-models)
+**D. Classification models**. [Longer answer →](https://www.datasciencetrivia.com/questions/accuracy-precision-recall-f1-score-are-metrics-to-evaluate-which-types-of-models)
 
 </details>
 
@@ -597,7 +597,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Precision: TP / (TP + FP). Recall: TP / (TP + FN).** Precision is the share of predicted positives that are correct, TP / (TP + FP). Recall is the share of actual positives the model finds, TP / (TP + FN). [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-precision-and-recall)
+**A. Precision: TP / (TP + FP). Recall: TP / (TP + FN)**. Precision is the share of predicted positives that are correct, TP / (TP + FP). Recall is the share of actual positives the model finds, TP / (TP + FN). [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-precision-and-recall)
 
 </details>
 
@@ -611,7 +611,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. The harmonic mean of precision and recall.** The harmonic mean of precision and recall: F1 = 2 · precision · recall / (precision + recall). It runs from 0 to 1, where 1 is best, and accuracy plays no part in it. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-f1-score)
+**C. The harmonic mean of precision and recall**: F1 = 2 · precision · recall / (precision + recall). It runs from 0 to 1, where 1 is best, and accuracy plays no part in it. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-f1-score)
 
 </details>
 
@@ -625,7 +625,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Sensitivity: TP / (TP + FN). Specificity: TN / (TN + FP).** Sensitivity is the share of actual positives a test catches, TP / (TP + FN), the same as recall. Specificity is the share of actual negatives it correctly clears, TN / (TN + FP). Moving the decision threshold trades one for the other. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-sensitivity-and-specificity)
+**C. Sensitivity: TP / (TP + FN). Specificity: TN / (TN + FP)**. Sensitivity is the share of actual positives a test catches, TP / (TP + FN), the same as recall. Specificity is the share of actual negatives it correctly clears, TN / (TN + FP). Moving the decision threshold trades one for the other. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-sensitivity-and-specificity)
 
 </details>
 
@@ -639,7 +639,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. ROC curve.** [Longer answer →](https://www.datasciencetrivia.com/questions/graphical-representation-of-the-contrast-between-true-positives-and-false-positives-rates)
+**D. ROC curve**. [Longer answer →](https://www.datasciencetrivia.com/questions/graphical-representation-of-the-contrast-between-true-positives-and-false-positives-rates)
 
 </details>
 
@@ -653,7 +653,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Precision against recall, one point per classification threshold.** A plot of precision (y-axis) against recall (x-axis) across classification thresholds, one point per threshold. Its area, usually reported as average precision, summarizes it, and it shows more than a ROC curve when positives are rare. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-precision-recall-curve)
+**B. Precision against recall, one point per classification threshold**. A plot of precision (y-axis) against recall (x-axis) across classification thresholds, one point per threshold. Its area, usually reported as average precision, summarizes it, and it shows more than a ROC curve when positives are rare. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-precision-recall-curve)
 
 </details>
 
@@ -667,7 +667,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. Average negative log-probability of the true class.** The average negative log of the probability the model gave to the true class: −(1/N) Σ \[yᵢ log pᵢ + (1 − yᵢ) log(1 − pᵢ)\] for binary labels. It rewards confident correct predictions and punishes confident wrong ones heavily. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-log-loss)
+**D. Average negative log-probability of the true class**. The average negative log of the probability the model gave to the true class: −(1/N) Σ \[yᵢ log pᵢ + (1 − yᵢ) log(1 − pᵢ)\] for binary labels. It rewards confident correct predictions and punishes confident wrong ones heavily. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-log-loss)
 
 </details>
 
@@ -681,7 +681,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Mean squared error of the predicted probabilities.** The mean squared difference between predicted probabilities and actual outcomes coded as 0 or 1: (1/N) Σ (pᵢ − yᵢ)². Lower is better: 0 is perfect, and always predicting 0.5 scores 0.25. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-brier-score)
+**C. Mean squared error of the predicted probabilities**. The mean squared difference between predicted probabilities and actual outcomes coded as 0 or 1: (1/N) Σ (pᵢ − yᵢ)². Lower is better: 0 is perfect, and always predicting 0.5 scores 0.25. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-brier-score)
 
 </details>
 
@@ -695,7 +695,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Its predicted probabilities match the observed frequencies.** Its predicted probabilities match observed frequencies: of all the cases it scores 0.8, about 80% turn out positive. A calibration curve, or reliability diagram, plots the observed positive rate against the predicted probability; a calibrated model follows the diagonal. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-it-mean-for-a-classifier-to-be-well-calibrated)
+**C. Its predicted probabilities match the observed frequencies**. Its predicted probabilities match observed frequencies: of all the cases it scores 0.8, about 80% turn out positive. A calibration curve, or reliability diagram, plots the observed positive rate against the predicted probability; a calibrated model follows the diagonal. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-it-mean-for-a-classifier-to-be-well-calibrated)
 
 </details>
 
@@ -709,7 +709,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Agreement between two raters, corrected for chance.** A measure of agreement between two raters, or between a classifier and the truth, that corrects for agreement expected by chance: κ = (p\_o − p\_e) / (1 − p\_e). A value of 1 is perfect agreement and 0 is what chance alone would give. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-cohens-kappa)
+**B. Agreement between two raters, corrected for chance**. A measure of agreement between two raters, or between a classifier and the truth, that corrects for agreement expected by chance: κ = (p\_o − p\_e) / (1 − p\_e). A value of 1 is perfect agreement and 0 is what chance alone would give. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-cohens-kappa)
 
 </details>
 
@@ -723,7 +723,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. The correlation between predicted and actual classes.** A single score for a binary classifier that uses all four cells of the confusion matrix: MCC = (TP·TN − FP·FN) / √((TP+FP)(TP+FN)(TN+FP)(TN+FN)). It runs from −1 to 1, with 0 for random guessing, and stays honest on imbalanced data. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-matthews-correlation-coefficient)
+**C. The correlation between predicted and actual classes**. A single score for a binary classifier that uses all four cells of the confusion matrix: MCC = (TP·TN − FP·FN) / √((TP+FP)(TP+FN)(TN+FP)(TN+FN)). It runs from −1 to 1, with 0 for random guessing, and stays honest on imbalanced data. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-matthews-correlation-coefficient)
 
 </details>
 
@@ -739,7 +739,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Regression models.** [Longer answer →](https://www.datasciencetrivia.com/questions/mean-squared-error-root-mean-squared-error-mean-absolute-error-r-squared-are-metrics-for)
+**C. Regression models**. [Longer answer →](https://www.datasciencetrivia.com/questions/mean-squared-error-root-mean-squared-error-mean-absolute-error-r-squared-are-metrics-for)
 
 </details>
 
@@ -753,7 +753,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Mean absolute percentage error: the average of \|error\| / \|actual\|.** Mean absolute percentage error: the average of \|actual − forecast\| / \|actual\|, as a percentage. It is easy to explain, but it is undefined when an actual value is 0, explodes near 0, and penalizes over-forecasts more than under-forecasts. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-mape)
+**A. Mean absolute percentage error: the average of \|error\| / \|actual\|**. Mean absolute percentage error: the average of \|actual − forecast\| / \|actual\|, as a percentage. It is easy to explain, but it is undefined when an actual value is 0, explodes near 0, and penalizes over-forecasts more than under-forecasts. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-mape)
 
 </details>
 
@@ -767,7 +767,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Total absolute error divided by total actual volume.** Weighted absolute percentage error: total absolute error divided by total actual volume, Σ\|actual − forecast\| / Σ\|actual\|. Unlike MAPE it doesn't blow up on small or zero actuals, because each error counts in proportion to volume. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-wape)
+**B. Total absolute error divided by total actual volume**. Weighted absolute percentage error: total absolute error divided by total actual volume, Σ\|actual − forecast\| / Σ\|actual\|. Unlike MAPE it doesn't blow up on small or zero actuals, because each error counts in proportion to volume. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-wape)
 
 </details>
 
@@ -781,7 +781,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Squared for small errors and linear for large ones.** A regression loss that is squared for small errors and linear for large ones, with a threshold δ between the two. It behaves like squared error near zero and like absolute error for outliers, so a few extreme points can't dominate the fit. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-huber-loss)
+**C. Squared for small errors and linear for large ones**. A regression loss that is squared for small errors and linear for large ones, with a threshold δ between the two. It behaves like squared error near zero and like absolute error for outliers, so a few extreme points can't dominate the fit. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-huber-loss)
 
 </details>
 
@@ -795,7 +795,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. The loss for predicting a quantile rather than a mean.** The loss used to predict a quantile instead of a mean: for quantile τ, an under-prediction costs τ × error and an over-prediction costs (1 − τ) × error. Minimizing it with τ = 0.9 gives a forecast that actual values fall below 90% of the time. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-pinball-loss)
+**B. The loss for predicting a quantile rather than a mean**. The loss used to predict a quantile instead of a mean: for quantile τ, an under-prediction costs τ × error and an over-prediction costs (1 − τ) × error. Minimizing it with τ = 0.9 gives a forecast that actual values fall below 90% of the time. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-pinball-loss)
 
 </details>
 
@@ -809,7 +809,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. max(0, 1 − y·f(x)), the loss behind support vector machines.** The loss behind support vector machines: max(0, 1 − y·f(x)) with labels y = ±1 and raw score f(x). It is zero for points on the correct side of the margin and grows linearly as a point moves into the margin or past the boundary. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-hinge-loss)
+**B. max(0, 1 − y·f(x)), the loss behind support vector machines**. The loss behind support vector machines: max(0, 1 − y·f(x)) with labels y = ±1 and raw score f(x). It is zero for points on the correct side of the margin and grows linearly as a point moves into the margin or past the boundary. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-hinge-loss)
 
 </details>
 
@@ -823,7 +823,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. A ranking metric: discounted gain over the ideal ordering's gain.** Normalized discounted cumulative gain, a ranking metric: add up each result's relevance, discounted by the log of its position, then divide by the same sum for the ideal ordering. It runs from 0 to 1 and rewards putting the most relevant items at the top. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-ndcg)
+**A. A ranking metric: discounted gain over the ideal ordering's gain**. Normalized discounted cumulative gain, a ranking metric: add up each result's relevance, discounted by the log of its position, then divide by the same sum for the ideal ordering. It runs from 0 to 1 and rewards putting the most relevant items at the top. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-ndcg)
 
 </details>
 
@@ -839,7 +839,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. Giving each category its own binary column of 0s and 1s.** Encoding a categorical feature as one binary column per category: each row gets a 1 in the column for its own category and 0 in all the others, so every encoded vector is sparse with exactly one 1. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-one-hot-encoding)
+**D. Giving each category its own binary column of 0s and 1s**. Encoding a categorical feature as one binary column per category: each row gets a 1 in the column for its own category and 0 in all the others, so every encoded vector is sparse with exactly one 1. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-one-hot-encoding)
 
 </details>
 
@@ -853,7 +853,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Replacing each category with how often it appears in the data.** Count encoding replaces each categorical value with the number of times it appears in the dataset. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-count-encoding)
+**C. Replacing each category with how often it appears in the data**. Count encoding replaces each categorical value with the number of times it appears in the dataset. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-count-encoding)
 
 </details>
 
@@ -867,7 +867,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. Replacing each category with the target's mean for it.** Target encoding replaces a categorical value with the average value of the target for that value of the feature. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-target-encoding)
+**D. Replacing each category with the target's mean for it**. Target encoding replaces a categorical value with the average value of the target for that value of the feature. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-target-encoding)
 
 </details>
 
@@ -881,7 +881,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. Turning a continuous feature into bins based on value ranges.** Converting a (usually continuous) feature into multiple binary features called buckets or bins, typically based on value range. [Longer answer →](https://www.datasciencetrivia.com/questions/explain-what-is-bucketing)
+**D. Turning a continuous feature into bins based on value ranges**. Converting a (usually continuous) feature into multiple binary features called buckets or bins, typically based on value range. [Longer answer →](https://www.datasciencetrivia.com/questions/explain-what-is-bucketing)
 
 </details>
 
@@ -895,7 +895,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Dense: mostly non-zero values. Sparse: mostly zero or missing.** A dense feature has a meaningful, mostly non-zero value in almost every row, like age or an embedding. A sparse feature is zero or missing in most rows, like a one-hot encoded category or a bag-of-words count. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-a-dense-and-a-sparse-feature)
+**B. Dense: mostly non-zero values. Sparse: mostly zero or missing**. A dense feature has a meaningful, mostly non-zero value in almost every row, like age or an embedding. A sparse feature is zero or missing in most rows, like a one-hot encoded category or a bag-of-words count. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-a-dense-and-a-sparse-feature)
 
 </details>
 
@@ -909,7 +909,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**B. Text as word counts, with word order ignored.** Bag of Words is a representation of text that describes the occurrence of words within a document. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-bag-of-words)
+**B. Text as word counts, with word order ignored**. Bag of Words is a representation of text that describes the occurrence of words within a document. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-bag-of-words)
 
 </details>
 
@@ -923,7 +923,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. A word's count in a document, scaled down if it is common overall.** TF-IDF weights a word in a document by its term frequency (how often it appears there) times its inverse document frequency, log(N / df), which is high for words few documents contain. Words frequent in one document but rare across the corpus score highest. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-tf-idf)
+**D. A word's count in a document, scaled down if it is common overall**. TF-IDF weights a word in a document by its term frequency (how often it appears there) times its inverse document frequency, log(N / df), which is high for words few documents contain. Words frequent in one document but rare across the corpus score highest. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-tf-idf)
 
 </details>
 
@@ -937,7 +937,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. No: use the training split only, or test data leaks in.** No. Build the vocabulary from the training split only (or from an external corpus, such as a pretrained model's vocabulary); tokens seen only in validation or test data map to UNK, or are split into known subword pieces by a subword tokenizer. [Longer answer →](https://www.datasciencetrivia.com/questions/when-building-your-vocabulary-set-its-ok-to-use-the-tokens-from-the-entire-dataset-to)
+**D. No: use the training split only, or test data leaks in**. Build the vocabulary from the training split only (or from an external corpus, such as a pretrained model's vocabulary); tokens seen only in validation or test data map to UNK, or are split into known subword pieces by a subword tokenizer. [Longer answer →](https://www.datasciencetrivia.com/questions/when-building-your-vocabulary-set-its-ok-to-use-the-tokens-from-the-entire-dataset-to)
 
 </details>
 
@@ -951,7 +951,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**C. Training on a smaller share of the majority class.** Training on a disproportionately low percentage of over-represented class examples in order to improve model training on under-represented classes. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-downsampling-in-the-context-of-class-imbalanced-dataset)
+**C. Training on a smaller share of the majority class**. Training on a disproportionately low percentage of over-represented class examples in order to improve model training on under-represented classes. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-downsampling-in-the-context-of-class-imbalanced-dataset)
 
 </details>
 
@@ -965,7 +965,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. The model trains on data it won't have at prediction time.** Data leakage is when a model learns from information it won't have at prediction time, such as a feature that is only known after the outcome or statistics computed on the test set. It makes validation scores look better than the model really is. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-data-leakage)
+**D. The model trains on data it won't have at prediction time**. Data leakage is when a model learns from information it won't have at prediction time, such as a feature that is only known after the outcome or statistics computed on the test set. It makes validation scores look better than the model really is. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-data-leakage)
 
 </details>
 
@@ -979,7 +979,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**A. Observations ordered in time, often at regular intervals.** A time series is a set of observations ordered in time usually collected at regular intervals. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-time-series)
+**A. Observations ordered in time, often at regular intervals**. A time series is a set of observations ordered in time usually collected at regular intervals. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-time-series)
 
 </details>
 
@@ -993,7 +993,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 <details>
 <summary>Answer</summary>
 
-**D. No: use time-ordered splits, so training never sees the future.** Not standard shuffled k-fold: time series rows are ordered and autocorrelated, so random folds train on the future to predict the past. Use time-ordered splits instead, such as walk-forward validation (scikit-learn's TimeSeriesSplit). [Longer answer →](https://www.datasciencetrivia.com/questions/would-you-use-k-fold-cross-validation-on-time-series-data-explain)
+**D. No: use time-ordered splits, so training never sees the future**. Not standard shuffled k-fold: time series rows are ordered and autocorrelated, so random folds train on the future to predict the past. Use time-ordered splits instead, such as walk-forward validation (scikit-learn's TimeSeriesSplit). [Longer answer →](https://www.datasciencetrivia.com/questions/would-you-use-k-fold-cross-validation-on-time-series-data-explain)
 
 </details>
 

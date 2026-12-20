@@ -28,7 +28,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. Yes: Richard Price presented it two years later, in 1763.** Yes. Bayes died in 1761, and his friend Richard Price edited his essay and presented it to the Royal Society in December 1763, two years later. Pierre-Simon Laplace, working independently, stated the same principle in 1774 and developed it further over the following decades, notably in his Théorie analytique des probabilités (1812). [Longer answer →](https://www.datasciencetrivia.com/questions/was-bayess-theorem-published-after-his-death)
+**B. Yes: Richard Price presented it two years later, in 1763**. Bayes died in 1761, and his friend Richard Price edited his essay and presented it to the Royal Society in December 1763, two years later. Pierre-Simon Laplace, working independently, stated the same principle in 1774 and developed it further over the following decades, notably in his Théorie analytique des probabilités (1812). [Longer answer →](https://www.datasciencetrivia.com/questions/was-bayess-theorem-published-after-his-death)
 
 </details>
 
@@ -42,7 +42,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**D. Adrien-Marie Legendre.** [Longer answer →](https://www.datasciencetrivia.com/questions/the-least-squares-method-was-published-by-a-famous-french-mathematician-called)
+**D. Adrien-Marie Legendre**. [Longer answer →](https://www.datasciencetrivia.com/questions/the-least-squares-method-was-published-by-a-famous-french-mathematician-called)
 
 </details>
 
@@ -56,7 +56,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**A. Bayes' theorem.** Bayes' theorem, which Laplace had found independently in 1774 and set out here as a general principle for inferring causes from observed events. The same book is also known for Laplace's central limit theorem. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1812-laplace-published-theorie-analytique-des-probabilites-in-which-he-defines-a)
+**A. Bayes' theorem**, which Laplace had found independently in 1774 and set out here as a general principle for inferring causes from observed events. The same book is also known for Laplace's central limit theorem. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1812-laplace-published-theorie-analytique-des-probabilites-in-which-he-defines-a)
 
 </details>
 
@@ -70,7 +70,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**A. False: the chains date from a 1906 paper, before the poem study.** False. Markov introduced the chains in a 1906 paper on the law of large numbers for dependent variables. His 1913 study of vowel and consonant sequences in the first 20,000 letters of Pushkin's Eugene Onegin was their first application to real data, not their origin. [Longer answer →](https://www.datasciencetrivia.com/questions/andrey-markov-first-describes-techniques-he-used-to-analyse-a-poem-later-this-techniques)
+**A. False: the chains date from a 1906 paper, before the poem study**. Markov introduced the chains in a 1906 paper on the law of large numbers for dependent variables. His 1913 study of vowel and consonant sequences in the first 20,000 letters of Pushkin's Eugene Onegin was their first application to real data, not their origin. [Longer answer →](https://www.datasciencetrivia.com/questions/andrey-markov-first-describes-techniques-he-used-to-analyse-a-poem-later-this-techniques)
 
 </details>
 
@@ -86,7 +86,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**C. 1950.** 1950, in Turing's paper "Computing Machinery and Intelligence", which swapped the question of whether machines think for an imitation game judged over text. Its weakness is that it rewards convincing conversation rather than understanding — a critique now aimed straight at LLMs. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-turing-test-created)
+**C. 1950**, in Turing's paper "Computing Machinery and Intelligence", which swapped the question of whether machines think for an imitation game judged over text. Its weakness is that it rewards convincing conversation rather than understanding — a critique now aimed straight at LLMs. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-turing-test-created)
 
 </details>
 
@@ -100,7 +100,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**D. 1951, in a report by Fix and Hodges.** 1951: Evelyn Fix and Joseph Hodges introduced nearest neighbor classification in a US Air Force report. The often-quoted 1967 is Thomas Cover and Peter Hart's paper proving that 1-NN's error is at most twice the Bayes error. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-nearest-neighbor-algorithm-was-created)
+**D. 1951, in a report by Fix and Hodges**. 1951: Evelyn Fix and Joseph Hodges introduced nearest neighbor classification in a US Air Force report. The often-quoted 1967 is Thomas Cover and Peter Hart's paper proving that 1-NN's error is at most twice the Bayes error. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-nearest-neighbor-algorithm-was-created)
 
 </details>
 
@@ -114,7 +114,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**C. SNARC.** [Longer answer →](https://www.datasciencetrivia.com/questions/in-1951-marvin-minsky-and-dean-edmonds-conceived-what-is-known-as-the-firts-neural)
+**C. SNARC**. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1951-marvin-minsky-and-dean-edmonds-conceived-what-is-known-as-the-firts-neural)
 
 </details>
 
@@ -128,7 +128,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**C. Frank Rosenblatt.** Bonus. The invention of the perceptron generated a great deal of excitement and was widely covered in the media. [Longer answer →](https://www.datasciencetrivia.com/questions/who-invented-the-perceptron)
+**C. Frank Rosenblatt**. Bonus. The invention of the perceptron generated a great deal of excitement and was widely covered in the media. [Longer answer →](https://www.datasciencetrivia.com/questions/who-invented-the-perceptron)
 
 </details>
 
@@ -142,7 +142,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. Backpropagation.** Backpropagation — reverse-mode automatic differentiation, which gets the gradient of a scalar loss with respect to every parameter in roughly one backward pass. Rumelhart, Hinton and Williams rediscovered and popularised it for neural networks in 1986. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1970-seppo-linnainmaa-published-the-general-method-for-automatic-differentiation-this)
+**B. Backpropagation** — reverse-mode automatic differentiation, which gets the gradient of a scalar loss with respect to every parameter in roughly one backward pass. Rumelhart, Hinton and Williams rediscovered and popularised it for neural networks in 1986. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1970-seppo-linnainmaa-published-the-general-method-for-automatic-differentiation-this)
 
 </details>
 
@@ -156,7 +156,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**C. Yann LeCun.** Yann LeCun, who at AT&T Bell Labs in 1989 trained convolutional networks end to end with backpropagation to read handwritten zip codes (later LeNet). The architecture builds on Kunihiko Fukushima's 1980 neocognitron. [Longer answer →](https://www.datasciencetrivia.com/questions/who-is-known-of-the-founding-father-of-convolutional-nets)
+**C. Yann LeCun**, who at AT&T Bell Labs in 1989 trained convolutional networks end to end with backpropagation to read handwritten zip codes (later LeNet). The architecture builds on Kunihiko Fukushima's 1980 neocognitron. [Longer answer →](https://www.datasciencetrivia.com/questions/who-is-known-of-the-founding-father-of-convolutional-nets)
 
 </details>
 
@@ -170,7 +170,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**A. Q-learning.** [Longer answer →](https://www.datasciencetrivia.com/questions/in-1989-christopher-watkins-published-his-phd-thesis-learning-from-delayed-rewards-where)
+**A. Q-learning**. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1989-christopher-watkins-published-his-phd-thesis-learning-from-delayed-rewards-where)
 
 </details>
 
@@ -186,7 +186,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**D. Yes: by two statisticians at the University of Auckland.** Yes. [Longer answer →](https://www.datasciencetrivia.com/questions/the-r-language-was-designed-by-statisticians)
+**D. Yes: by two statisticians at the University of Auckland**. [Longer answer →](https://www.datasciencetrivia.com/questions/the-r-language-was-designed-by-statisticians)
 
 </details>
 
@@ -200,7 +200,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**D. Ross Ihaka and Robert Gentleman.** [Longer answer →](https://www.datasciencetrivia.com/questions/who-are-credited-by-the-creation-of-r)
+**D. Ross Ihaka and Robert Gentleman**. [Longer answer →](https://www.datasciencetrivia.com/questions/who-are-credited-by-the-creation-of-r)
 
 </details>
 
@@ -214,7 +214,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**C. The 1990s.** 90s (1995). [Longer answer →](https://www.datasciencetrivia.com/questions/in-which-decade-does-tin-kam-ho-published-a-paper-describing-random-decision-forests)
+**C. The 1990s**. 90s (1995). [Longer answer →](https://www.datasciencetrivia.com/questions/in-which-decade-does-tin-kam-ho-published-a-paper-describing-random-decision-forests)
 
 </details>
 
@@ -228,7 +228,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**A. Support vector machines.** [Longer answer →](https://www.datasciencetrivia.com/questions/in-1995-corinna-cortes-and-vladimir-vapnik-publish-their-work-explaining-a-new-supervised)
+**A. Support vector machines**. [Longer answer →](https://www.datasciencetrivia.com/questions/in-1995-corinna-cortes-and-vladimir-vapnik-publish-their-work-explaining-a-new-supervised)
 
 </details>
 
@@ -242,7 +242,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**C. Sepp Hochreiter and Jürgen Schmidhuber.** Sepp Hochreiter and Jürgen Schmidhuber in 1997. [Longer answer →](https://www.datasciencetrivia.com/questions/who-invented-the-lstm-architecture-in-deep-learning)
+**C. Sepp Hochreiter and Jürgen Schmidhuber** in 1997. [Longer answer →](https://www.datasciencetrivia.com/questions/who-invented-the-lstm-architecture-in-deep-learning)
 
 </details>
 
@@ -256,7 +256,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**A. Deep Blue.** Deep Blue, built by IBM. It won a game against Garry Kasparov in 1996 but lost that match, then won the 1997 rematch 3½-2½. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-name-of-the-first-computer-that-beat-against-the-the-world-champion-at-chess)
+**A. Deep Blue**, built by IBM. It won a game against Garry Kasparov in 1996 but lost that match, then won the 1997 rematch 3½-2½. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-name-of-the-first-computer-that-beat-against-the-the-world-champion-at-chess)
 
 </details>
 
@@ -270,7 +270,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**D. MNIST.** MNIST dataset. [Longer answer →](https://www.datasciencetrivia.com/questions/lecun-cortes-and-burges-compiled-a-very-famous-dataset-containing-60000-images-of)
+**D. MNIST** dataset. [Longer answer →](https://www.datasciencetrivia.com/questions/lecun-cortes-and-burges-compiled-a-very-famous-dataset-containing-60000-images-of)
 
 </details>
 
@@ -284,7 +284,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. 2002.** 2002, when Ronan Collobert, Samy Bengio and Johnny Mariéthoz at IDIAP described the C++ library. The better-known Lua-based Torch7 followed in 2011. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-torch-released)
+**B. 2002**, when Ronan Collobert, Samy Bengio and Johnny Mariéthoz at IDIAP described the C++ library. The better-known Lua-based Torch7 followed in 2011. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-torch-released)
 
 </details>
 
@@ -298,7 +298,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. Geoffrey Hinton.** Geoffrey Hinton is usually credited: his 2006 deep belief net paper with Osindero and Teh made the term popular. Strictly, he didn't coin it. Rina Dechter used "deep learning" in 1986, and Igor Aizenberg and colleagues applied it to neural networks in 2000. [Longer answer →](https://www.datasciencetrivia.com/questions/how-coined-the-term-deep-learning-in-2006)
+**B. Geoffrey Hinton** is usually credited: his 2006 deep belief net paper with Osindero and Teh made the term popular. Strictly, he didn't coin it. Rina Dechter used "deep learning" in 1986, and Igor Aizenberg and colleagues applied it to neural networks in 2000. [Longer answer →](https://www.datasciencetrivia.com/questions/how-coined-the-term-deep-learning-in-2006)
 
 </details>
 
@@ -312,7 +312,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**D. Theano.** [Longer answer →](https://www.datasciencetrivia.com/questions/what-defunct-deep-learning-library-was-published-in-2007-by-montreal-institute-for)
+**D. Theano**. [Longer answer →](https://www.datasciencetrivia.com/questions/what-defunct-deep-learning-library-was-published-in-2007-by-montreal-institute-for)
 
 </details>
 
@@ -326,7 +326,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. Fei-Fei Li.** Fei-Fei Li, who argued from 2007 that models were starved of data rather than ideas and used crowdsourced labelling to reach roughly 14 million images across 20,000+ categories. The 2012 ILSVRC contest run on it is where AlexNet made deep learning mainstream. [Longer answer →](https://www.datasciencetrivia.com/questions/who-envisioned-and-created-the-imagenet-dataset)
+**B. Fei-Fei Li**, who argued from 2007 that models were starved of data rather than ideas and used crowdsourced labelling to reach roughly 14 million images across 20,000+ categories. The 2012 ILSVRC contest run on it is where AlexNet made deep learning mainstream. [Longer answer →](https://www.datasciencetrivia.com/questions/who-envisioned-and-created-the-imagenet-dataset)
 
 </details>
 
@@ -342,7 +342,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. CUDA and C++.** CUDA and C++, in Alex Krizhevsky's cuda-convnet code, with Python scripts driving training. [Longer answer →](https://www.datasciencetrivia.com/questions/what-language-was-the-original-alexnet-ilsvrc-2012-written-in)
+**B. CUDA and C++**, in Alex Krizhevsky's cuda-convnet code, with Python scripts driving training. [Longer answer →](https://www.datasciencetrivia.com/questions/what-language-was-the-original-alexnet-ilsvrc-2012-written-in)
 
 </details>
 
@@ -356,7 +356,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. Ian Goodfellow.** [Longer answer →](https://www.datasciencetrivia.com/questions/who-is-knows-as-the-creator-of-the-gans-architecture)
+**B. Ian Goodfellow**. [Longer answer →](https://www.datasciencetrivia.com/questions/who-is-knows-as-the-creator-of-the-gans-architecture)
 
 </details>
 
@@ -370,7 +370,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. 2015.** [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-tensorflow-launched)
+**B. 2015**. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-tensorflow-launched)
 
 </details>
 
@@ -384,7 +384,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. François Chollet.** [Longer answer →](https://www.datasciencetrivia.com/questions/how-is-the-creator-of-keras)
+**B. François Chollet**. [Longer answer →](https://www.datasciencetrivia.com/questions/how-is-the-creator-of-keras)
 
 </details>
 
@@ -398,7 +398,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. Facebook.** [Longer answer →](https://www.datasciencetrivia.com/questions/pytorch-was-primarily-developed-by-which-company)
+**B. Facebook**. [Longer answer →](https://www.datasciencetrivia.com/questions/pytorch-was-primarily-developed-by-which-company)
 
 </details>
 
@@ -412,7 +412,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. AlphaGo.** AlphaGo, by Google DeepMind. It beat European champion Fan Hui 5-0 in October 2015, the first win by a computer over a professional on a full 19 × 19 board without handicap. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-name-of-the-computer-that-beat-a-professional-player-at-go)
+**B. AlphaGo**, by Google DeepMind. It beat European champion Fan Hui 5-0 in October 2015, the first win by a computer over a professional on a full 19 × 19 board without handicap. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-name-of-the-computer-that-beat-a-professional-player-at-go)
 
 </details>
 
@@ -426,7 +426,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. 4-1 to AlphaGo.** 4-1 to AlphaGo: it won games 1, 2, 3 and 5, and Lee Sedol won game 4. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-final-score-of-the-2016-match-between-google-deepminds-alphago-and-go)
+**B. 4-1 to AlphaGo**: it won games 1, 2, 3 and 5, and Lee Sedol won game 4. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-final-score-of-the-2016-match-between-google-deepminds-alphago-and-go)
 
 </details>
 
@@ -440,7 +440,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**A. Tensor Processing Units (TPUs).** Tensor Processing Unit (TPU). [Longer answer →](https://www.datasciencetrivia.com/questions/in-2016-googles-alphago-won-four-out-of-five-games-of-go-against-lee-sedol-a-professional)
+**A. Tensor Processing Units (TPUs)**. Tensor Processing Unit (TPU). [Longer answer →](https://www.datasciencetrivia.com/questions/in-2016-googles-alphago-won-four-out-of-five-games-of-go-against-lee-sedol-a-professional)
 
 </details>
 
@@ -454,7 +454,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**A. A cake.** Cake [Longer answer →](https://www.datasciencetrivia.com/questions/what-object-did-yann-lecunn-use-in-nips-2016-to-describe-the-layers-of-intelligence)
+**A. A cake**. Cake [Longer answer →](https://www.datasciencetrivia.com/questions/what-object-did-yann-lecunn-use-in-nips-2016-to-describe-the-layers-of-intelligence)
 
 </details>
 
@@ -468,7 +468,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. 512.** 512 (d\_model) in the base model. The larger Transformer (big) in the same paper used 1024. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-dimension-of-all-the-embedding-and-sublayers-of-the-original-transformer)
+**B. 512** (d\_model) in the base model. The larger Transformer (big) in the same paper used 1024. [Longer answer →](https://www.datasciencetrivia.com/questions/what-was-the-dimension-of-all-the-embedding-and-sublayers-of-the-original-transformer)
 
 </details>
 
@@ -484,7 +484,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**D. Geoffrey Hinton, Yann LeCun and Yoshua Bengio.** Geoffrey Hinton, Yann LeCun and Yoshua Bengio, the three researchers whose work underpins modern deep learning. They shared the 2018 ACM Turing Award for making deep neural networks a critical component of computing. [Longer answer →](https://www.datasciencetrivia.com/questions/who-are-the-godfathers-of-ai)
+**D. Geoffrey Hinton, Yann LeCun and Yoshua Bengio**, the three researchers whose work underpins modern deep learning. They shared the 2018 ACM Turing Award for making deep neural networks a critical component of computing. [Longer answer →](https://www.datasciencetrivia.com/questions/who-are-the-godfathers-of-ai)
 
 </details>
 
@@ -498,7 +498,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 <details>
 <summary>Answer</summary>
 
-**B. Geoffrey Hinton.** Salakhutdinov and Sutskever did their PhDs with him at the University of Toronto; LeCun was his postdoc there from 1987 to 1988. [Longer answer →](https://www.datasciencetrivia.com/questions/this-persons-notable-students-include-ruslan-salakhutdinov-ilya-sutskever-and-yann-lecun)
+**B. Geoffrey Hinton**. Salakhutdinov and Sutskever did their PhDs with him at the University of Toronto; LeCun was his postdoc there from 1987 to 1988. [Longer answer →](https://www.datasciencetrivia.com/questions/this-persons-notable-students-include-ruslan-salakhutdinov-ilya-sutskever-and-yann-lecun)
 
 </details>
 

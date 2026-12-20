@@ -214,6 +214,26 @@ export function getChoices(id: string): Choices | undefined {
   return { options, correct: options.indexOf(entry.right) };
 }
 
+/**
+ * What a printed answer says after "B. <the right option>", so that nothing is
+ * said twice. Many cards' answers open with the option itself ("1950, in
+ * Turing's paper…") and carry on from there; an answer that opens with the
+ * option's verdict ("Yes." after "Yes: Richard Price presented it…") carries
+ * on after it; any other answer follows as a sentence of its own.
+ * scripts/quizzes-markdown.mjs mirrors this.
+ */
+export function answerAfterOption(answer: string, option: string): string {
+  const opensWith = (text: string) => answer.slice(0, text.length).toLowerCase() === text.toLowerCase();
+  // "2" must not match an answer that opens "23 people…".
+  const rest = answer.slice(option.length);
+  if (opensWith(option) && !/^[\p{L}\p{N}]/u.test(rest)) return rest || ".";
+  // "Yes: Richard Price presented it…" answered by "Yes. Bayes died in 1761…".
+  const verdict = option.split(": ")[0];
+  const afterVerdict = answer.slice(verdict.length);
+  if (verdict !== option && opensWith(verdict) && /^(\.( |$)|$)/.test(afterVerdict)) return afterVerdict || ".";
+  return `. ${answer}`;
+}
+
 /** A card as a page prints it under a game: with its options, when it has them. */
 export type ListedCard = QuestionWithSlug & { choices?: Choices };
 

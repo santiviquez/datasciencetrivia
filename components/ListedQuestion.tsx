@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/questions";
-import type { ListedCard } from "@/lib/quiz";
+import { answerAfterOption, type ListedCard } from "@/lib/quiz";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -45,9 +45,9 @@ export default function ListedQuestion({ q, n }: { q: ListedCard; n: number }) {
             </summary>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
               <span className="font-medium text-[var(--fg)]">
-                {LETTERS[q.choices.correct]}. {q.choices.options[q.choices.correct]}.
-              </span>{" "}
-              {q.answer} {longer}
+                {LETTERS[q.choices.correct]}. {q.choices.options[q.choices.correct]}
+              </span>
+              {answerAfterOption(q.answer, q.choices.options[q.choices.correct])} {longer}
             </p>
           </details>
         </>
