@@ -4,7 +4,7 @@
 
 34 history questions with short answers, from [Data Science Trivia](https://www.datasciencetrivia.com), free flashcards for data science and machine learning interviews. The people, papers and moments that built the field, from the perceptron to the Transformer.
 
-Every question links to its page on the site, with a longer answer. To test yourself instead of reading, [flip through them as flashcards](https://www.datasciencetrivia.com/categories/history).
+Every question links to its page on the site, with a longer answer. To test yourself instead of reading, [flip through them as flashcards](https://www.datasciencetrivia.com/categories/history), or answer them with options to pick from: [AI Trivia Quiz](../quizzes/ai-trivia-quiz.md).
 
 [All categories](README.md)
 

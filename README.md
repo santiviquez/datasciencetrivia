@@ -1,13 +1,13 @@
 <p align="center">
   <a href="https://www.datasciencetrivia.com">
-    <img src="https://www.datasciencetrivia.com/opengraph-image" alt="Data Science Trivia: flashcards on machine learning, deep learning, generative AI, MLOps, statistics and the history of AI" width="720">
+    <img src="https://www.datasciencetrivia.com/opengraph-image" alt="Data Science Trivia: quizzes and flashcards on machine learning, deep learning, generative AI, MLOps, statistics and the history of AI" width="720">
   </a>
 </p>
 
 <h1 align="center">Data Science Trivia</h1>
 
 <p align="center">
-  Free flashcards for data science and machine learning interviews.<br>
+  Free quizzes and flashcards for data science and machine learning interviews.<br>
   Guess, flip the card, see how you did. No sign-up, no paywall.
 </p>
 
@@ -21,16 +21,16 @@
 
 ## 🃏 Try one
 
-> **Is logistic regression a linear model? Why?**
+> **What is a p-value?**
 
 <details>
 <summary>Flip the card</summary>
 <br>
 
-Yes. Logistic regression computes a linear combination of the inputs, and its
-decision boundary is the hyperplane where that combination is zero. The sigmoid
-on top only squashes the score into a probability; the log-odds are exactly
-linear in the inputs. [Read the longer answer →](https://www.datasciencetrivia.com/questions/is-logistic-regression-a-linear-model-why)
+The probability, if the null hypothesis were true, of getting a result at
+least as extreme as the one observed. A small p-value means the data would be
+surprising if there were no effect; it is not the probability that the null
+hypothesis is true. [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-p-value)
 
 </details>
 
@@ -107,6 +107,156 @@ And around the deck:
 
 On a keyboard: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>A</kbd> to flip,
 <kbd>E</kbd> / <kbd>N</kbd> / <kbd>H</kbd> to rate a card easy, neutral or hard.
+
+<!-- quiz:start: written by `npm run export:questions` from content/ and the homepage quiz in lib/quiz.ts. Edit those, not this section. -->
+
+## 🧠 Data science quiz: 10 quick questions
+
+Multiple choice, from across the deck. Pick an option, then open the answer.
+
+**1. What is data leakage?**
+
+- A. Rows of training data are silently lost when the dataset is split in two
+- B. The model gradually forgets old data as new data arrives
+- C. One class in the data heavily outnumbers all of the others
+- D. The model trains on data it won't have at prediction time
+
+<details>
+<summary>Answer</summary>
+
+**D. The model trains on data it won't have at prediction time**. Data leakage is when a model learns from information it won't have at prediction time, such as a feature that is only known after the outcome or statistics computed on the test set. It makes validation scores look better than the model really is. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-data-leakage)
+
+</details>
+
+**2. What does it mean for a result to be statistically significant?**
+
+- A. Its p-value is below the chosen threshold α
+- B. The effect is large enough to matter in practice
+- C. The null hypothesis has been proven false
+- D. The result is certain to hold up in a replication
+
+<details>
+<summary>Answer</summary>
+
+**A. Its p-value is below the chosen threshold α**. That the result would be unlikely if there were no real effect: its p-value is below a threshold, the significance level α, chosen before the test, usually 0.05. It does not mean the effect is large, important or certain. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-it-mean-for-a-result-to-be-statistically-significant)
+
+</details>
+
+**3. What is the F1 score?**
+
+- A. The area under the ROC curve
+- B. The arithmetic mean of precision and recall
+- C. The harmonic mean of precision and recall
+- D. The share of all predictions that are correct
+
+<details>
+<summary>Answer</summary>
+
+**C. The harmonic mean of precision and recall**: F1 = 2 · precision · recall / (precision + recall). It runs from 0 to 1, where 1 is best, and accuracy plays no part in it. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-f1-score)
+
+</details>
+
+**4. What is the difference between batch, mini-batch and stochastic gradient descent?**
+
+- A. How the learning rate changes over the course of training
+- B. How many examples each weight update uses
+- C. How many layers are updated at each step
+- D. How the weights are initialized before training
+
+<details>
+<summary>Answer</summary>
+
+**B. How many examples each weight update uses**. How many examples each update uses: batch gradient descent uses the whole training set, stochastic gradient descent (SGD) one example, and mini-batch gradient descent a small batch, typically 32 to 512. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-batch-mini-batch-and-stochastic-gradient-descent)
+
+</details>
+
+**5. What is survivorship bias?**
+
+- A. Giving too much weight to the most recent observations
+- B. Trusting the first number you see when estimating a value
+- C. Favoring evidence that confirms what you already believe
+- D. Drawing conclusions only from the cases that passed a filter
+
+<details>
+<summary>Answer</summary>
+
+**D. Drawing conclusions only from the cases that passed a filter**. Survivorship bias is drawing conclusions only from the people or things that made it through some selection process, while ignoring those that didn't. Because the failures are invisible, the survivors look more typical, or more successful, than they really are. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-survivorship-bias)
+
+</details>
+
+**6. Is KNN a clustering algorithm?**
+
+- A. No: it is supervised and predicts from labeled neighbors
+- B. No: it is a method for reducing the number of dimensions
+- C. Yes: KNN is simply another name for the k-means algorithm
+- D. Yes: it repeatedly assigns each point to the nearest of k cluster centers
+
+<details>
+<summary>Answer</summary>
+
+**A. No: it is supervised and predicts from labeled neighbors**. KNN (k-nearest neighbors) is a supervised algorithm for classification and regression that predicts from the labels of the k closest training points. The clustering algorithm with a k is k-means, which groups unlabeled data into k clusters. [Longer answer →](https://www.datasciencetrivia.com/questions/is-knn-a-clustering-algorithm)
+
+</details>
+
+**7. What do temperature, top-p and top-k control?**
+
+- A. How many reasoning steps the model takes
+- B. How fast the weights change in fine-tuning
+- C. How the next token is sampled
+- D. How many tokens fit in one prompt
+
+<details>
+<summary>Answer</summary>
+
+**C. How the next token is sampled**: temperature flattens or sharpens the distribution, top-k keeps the k likeliest tokens, top-p the smallest set whose mass reaches p. Near zero for extraction and code; raise it only when you want variety. [Longer answer →](https://www.datasciencetrivia.com/questions/what-do-temperature-top-p-and-top-k-control)
+
+</details>
+
+**8. What is a confounding variable?**
+
+- A. A variable with too many missing values to be used
+- B. A variable that influences both the cause and the outcome
+- C. A variable that is affected by both the cause and the outcome
+- D. A variable on the causal path between cause and outcome
+
+<details>
+<summary>Answer</summary>
+
+**B. A variable that influences both the cause and the outcome**. A variable that influences both the independent and the dependent variable, distorting the association between them: it can create a spurious link, hide a real effect or even reverse it. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-confounding-variable)
+
+</details>
+
+**9. When do you use RAG instead of fine-tuning?**
+
+- A. When the model lacks facts that change or are private
+- B. When the model needs lower latency on every request
+- C. When the model must run without any external data store
+- D. When the model must adopt a fixed tone or a strict output format
+
+<details>
+<summary>Answer</summary>
+
+**A. When the model lacks facts that change or are private**. RAG when the model lacks knowledge: facts that change, are private, or need a citation. Fine-tuning when it lacks behaviour: a format, a tone, a narrow task. An index is cheaper to update than weights, so reach for RAG first. [Longer answer →](https://www.datasciencetrivia.com/questions/when-do-you-use-rag-instead-of-fine-tuning)
+
+</details>
+
+**10. Is logistic regression a linear model? Why?**
+
+- A. No: the sigmoid makes the decision boundary curved
+- B. Yes: the log-odds are linear in the inputs
+- C. No: it outputs probabilities, not numbers
+- D. Yes: it fits a straight line to the 0 and 1 labels
+
+<details>
+<summary>Answer</summary>
+
+**B. Yes: the log-odds are linear in the inputs**. It is a generalized linear model: it computes a linear score w·x + b and passes it through a sigmoid, so the log-odds are linear in the inputs and the decision boundary is a straight line or flat hyperplane. [Longer answer →](https://www.datasciencetrivia.com/questions/is-logistic-regression-a-linear-model-why)
+
+</details>
+
+Those were 10 of the 277 multiple-choice questions in the 9 quizzes. [Play a scored round on the site](https://www.datasciencetrivia.com/quiz), or read [every quiz with its answers](quizzes/README.md).
+
+<!-- quiz:end -->
 
 ## 🤖 On autopilot
 
@@ -197,7 +347,9 @@ before every build.
 and links to each page) for reading on GitHub, and `quizzes/` of the quizzes
 (every question with its options from `content/choices.json` and the answer).
 Regenerate both with `npm run export:questions` after editing the JSON;
-`check:content` fails while either is stale. This README links every one of
+`check:content` fails while either is stale. The same command writes the
+quiz in this README, which is the one the site's homepage prints
+(`HOME_QUIZ_IDS` in `lib/quiz.ts`). This README links every one of
 those files by name, and `check:content` fails if one is missing: GitHub's
 `robots.txt` keeps Google and the AI crawlers out of folder pages, so a link
 to the folder alone leaves the files unfound.
