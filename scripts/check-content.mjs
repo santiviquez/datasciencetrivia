@@ -10,7 +10,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { OUT_DIR, renderQuestionFiles, slugify } from "./questions-markdown.mjs";
-import { QUIZ_DIR, renderQuizFiles } from "./quizzes-markdown.mjs";
+import { QUIZ_DIR, renderQuizFiles, withReadmeQuiz } from "./quizzes-markdown.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = JSON.parse(
@@ -272,6 +272,11 @@ for (const [dir, render] of [
     if (!readme.includes(`](${path})`)) errors.push(`README.md has no link to ${path}`);
   }
 }
+
+// The README prints the homepage's quiz; a stale copy would show an answer the site has since corrected.
+const freshReadme = withReadmeQuiz(readme);
+if (freshReadme === null) errors.push("README.md has lost the quiz:start and quiz:end markers its quiz section sits between");
+else if (freshReadme !== readme) errors.push("README.md's quiz section is out of date: run npm run export:questions");
 
 if (errors.length > 0) {
   console.error(`content check failed (${errors.length} problem${errors.length === 1 ? "" : "s"}):`);

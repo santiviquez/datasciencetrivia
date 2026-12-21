@@ -6,38 +6,37 @@
  * index this repo's pages when they skip the site's, so the repo carries each
  * quiz in full, linking back to the quiz and to every question's page.
  *
+ * The repo's front page is the one page of it every crawler reads, so the
+ * README carries a quiz too: the ten questions the site's homepage prints,
+ * written between two markers (withReadmeQuiz).
+ *
  * Shared by scripts/export-questions.mjs, which writes the files, and
  * scripts/check-content.mjs, which fails the build when they are stale.
  * Plain JavaScript for the same reason as check-content.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { runInNewContext } from "node:vm";
-import { SITE, anchor, md, readCategories, repoRoot, slugify } from "./questions-markdown.mjs";
+import {
+  OUT_DIR,
+  QUIZ_DIR,
+  SITE,
+  anchor,
+  listOf,
+  md,
+  quizFile,
+  readCategories,
+  readHomeQuizIds,
+  readQuizzes,
+  repoRoot,
+  slugify,
+} from "./questions-markdown.mjs";
 
-export const QUIZ_DIR = "quizzes";
+export { QUIZ_DIR };
 
 const NOTICE =
   "<!-- Generated from content/questions.json and content/choices.json by `npm run export:questions`. Edit the JSON, not this file. -->";
 
 const LETTERS = ["A", "B", "C", "D"];
-
-const fileName = (slug) => `${slug}-quiz.md`;
-
-/**
- * The quiz definitions, read from lib/quiz.ts so they can't drift. The object
- * there is a plain literal, so it is evaluated as data, with nothing in scope.
- */
-function readQuizzes() {
-  const source = readFileSync(join(repoRoot, "lib", "quiz.ts"), "utf8");
-  const literal = source.match(/\nexport const QUIZZES = (\{\n[\s\S]*?\n\}) as const/);
-  if (!literal) throw new Error("quizzes-markdown: no QUIZZES literal found in lib/quiz.ts");
-  try {
-    return JSON.parse(JSON.stringify(runInNewContext(`(${literal[1]})`, {})));
-  } catch (cause) {
-    throw new Error("quizzes-markdown: QUIZZES in lib/quiz.ts must stay a plain object literal", { cause });
-  }
-}
 
 /** The option order of getChoices in lib/quiz.ts, so A is the same option here and on the site. */
 function seededRandom(text) {
@@ -111,8 +110,10 @@ function answerAfterOption(answer, option) {
   return `. ${answer}`;
 }
 
-function renderQuestion(q, n, choices) {
-  const lines = ["", `### ${n}. ${md(q.question)}`, ""];
+/** One question: a heading in a quiz file, a bold line in the README, which keeps its outline short. */
+function renderQuestion(q, n, choices, heading = true) {
+  const title = `${n}. ${md(q.question)}`;
+  const lines = ["", heading ? `### ${title}` : `**${title}**`, ""];
   const longer = `[Longer answer →](${SITE}/questions/${q.slug})`;
   const picked = optionsFor(q.id, choices);
   if (picked) {
@@ -127,8 +128,14 @@ function renderQuestion(q, n, choices) {
   return lines;
 }
 
-function renderQuiz(slug, quiz, sections, choices) {
+function renderQuiz(slug, quiz, sections, choices, categories) {
   const cards = sections.flatMap((s) => s.cards);
+  // Where the same cards are written out without options: the quiz's category
+  // files, or only its sections of one when it is a quiz on a few topics.
+  const fileOf = (name) => `../${OUT_DIR}/${categories.find((c) => c.name === name).file}`;
+  const plain = quiz.topics
+    ? sections.map((s) => `[${s.name}](${fileOf(s.category)}#${anchor(s.name)})`)
+    : [...new Set(sections.map((s) => s.category))].map((name) => `[${name} questions](${fileOf(name)})`);
   const lines = [
     `# ${quiz.titleName ?? quiz.name}: ${sizeOf(cards, choices)} with answers`,
     "",
@@ -138,7 +145,7 @@ function renderQuiz(slug, quiz, sections, choices) {
     "",
     `[Take the quiz on the site](${SITE}/quiz/${slug}) to be scored: ten questions a round, free, no sign-up.`,
     "",
-    "[All quizzes](README.md)",
+    `[All quizzes](README.md). The same questions with short answers and no options: ${listOf(plain)}.`,
   ];
 
   // A quiz on one section needs no contents list and no heading over its questions.
@@ -184,7 +191,7 @@ function renderIndex(quizzes, total, multipleChoice) {
     "",
     "| Quiz | Questions | Covers |",
     "|---|---|---|",
-    ...quizzes.map((z) => `| [${z.quiz.name}](${fileName(z.slug)}) | ${z.cards.length} | ${md(z.quiz.blurb)} |`),
+    ...quizzes.map((z) => `| [${z.quiz.name}](${quizFile(z.slug)}) | ${z.cards.length} | ${md(z.quiz.blurb)} |`),
     "",
     "A question can be in more than one quiz: the Data Science Quiz draws on the machine learning and statistics questions, and the AI Quiz on the deep learning, generative AI and AI trivia ones.",
     "",
@@ -196,8 +203,8 @@ function renderIndex(quizzes, total, multipleChoice) {
   return lines.join("\n");
 }
 
-/** Every file under quizzes/, keyed by path relative to the repo root. */
-export function renderQuizFiles() {
+/** The deck, the options and every quiz with its questions. */
+function load() {
   const read = (name) => JSON.parse(readFileSync(join(repoRoot, "content", name), "utf8"));
   const cards = read("questions.json");
   const choices = read("choices.json");
@@ -210,12 +217,56 @@ export function renderQuizFiles() {
     return { slug, quiz, sections, cards: sections.flatMap((s) => s.cards) };
   });
   const total = new Set(quizzes.flatMap((z) => z.cards.map((q) => q.id))).size;
-
-  const files = new Map();
   const multipleChoice = quizzes.every((z) => z.cards.every((q) => choices[q.id]));
+  return { byId, choices, categories, quizzes, total, multipleChoice };
+}
+
+/** Every file under quizzes/, keyed by path relative to the repo root. */
+export function renderQuizFiles() {
+  const { choices, categories, quizzes, total, multipleChoice } = load();
+  const files = new Map();
   files.set(`${QUIZ_DIR}/README.md`, renderIndex(quizzes, total, multipleChoice));
   for (const z of quizzes) {
-    files.set(`${QUIZ_DIR}/${fileName(z.slug)}`, renderQuiz(z.slug, z.quiz, z.sections, choices));
+    files.set(`${QUIZ_DIR}/${quizFile(z.slug)}`, renderQuiz(z.slug, z.quiz, z.sections, choices, categories));
   }
   return files;
+}
+
+const README_QUIZ_START =
+  "<!-- quiz:start: written by `npm run export:questions` from content/ and the homepage quiz in lib/quiz.ts. Edit those, not this section. -->";
+const README_QUIZ_END = "<!-- quiz:end -->";
+
+/** The README's quiz: the questions the homepage prints, in the same order with the same options. */
+function renderReadmeQuiz() {
+  const { byId, choices, quizzes, total, multipleChoice } = load();
+  const kind = multipleChoice ? "multiple-choice questions" : "questions";
+  const ids = readHomeQuizIds();
+  const lines = [
+    `## 🧠 Data science quiz: ${ids.length} quick questions`,
+    "",
+    "Multiple choice, from across the deck. Pick an option, then open the answer.",
+  ];
+  ids.forEach((id, i) => {
+    const q = byId.get(id);
+    if (!q || !choices[id]) {
+      throw new Error(`quizzes-markdown: the homepage quiz lists "${id}", which needs a card with options`);
+    }
+    lines.push(...renderQuestion(q, i + 1, choices, false));
+  });
+  lines.push(
+    "",
+    `Those were ${ids.length} of the ${total} ${kind} in the ${quizzes.length} quizzes. [Play a scored round on the site](${SITE}/quiz), or read [every quiz with its answers](${QUIZ_DIR}/README.md).`,
+  );
+  return lines.join("\n");
+}
+
+/**
+ * README.md with its quiz section brought up to date. Returns null when the
+ * two markers the section sits between are missing.
+ */
+export function withReadmeQuiz(readme) {
+  const start = readme.indexOf(README_QUIZ_START);
+  const end = readme.indexOf(README_QUIZ_END);
+  if (start < 0 || end < start) return null;
+  return `${readme.slice(0, start)}${README_QUIZ_START}\n\n${renderReadmeQuiz()}\n\n${readme.slice(end)}`;
 }

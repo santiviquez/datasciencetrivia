@@ -6,7 +6,7 @@ All 49 multiple-choice questions of the Deep Learning Quiz from [Data Science Tr
 
 [Take the quiz on the site](https://www.datasciencetrivia.com/quiz/deep-learning) to be scored: ten questions a round, free, no sign-up.
 
-[All quizzes](README.md)
+[All quizzes](README.md). The same questions with short answers and no options: [Deep Learning questions](../interview-questions/deep-learning.md).
 
 ## Topics
 

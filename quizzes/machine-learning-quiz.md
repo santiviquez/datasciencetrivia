@@ -6,7 +6,7 @@ All 69 multiple-choice questions of the Machine Learning Quiz from [Data Science
 
 [Take the quiz on the site](https://www.datasciencetrivia.com/quiz/machine-learning) to be scored: ten questions a round, free, no sign-up.
 
-[All quizzes](README.md)
+[All quizzes](README.md). The same questions with short answers and no options: [Machine Learning questions](../interview-questions/machine-learning.md).
 
 ## Topics
 

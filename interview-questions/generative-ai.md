@@ -4,7 +4,7 @@
 
 26 generative AI questions with short answers, from [Data Science Trivia](https://www.datasciencetrivia.com), free flashcards for data science and machine learning interviews. Large language models in practice: prompting, retrieval, evaluation and the tradeoffs behind shipping them.
 
-Every question links to its page on the site, with a longer answer. To test yourself instead of reading, [flip through them as flashcards](https://www.datasciencetrivia.com/categories/generative-ai).
+Every question links to its page on the site, with a longer answer. To test yourself instead of reading, [flip through them as flashcards](https://www.datasciencetrivia.com/categories/generative-ai), or answer them with options to pick from: [Generative AI and LLM Quiz](../quizzes/generative-ai-quiz.md).
 
 [All categories](README.md)
 

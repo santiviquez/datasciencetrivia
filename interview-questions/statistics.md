@@ -4,7 +4,7 @@
 
 99 statistics questions with short answers, from [Data Science Trivia](https://www.datasciencetrivia.com), free flashcards for data science and machine learning interviews. Inference, uncertainty and the ideas that people most often get subtly wrong in interviews.
 
-Every question links to its page on the site, with a longer answer. To test yourself instead of reading, [flip through them as flashcards](https://www.datasciencetrivia.com/categories/statistics).
+Every question links to its page on the site, with a longer answer. To test yourself instead of reading, [flip through them as flashcards](https://www.datasciencetrivia.com/categories/statistics), or answer them with options to pick from: [Statistics Quiz](../quizzes/statistics-quiz.md), [Probability Quiz](../quizzes/probability-quiz.md) and [Correlation Quiz](../quizzes/correlation-quiz.md).
 
 [All categories](README.md)
 

@@ -14,11 +14,16 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { runInNewContext } from "node:vm";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const SITE = "https://www.datasciencetrivia.com";
 
 export const OUT_DIR = "interview-questions";
+
+/** Where scripts/quizzes-markdown.mjs writes the quizzes, and a quiz's file there. */
+export const QUIZ_DIR = "quizzes";
+export const quizFile = (slug) => `${slug}-quiz.md`;
 
 /** File name per category; history gets a clearer name than the hub slug. */
 const FILE_NAMES = { history: "history-of-ai.md" };
@@ -36,6 +41,33 @@ export function readCategories() {
     file: FILE_NAMES[slug] ?? `${slug}.md`,
   }));
 }
+
+/**
+ * A plain literal declared in lib/quiz.ts, read from the source so the
+ * Markdown can't drift from the site. It is evaluated as data, with nothing
+ * in scope.
+ */
+function readQuizLiteral(name, pattern) {
+  const source = readFileSync(join(root, "lib", "quiz.ts"), "utf8");
+  const literal = source.match(pattern);
+  if (!literal) throw new Error(`questions-markdown: no ${name} literal found in lib/quiz.ts`);
+  try {
+    return JSON.parse(JSON.stringify(runInNewContext(`(${literal[1]})`, {})));
+  } catch (cause) {
+    throw new Error(`questions-markdown: ${name} in lib/quiz.ts must stay a plain literal`, { cause });
+  }
+}
+
+/** The quiz definitions, keyed by slug. */
+export const readQuizzes = () =>
+  readQuizLiteral("QUIZZES", /\nexport const QUIZZES = (\{\n[\s\S]*?\n\}) as const/);
+
+/** The ids of the ten questions the homepage prints, in order. */
+export const readHomeQuizIds = () => readQuizLiteral("HOME_QUIZ_IDS", /\nconst HOME_QUIZ_IDS = (\[\n[\s\S]*?\n\]);/);
+
+/** "a", "a and b", "a, b and c". */
+export const listOf = (items) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 
 /** A URL slug for a question or a topic section. Mirrors slugify in lib/questions.ts. */
 export function slugify(text) {
@@ -76,7 +108,12 @@ export const anchor = (heading) =>
     .replace(/[^a-z0-9 -]/g, "")
     .replace(/ /g, "-");
 
-function renderCategory(category, cards, topics) {
+function renderCategory(category, cards, topics, quizzes) {
+  // The quizzes drawn from this category alone, each written out in quizzes/.
+  const own = Object.entries(quizzes)
+    .filter(([, quiz]) => quiz.categories.length === 1 && quiz.categories[0] === category.key)
+    .map(([slug, quiz]) => `[${quiz.name}](../${QUIZ_DIR}/${quizFile(slug)})`);
+  const asQuiz = own.length > 0 ? `, or answer them with options to pick from: ${listOf(own)}` : "";
   const lines = [
     `# ${category.name} interview questions and answers`,
     "",
@@ -84,7 +121,7 @@ function renderCategory(category, cards, topics) {
     "",
     `${cards.length} ${inSentence(category.name)} questions with short answers, from [Data Science Trivia](${SITE}), free flashcards for data science and machine learning interviews. ${category.blurb}`,
     "",
-    `Every question links to its page on the site, with a longer answer. To test yourself instead of reading, [flip through them as flashcards](${SITE}/categories/${category.slug}).`,
+    `Every question links to its page on the site, with a longer answer. To test yourself instead of reading, [flip through them as flashcards](${SITE}/categories/${category.slug})${asQuiz}.`,
     "",
     `[All categories](README.md)`,
   ];
@@ -152,6 +189,7 @@ export function renderQuestionFiles() {
   const cards = JSON.parse(readFileSync(join(root, "content", "questions.json"), "utf8"));
   const topics = JSON.parse(readFileSync(join(root, "content", "topics.json"), "utf8"));
   const categories = readCategories();
+  const quizzes = readQuizzes();
   const keys = new Set(categories.map((c) => c.key));
   const orphan = cards.find((q) => !keys.has(q.category));
   if (orphan) throw new Error(`questions-markdown: no category "${orphan.category}" found in lib/questions.ts`);
@@ -160,7 +198,7 @@ export function renderQuestionFiles() {
   for (const c of categories) {
     files.set(
       `${OUT_DIR}/${c.file}`,
-      renderCategory(c, cards.filter((q) => q.category === c.key), topics[c.key] ?? []),
+      renderCategory(c, cards.filter((q) => q.category === c.key), topics[c.key] ?? [], quizzes),
     );
   }
   return files;

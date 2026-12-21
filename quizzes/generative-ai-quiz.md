@@ -6,7 +6,7 @@ All 26 multiple-choice questions of the Generative AI and LLM Quiz from [Data Sc
 
 [Take the quiz on the site](https://www.datasciencetrivia.com/quiz/generative-ai) to be scored: ten questions a round, free, no sign-up.
 
-[All quizzes](README.md)
+[All quizzes](README.md). The same questions with short answers and no options: [Generative AI questions](../interview-questions/generative-ai.md).
 
 ## Topics
 

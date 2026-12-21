@@ -6,7 +6,7 @@ All 34 multiple-choice questions of the AI Trivia Quiz from [Data Science Trivia
 
 [Take the quiz on the site](https://www.datasciencetrivia.com/quiz/ai-trivia) to be scored: ten questions a round, free, no sign-up.
 
-[All quizzes](README.md)
+[All quizzes](README.md). The same questions with short answers and no options: [History questions](../interview-questions/history-of-ai.md).
 
 ## Topics
 
