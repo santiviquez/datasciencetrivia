@@ -41,6 +41,33 @@ raw.forEach((q, i) => {
     errors.push(`${at}: "explanation" must be a non-empty list of non-empty paragraphs`);
   }
 
+  // Sources sit under the longer answer, so a card without one has nowhere to
+  // show them. A link that isn't https, or the same link twice, is a mistake.
+  if (q.sources !== undefined) {
+    if (!Array.isArray(q.sources) || q.sources.length === 0 || q.sources.length > 4) {
+      errors.push(`${at}: "sources" must be a list of one to four sources`);
+    } else if (q.explanation === undefined) {
+      errors.push(`${at}: "sources" needs an "explanation" to sit under`);
+    } else {
+      const urls = new Set();
+      q.sources.forEach((s, j) => {
+        const label = typeof s?.label === "string" ? s.label.trim() : "";
+        if (!label || label !== s.label || label.length > 60 || /[;.]$/.test(label)) {
+          errors.push(`${at}: sources[${j}] needs a "label" of at most 60 characters with no closing punctuation`);
+        }
+        if (typeof s?.url !== "string" || !/^https:\/\/[^\s"<>]+$/.test(s.url)) {
+          errors.push(`${at}: sources[${j}] needs an https "url"`);
+        } else if (urls.has(s.url)) {
+          errors.push(`${at}: sources[${j}] repeats ${s.url}`);
+        }
+        urls.add(s?.url);
+        if (Object.keys(s ?? {}).some((k) => k !== "label" && k !== "url")) {
+          errors.push(`${at}: sources[${j}] takes only "label" and "url"`);
+        }
+      });
+    }
+  }
+
   if (q.noindex !== undefined && q.noindex !== true) {
     errors.push(`${at}: "noindex" must be true or left out`);
   }

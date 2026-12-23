@@ -87,6 +87,11 @@ export type Category = (typeof CATEGORIES)[CategoryKey];
 
 export const CATEGORY_KEYS = Object.keys(CATEGORIES) as CategoryKey[];
 
+export interface Source {
+  label: string;
+  url: string;
+}
+
 export interface Question {
   id: string;
   category: CategoryKey;
@@ -106,6 +111,16 @@ export interface Question {
    * page gets the depth a search result or an assistant needs to quote it.
    */
   explanation?: string[];
+  /**
+   * The studies, papers and library documentation the longer answer names,
+   * linked under it so a reader can check a claim at its origin. `label` is a
+   * short citation ("Tibshirani (1996)", "scikit-learn: OneHotEncoder"), and
+   * `url` the DOI link, the arXiv abstract or the official documentation
+   * page. Only for sources the answer actually relies on, each one checked
+   * against its publisher's record before it is added. `npm run
+   * check:sources` reports links that have since died.
+   */
+  sources?: Source[];
   /**
    * Keeps the card's page out of search results and the sitemap while the
    * card stays in the deck, the quizzes and the hubs. For cards that work as
