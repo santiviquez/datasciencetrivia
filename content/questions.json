@@ -30,7 +30,17 @@
       "In scikit-learn, roc_curve returns the FPR, TPR and thresholds, and roc_auc_score the area. Pass scores or probabilities, not 0/1 predictions: with hard labels the curve has a single corner point and the AUC collapses to balanced accuracy, 0.71 in the example at a 0.5 threshold instead of 0.875. For more than two classes, roc_auc_score averages one-vs-rest or one-vs-one curves, set with multi_class=\"ovr\" or \"ovo\".",
       "Interview follow-ups: what an AUC of 0.3 means (the model ranks well but backwards, so flipping its scores gives 0.7), why two models with the same AUC can suit different uses (their curves can cross, one better at low FPR and the other at high FPR), and how the ROC curve relates to the confusion matrix (each point on the curve is one confusion matrix, at one threshold)."
     ],
-    "updated": "2026-11-21",
+    "sources": [
+      {
+        "label": "Hosmer, Lemeshow and Sturdivant (2013)",
+        "url": "https://doi.org/10.1002/9781118548387"
+      },
+      {
+        "label": "scikit-learn: roc_auc_score",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "graphical-representation-of-the-contrast-between-true-positives-and-false-positives-rates"
   },
   {
@@ -155,7 +165,17 @@
       "To prevent it, split first and fit everything afterwards. Put scaling, imputation, encoding, feature selection and resampling inside a pipeline (scikit-learn's Pipeline, or imbalanced-learn's for SMOTE) so cross-validation fits them on each training fold only. Split by time for forecasting and by group (GroupKFold) when one entity has many rows. Compute target-based features such as target encoding out-of-fold. Build features with point-in-time joins that only use data recorded before the prediction time, which feature stores support. And leave the test set alone until the end.",
       "Interview follow-ups: whether tuning hyperparameters on the test set is leakage (yes, the test score becomes optimistic, which is why a separate validation set or nested cross-validation exists), whether fitting a vocabulary or TF-IDF on the full dataset leaks (a little: document frequencies from test rows reach training), and why a near-perfect F1 score is more often a bug than a breakthrough."
     ],
-    "updated": "2026-11-16",
+    "sources": [
+      {
+        "label": "The Elements of Statistical Learning (2009)",
+        "url": "https://hastie.su.domains/ElemStatLearn/"
+      },
+      {
+        "label": "scikit-learn: common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-data-leakage"
   },
   {
@@ -183,7 +203,17 @@
       "They also treat correlated features differently. If a feature appears twice and the fit needs the two weights to add up to 2, least squares can't choose between (2, 0) and (102, −100), which fit equally well. Ridge, minimizing ‖y − Xw‖² + λ Σ wᵢ², picks the equal split, a little under 1 each, because that has the smallest penalty; its closed form, ŵ = (XᵀX + λI)⁻¹ Xᵀy, adds λ to the diagonal so the matrix stays invertible. Lasso charges every same-sign split 2 and tends to keep one copy arbitrarily, which is why elastic net mixes both penalties. Because |w| has a kink at zero, lasso has no closed form in general; solvers use coordinate descent, as scikit-learn's Lasso does, or proximal steps.",
       "In practice, standardize the features first. The penalty charges raw weight size, so a distance measured in kilometers instead of meters needs a weight 1,000 times larger and pays far more for it. Leave the intercept unpenalized and choose λ by cross-validation. Weight decay and L2 are the same under plain SGD but not under Adam, which is why AdamW applies the decay separately. In Bayesian terms, L1 is the MAP estimate under a Laplace prior and L2 under a Gaussian. And don't confuse them with L1 and L2 losses, mean absolute and mean squared error, which measure prediction error, not weight size."
     ],
-    "updated": "2026-11-01",
+    "sources": [
+      {
+        "label": "Hoerl and Kennard (1970)",
+        "url": "https://doi.org/10.1080/00401706.1970.10488634"
+      },
+      {
+        "label": "Tibshirani (1996)",
+        "url": "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-the-difference-between-l1-lasso-and-l2-ridge-regularization"
   },
   {
@@ -267,7 +297,21 @@
       "A common move is to turn sparse features into dense ones. An embedding compresses a high-cardinality category into a short dense vector learned during training, and truncated SVD does the same for a TF-IDF matrix; unlike PCA it doesn't center the data first, which would turn every zero into a non-zero value. Search has the same split: sparse retrieval matches words, as BM25 does, dense retrieval compares embeddings, and hybrid search combines the two.",
       "Interview follow-ups: why you shouldn't standardize a sparse matrix by subtracting the mean (it makes every zero non-zero; scale without centering instead, as scikit-learn's MaxAbsScaler does), and how this relates to L1 regularization, which uses \"sparse\" in a different sense: it produces sparse weights, with most coefficients exactly zero, whatever the input looks like."
     ],
-    "updated": "2026-11-13",
+    "sources": [
+      {
+        "label": "Chen and Guestrin (2016), XGBoost",
+        "url": "https://arxiv.org/abs/1603.02754"
+      },
+      {
+        "label": "Ke et al. (2017), LightGBM",
+        "url": "https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html"
+      },
+      {
+        "label": "scikit-learn: OneHotEncoder",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-the-difference-between-a-dense-and-a-sparse-feature"
   },
   {
@@ -376,7 +420,13 @@
       "Recall depends only on how the model treats the real positives, but precision also depends on how common they are. Take a screening test that catches 90% of sick patients and wrongly flags 5% of healthy ones. Among 10,000 people with 1% prevalence, it finds 90 of the 100 sick and flags 495 of the 9,900 healthy, so precision is 90 / 585 ≈ 0.15. At 10% prevalence it finds 900 and flags 450, and precision rises to 900 / 1,350 ≈ 0.67. Recall is 0.90 in both cases.",
       "Which one to favor depends on which error costs more. Favor recall when a miss is expensive, as in cancer screening or fraud detection, and precision when a false alarm is, as in a spam filter that would bury real email. To report both as one number, use the F1 score, their harmonic mean; to compare models across every threshold, plot the precision-recall curve. In medicine the same quantities go by other names: recall is sensitivity, precision is the positive predictive value, and specificity, the share of healthy people correctly cleared, completes the usual pair."
     ],
-    "updated": "2026-11-02",
+    "sources": [
+      {
+        "label": "scikit-learn: precision_score",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-the-difference-between-precision-and-recall"
   },
   {
@@ -395,7 +445,13 @@
       "F1 depends on the decision threshold, so a model's F1 at the default 0.5 says little. Tune the threshold on validation data by computing F1 at each candidate and keeping the best, then compare models at their own best thresholds, or with a threshold-free metric such as average precision. A useful result from a 2014 paper by Lipton and colleagues: for a well-calibrated classifier, the threshold that maximizes F1 is half the best achievable F1, so on imbalanced data the best threshold is usually well below 0.5.",
       "Interview follow-ups: why F1 uses the harmonic rather than the arithmetic mean (it punishes a lopsided pair), why F1 changes when you swap which class is called positive (it ignores true negatives, so it isn't symmetric), and when the Matthews correlation coefficient is the better single number (when both classes matter, since it uses all four cells of the confusion matrix)."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Lipton, Elkan and Narayanaswamy (2014)",
+        "url": "https://arxiv.org/abs/1402.1892"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-f1-score"
   },
   {
@@ -496,7 +552,17 @@
       "KNN's weak spot is prediction cost: a plain search compares each query with all n training points. Large datasets use KD-trees, ball trees or approximate nearest-neighbor indexes such as HNSW, the same structures vector databases use for retrieval. KNN is also used for imputation (scikit-learn's KNNImputer) and anomaly detection, where a point far from all its neighbors is suspicious.",
       "Interview follow-ups: what the training error of 1-NN is (zero, since each training point is its own nearest neighbor, unless identical points have different labels), whether k-means output can feed a supervised model (yes, as cluster IDs or distances to each centroid), and how KNN handles categorical features (with a suitable distance, such as Hamming, or after encoding them)."
     ],
-    "updated": "2026-11-17",
+    "sources": [
+      {
+        "label": "Malkov and Yashunin (2016), HNSW",
+        "url": "https://arxiv.org/abs/1603.09320"
+      },
+      {
+        "label": "scikit-learn: KNNImputer",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.impute.KNNImputer.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "is-knn-a-clustering-algorithm"
   },
   {
@@ -723,7 +789,13 @@
       "PR curves are preferred over ROC curves when positives are rare, as in fraud, disease screening or search. ROC plots the true positive rate against the false positive rate, whose denominator is the huge pool of negatives, so it can look excellent while precision is terrible. With 1,000 positives and 1,000,000 negatives, a false positive rate of 1% means 10,000 false alarms, so at a recall of 0.9 precision is 900 / 10,900 ≈ 0.08. The ROC point looks great; the PR point shows the problem.",
       "It is also how you pick an operating threshold: choose the point whose precision and recall fit the cost of each kind of error, such as the highest recall that keeps precision above 0.9, or the point with the best F1 score. Interview follow-ups: why a PR curve ignores true negatives (neither precision nor recall uses them), and what happens if you oversample positives in the test set (precision rises only because the positive rate changed, so evaluate on data with the real class balance)."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "scikit-learn: average_precision_score",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "proposedBy": "@Al_Grigor",
     "slug": "what-is-the-precision-recall-curve"
   },
@@ -741,7 +813,21 @@
       "Know the limits. With highly correlated features, Lasso keeps one of the group somewhat arbitrarily, and which one can change from one bootstrap sample to the next; elastic net, which mixes L1 and L2, spreads the weight across the group. With more features than rows it can select at most as many features as there are rows. It only sees linear effects, so a feature with a U-shaped effect can get a zero. And a non-zero coefficient is not a significance test. Stability selection makes the choice more robust: run the Lasso on many random half-samples and keep the features chosen in most of them.",
       "Interview follow-ups: why L2 alone can't select features (its penalty has zero slope at zero, so coefficients shrink but almost never land exactly on 0), how Lasso differs from filter methods such as ranking features by correlation (Lasso judges each feature given the others, so it drops a near-duplicate feature a filter would keep), and why selecting features on the full dataset before cross-validating counts as data leakage."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Tibshirani (1996)",
+        "url": "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x"
+      },
+      {
+        "label": "scikit-learn: load_diabetes",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html"
+      },
+      {
+        "label": "Meinshausen and Bühlmann (2010)",
+        "url": "https://doi.org/10.1111/j.1467-9868.2010.00740.x"
+      }
+    ],
+    "updated": "2026-12-23",
     "proposedBy": "@Al_Grigor",
     "slug": "can-we-use-l1-regularization-for-feature-selection"
   },
@@ -1107,7 +1193,13 @@
       "The word means related things in other fields. In databases, cardinality describes how selective a column is: an index on a high-cardinality column narrows a query a lot, while an index on a low-cardinality column like a status flag rarely helps (bitmap indexes are the exception, built for exactly that case). In data modeling it describes relationships: one-to-one, one-to-many or many-to-many. And in monitoring systems like Prometheus, a high-cardinality metric is one with too many label combinations, such as a user_id label, because each combination is stored as its own time series.",
       "Interview follow-ups: how you would encode a column with 10,000 categories (target encoding, hashing or an embedding, and how you'd keep the target encoding from leaking), what a one-hot encoded model does with a category it never saw in training (scikit-learn's OneHotEncoder raises an error by default; with handle_unknown=\"ignore\" the row gets all zeros, unless you reserve an \"unknown\" bucket), and what changes when cardinality grows after deployment, as when a product catalog adds items: a fixed one-hot encoding has no column for the new values, while hashing still maps each one to a bucket."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "scikit-learn: OneHotEncoder",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-does-high-and-low-cardinality-mean"
   },
   {
@@ -1129,7 +1221,13 @@
       "To compute it: r2_score(y_true, y_pred) in scikit-learn, where the order of the arguments matters; scipy.stats.linregress(x, y).rvalue ** 2; summary(lm(y ~ x))$r.squared in R; =RSQ(known_ys, known_xs) in Excel; and LinReg on a TI-84 once diagnostics are on.",
       "Interview follow-ups: why R² can't fall when you add a feature, why a high R² on the training set is not evidence of a good model, and what to report for a classifier, where R² does not apply. Logistic regression has pseudo-R² measures such as McFadden's, which compare log-likelihoods and are not shares of variance."
     ],
-    "updated": "2026-11-30",
+    "sources": [
+      {
+        "label": "Anscombe (1973)",
+        "url": "https://doi.org/10.1080/00031305.1973.10478966"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-r-squared"
   },
   {
@@ -1237,7 +1335,13 @@
       "Abraham de Moivre found the coin-tossing case in 1733, Laplace generalized it in 1810, and George Pólya named it the central limit theorem in 1920, calling it central because of its importance to probability.",
       "Interview follow-ups: how it differs from the law of large numbers (that one says x̄ converges to μ; the central limit theorem describes the size and shape of the fluctuations around μ, which shrink like 1/√n), why the t-distribution is used instead of the normal for small samples (σ is estimated from the data, which adds uncertainty), and what to do when n is small and the data is skewed (a permutation test, or a rank test such as Mann-Whitney, which compares two distributions and not their means; bootstrapping helps at moderate n, but its intervals run too narrow on a very small sample)."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Pólya (1920)",
+        "url": "https://doi.org/10.1007/BF01206525"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "the-normal-distribution-derives-its-importance-from-which-famous-theorem"
   },
   {
@@ -1257,7 +1361,17 @@
       "A practical trap: NumPy's std and var divide by n by default (ddof=0), pandas divides by n − 1, and scikit-learn's StandardScaler scales by the population version. In Excel the two are STDEV.P and STDEV.S. On large data the difference is negligible; on these 8 numbers it is 2 against 2.14.",
       "Interview follow-ups: why square the deviations instead of taking absolute values (squares are differentiable, make variances add and tie to the normal distribution and least squares; the mean absolute deviation is a more robust alternative), how to compare spread across different scales (the coefficient of variation, the standard deviation divided by the mean, 43% in the example), and how to compute a variance in one pass over a stream (Welford's algorithm, which updates a running mean and sum of squares)."
     ],
-    "updated": "2026-11-25",
+    "sources": [
+      {
+        "label": "NumPy: numpy.std",
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.std.html"
+      },
+      {
+        "label": "pandas: DataFrame.std",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.std.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "measures-how-far-a-set-of-random-numbers-are-spread-out-from-their-average-value"
   },
   {
@@ -1387,7 +1501,25 @@
       "To guard against it, ask what process decided which records are in the data and what happened to the ones that are missing. Use point-in-time data, such as index membership as of each date and price databases that keep delisted companies. Keep churned users and closed accounts instead of deleting them. When some outcomes haven't happened yet, use survival analysis, such as Kaplan-Meier curves, rather than analysing only finished cases. In lending, reject inference or approving a small random sample of borderline applicants shows what the model otherwise can't see. Survivorship bias is a special case of selection bias, where the filter is survival.",
       "Interview follow-ups: why a trading strategy that backtests well can disappoint in live trading (survivorship bias in the stock universe, often together with look-ahead bias), and how you would check whether \"users of feature X churn less\" is real (compare users with the same tenure, or run an experiment that gives a random group easier access to X)."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Mangel and Samaniego (1984)",
+        "url": "https://doi.org/10.1080/01621459.1984.10478038"
+      },
+      {
+        "label": "Elton, Gruber and Blake (1996)",
+        "url": "https://doi.org/10.1093/rfs/9.4.1097"
+      },
+      {
+        "label": "Redelmeier and Singh (2001)",
+        "url": "https://doi.org/10.7326/0003-4819-134-10-200105150-00009"
+      },
+      {
+        "label": "Sylvestre, Huszti and Hanley (2006)",
+        "url": "https://doi.org/10.7326/0003-4819-145-5-200609050-00009"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-survivorship-bias"
   },
   {
@@ -1406,7 +1538,17 @@
       "It matters in machine learning too. A model trained on observational data learns associations, confounded ones included. A well-known 2015 study by Caruana and colleagues found a pneumonia risk model that rated asthma patients as lower risk, because asthma patients were sent straight to intensive care and so did better. The pattern was real in the data, but acting on it would have been harmful.",
       "Interview follow-ups: how a confounder differs from a mediator and a collider (it causes both variables, rather than sitting between them or being caused by both), how you would check whether \"users of feature X retain better\" is causal (randomize access to X, or at least compare users with the same tenure and engagement), and how confounding differs from selection bias (confounding is about what drives the treatment; selection bias is about which units end up in the data)."
     ],
-    "updated": "2026-11-20",
+    "sources": [
+      {
+        "label": "Charig et al. (1986)",
+        "url": "https://doi.org/10.1136/bmj.292.6524.879"
+      },
+      {
+        "label": "Caruana et al. (2015)",
+        "url": "https://doi.org/10.1145/2783258.2788613"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-a-confounding-variable"
   },
   {
@@ -1426,7 +1568,17 @@
       "Where it shows up: the box of a box plot runs from Q1 to Q3, so its length is the IQR. scikit-learn's RobustScaler subtracts the median and divides by the IQR. The Freedman-Diaconis rule sets a histogram's bin width to 2 × IQR / ∛n.",
       "Limits and follow-ups: the IQR says nothing about the tails, so two data sets with the same IQR can have very different extremes. On clean, roughly normal data the standard deviation is the more precise measure because it uses every value. The median absolute deviation is more robust still (it tolerates up to half the data being corrupted), and the semi-interquartile range is simply IQR / 2."
     ],
-    "updated": "2026-11-25",
+    "sources": [
+      {
+        "label": "NumPy: numpy.percentile",
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.percentile.html"
+      },
+      {
+        "label": "Hyndman and Fan (1996)",
+        "url": "https://doi.org/10.1080/00031305.1996.10473566"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "how-interquartile-range-is-calculated"
   },
   {
@@ -1490,7 +1642,21 @@
       "Whichever method you use, scale the features first, since k-means uses Euclidean distance, and run several initializations (k-means++ with n_init of 10 or more), since k-means can get stuck in a poor local optimum. The silhouette needs all pairwise distances, so compute it on a random sample of a large dataset. If no k looks clean, the data may not have round, similar-sized clusters at all, and DBSCAN, HDBSCAN or a Gaussian mixture may fit better.",
       "Interview follow-ups: why you can't pick the k with the lowest inertia (it always decreases, down to 0 at k = n), what a negative silhouette for a single point means (it is probably in the wrong cluster), and how choosing k here differs from choosing k in KNN (there, cross-validation against the labels picks it)."
     ],
-    "updated": "2026-11-18",
+    "sources": [
+      {
+        "label": "Kaufman and Rousseeuw (1990)",
+        "url": "https://doi.org/10.1002/9780470316801"
+      },
+      {
+        "label": "Rousseeuw (1987)",
+        "url": "https://doi.org/10.1016/0377-0427(87)90125-7"
+      },
+      {
+        "label": "Tibshirani, Walther and Hastie (2001)",
+        "url": "https://doi.org/10.1111/1467-9868.00293"
+      }
+    ],
+    "updated": "2026-12-23",
     "proposedBy": "@Al_Grigor",
     "slug": "how-can-we-select-k-for-k-means"
   },
@@ -1567,7 +1733,17 @@
       "A p-value of 0.05 is also weaker evidence than it sounds. Sellke, Bayarri and Berger showed in 2001 that, starting from even odds, p = 0.05 still leaves the null with a probability of at least about 29%. The American Statistical Association's 2016 statement warns against basing conclusions on whether p crosses 0.05 alone, so report the effect size and a confidence interval with it.",
       "Interview follow-ups: how you would explain p = 0.03 to a product manager (if there were truly no difference, a gap this big would show up about 3% of the time), why a non-significant result isn't proof of no effect (the test may lack statistical power), and what changes when you peek at a running A/B test and stop as soon as p < 0.05 (the false positive rate climbs well above 5%)."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Sellke, Bayarri and Berger (2001)",
+        "url": "https://doi.org/10.1198/000313001300339950"
+      },
+      {
+        "label": "Wasserstein and Lazar (2016)",
+        "url": "https://doi.org/10.1080/00031305.2016.1154108"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-a-p-value"
   },
   {
@@ -1690,7 +1866,21 @@
       "The best fix is in the design: random sampling, or a small random holdout that is shown, approved or treated regardless of the model, gives unbiased data to learn from and to evaluate on. Compare the sample with known population figures, such as census age and income shares. When the selection probabilities are known or can be estimated, weight each row by 1 / P(selected): rows from a group sampled at 10% count 10 times, rows from a group sampled at 50% count twice. When selection depends on things you can't observe, model the selection itself, as in James Heckman's 1979 correction.",
       "Interview follow-ups: whether collecting more data fixes selection bias (no, more of the same biased data only makes a wrong answer look more precise), how it differs from confounding (selection is about which units are in the data, while a confounding variable drives both the treatment and the outcome), and how you would check a survey for non-response bias (compare early and late responders, or follow up a random sample of non-responders)."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Squire (1988)",
+        "url": "https://doi.org/10.1086/269085"
+      },
+      {
+        "label": "Berkson (1946)",
+        "url": "https://doi.org/10.2307/3002000"
+      },
+      {
+        "label": "Heckman (1979)",
+        "url": "https://doi.org/10.2307/1912352"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-selection-bias"
   },
   {
@@ -1757,7 +1947,17 @@
       "t-test vs z-test: the z-test needs a known population standard deviation, which is rare, or a large sample, as in A/B tests on conversion rates. With large samples the two agree: in the design example the normal distribution gives p ≈ 0.044 instead of 0.050, and with hundreds of users per group the gap disappears. For three or more groups, use ANOVA rather than many pairwise t-tests; with two groups, ANOVA's F equals the square of the pooled t statistic. Student's two-sample t-test is also the same as regressing the outcome on a 0/1 group indicator and testing its coefficient.",
       "Interview follow-ups: one-sided vs two-sided tests (choose before seeing the data; when the effect goes the predicted way, the one-sided p is half the two-sided one), effect size (Cohen's d = 0.8 / 1.40 ≈ 0.57 in the design example, a medium effect, since a p-value alone mixes the size of the effect with the size of the sample), and what to do after running t-tests across many metrics or segments: correct for multiple testing, for example with Bonferroni."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Student (1908)",
+        "url": "https://doi.org/10.2307/2331554"
+      },
+      {
+        "label": "SciPy: ttest_ind",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-a-t-test"
   },
   {
@@ -1829,7 +2029,17 @@
       "In machine learning it shows up in feature selection (scikit-learn's SelectKBest with chi2 scores non-negative features such as word counts against a categorical target) and in monitoring, where comparing a categorical feature's frequencies in training and production is a simple test for data drift. With millions of rows, though, almost any drift is significant, so watch the effect size too.",
       "Interview follow-ups: why the chi-square test is right-tailed even though it detects differences in either direction (the statistic squares the gaps, so only large values count against the null), and how it relates to the two-proportion z-test (for a 2 × 2 table without the correction, χ² equals z²; in the checkout example z = 2.5)."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Pearson (1900)",
+        "url": "https://doi.org/10.1080/14786440009463897"
+      },
+      {
+        "label": "scikit-learn: chi2",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.chi2.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-a-chi-square-test"
   },
   {
@@ -1848,7 +2058,13 @@
       "ANOVA is a linear regression on group indicators: its F is the regression's overall F-test, and with two groups F equals the square of the pooled t statistic (methods 1 and 2 alone give t = −4.47 and F = 20). In data science it shows up in A/B/n tests on a continuous metric such as revenue per user, and in feature selection: scikit-learn's f_classif scores each numeric feature by its one-way ANOVA F across the classes, a fast filter before modeling.",
       "Interview follow-ups: why the F-test is one-tailed (means that differ in any direction all raise MS_between, so only a large F counts against the null), what a non-significant F alongside one significant pairwise t-test usually means (a false positive from testing many pairs, or too little data to detect the difference), and how MANOVA extends ANOVA to several outcome variables at once."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "scikit-learn: f_classif",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.f_classif.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-anova"
   },
   {
@@ -1928,7 +2144,21 @@
       "Report more than the verdict: the effect size, its confidence interval and the exact p-value. \"0.8 minutes longer, 95% CI 0.0 to 1.6, p = 0.0496\" shows how big the effect might be and how sure you are. \"Significant\" alone hides both.",
       "Interview follow-ups: one-sided vs two-sided tests (choose before seeing the data), what to do with p = 0.06 (report it with the interval, since it is nearly the same evidence as 0.04), why stopping an A/B test as soon as it turns significant inflates false positives, and how a Bayesian would answer instead, with the probability that the effect is positive."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Wasserstein and Lazar (2016)",
+        "url": "https://doi.org/10.1080/00031305.2016.1154108"
+      },
+      {
+        "label": "Benjamin et al. (2018)",
+        "url": "https://doi.org/10.1038/s41562-017-0189-z"
+      },
+      {
+        "label": "ATLAS Collaboration (2012)",
+        "url": "https://doi.org/10.1016/j.physletb.2012.08.020"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-does-it-mean-for-a-result-to-be-statistically-significant"
   },
   {
@@ -1973,7 +2203,13 @@
       "Thomas Bayes's essay was published in 1763, after his death, by Richard Price, and Laplace later developed the idea into a general method of inference.",
       "Interview follow-ups: the prosecutor's fallacy (confusing P(evidence | innocent) with P(innocent | evidence), the same reversal as the medical test), the Monty Hall problem (switching doors wins with probability 2/3, a standard Bayes exercise), and why naive Bayes still ranks well when its probabilities are badly calibrated."
     ],
-    "updated": "2026-11-20",
+    "sources": [
+      {
+        "label": "Bayes and Price (1763)",
+        "url": "https://doi.org/10.1098/rstl.1763.0053"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-bayes-theorem"
   },
   {
@@ -2703,7 +2939,13 @@
       "Batch gradient descent is deterministic, and on a smooth loss a small enough fixed rate lowers the loss on every step, reaching the global minimum if the loss is convex. Exact gradients also make quasi-Newton methods such as L-BFGS practical, which is what scikit-learn's LogisticRegression uses by default. Pure SGD zig-zags and needs a learning rate that shrinks over time to settle. Mini-batches sit in between and win in deep learning: they keep a GPU busy, never need the whole dataset in memory, and add noise that can help training move past saddle points.",
       "Watch the vocabulary: in PyTorch, Keras and most papers, \"SGD\" means mini-batch SGD, not one example at a time. A common follow-up is what to change as the batch grows: scale the learning rate with it, linearly as a rule of thumb and with a warmup, and expect very large batches to sometimes generalize slightly worse. Memory does not force mini-batches either, since you can accumulate gradients over chunks and still take one exact full-batch step."
     ],
-    "updated": "2026-11-03",
+    "sources": [
+      {
+        "label": "scikit-learn: LogisticRegression",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-the-difference-between-batch-mini-batch-and-stochastic-gradient-descent"
   },
   {
@@ -3412,7 +3654,17 @@
       "Does a temperature of 0 make the output deterministic? Nearly. Greedy decoding has no randomness of its own, but floating-point arithmetic on GPUs is not exactly reproducible, and when two tokens are almost tied a tiny difference can flip the choice and change everything after it. A seed parameter, where the API offers one, makes sampled runs more repeatable, without a guarantee. A low temperature also does not prevent hallucination: the most likely token can still be wrong.",
       "Interview follow-ups: the difference between temperature and top-p (one reshapes every probability, the other removes the tail and leaves the rest in proportion), why temperature is applied to logits and not to probabilities (it is the same thing: dividing logits by T is raising probabilities to the power 1 / T), and what other controls exist, such as min-p, frequency and presence penalties, and logit bias."
     ],
-    "updated": "2026-12-01",
+    "sources": [
+      {
+        "label": "Holtzman et al. (2020)",
+        "url": "https://arxiv.org/abs/1904.09751"
+      },
+      {
+        "label": "Hugging Face: text generation",
+        "url": "https://huggingface.co/docs/transformers/main_classes/text_generation"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-do-temperature-top-p-and-top-k-control"
   },
   {
@@ -3432,7 +3684,17 @@
       "The two combine well: fine-tune for format, retrieve for facts. RAFT (Zhang and colleagues, 2024) goes a step further and fine-tunes a model on questions paired with retrieved documents, some of them irrelevant, so it learns to quote the useful passage and ignore the rest. And if the whole knowledge base fits in the context window, you can skip retrieval and put all of it in the prompt, paying for those tokens on every request.",
       "Interview follow-ups: whether RAG removes hallucination (no, the model can still misread or ignore a passage, so answers are checked for faithfulness to the retrieved text), what you would try first on a new project (prompting, then RAG, then fine-tuning), and how you would keep a tuned model current (you mostly cannot, which is the argument for retrieval)."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Ovadia et al. (2024)",
+        "url": "https://aclanthology.org/2024.emnlp-main.15/"
+      },
+      {
+        "label": "Zhang et al. (2024), RAFT",
+        "url": "https://arxiv.org/abs/2403.10131"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "when-do-you-use-rag-instead-of-fine-tuning"
   },
   {
@@ -3568,7 +3830,21 @@
       "Pitfalls. Vectors from two models are not comparable, since each model learns its own coordinates, so switching models means re-embedding everything. Closeness is not relevance: \"cancel my plan\" and \"upgrade my plan\" sit close together, and so do a statement and its negation. Embeddings are also weak on exact strings such as product codes and names. That is why RAG systems add keyword matching (hybrid search) and a reranker that reads the query and each candidate together. And one vector for a long document blurs its details, hence chunking.",
       "Interview follow-ups: why cosine and not Euclidean distance (cosine ignores vector length, which often tracks word frequency or text length more than meaning), how you would choose an embedding model (test retrieval on your own queries with recall@k or NDCG; public leaderboards such as MTEB are a starting point), and whether you can shorten an embedding (yes, for models trained for it: OpenAI's text-embedding-3 models accept a dimensions parameter)."
     ],
-    "updated": "2026-12-22",
+    "sources": [
+      {
+        "label": "Mikolov et al. (2013)",
+        "url": "https://arxiv.org/abs/1301.3781"
+      },
+      {
+        "label": "Reimers and Gurevych (2019), Sentence-BERT",
+        "url": "https://arxiv.org/abs/1908.10084"
+      },
+      {
+        "label": "Muennighoff et al. (2022), MTEB",
+        "url": "https://arxiv.org/abs/2210.07316"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "what-is-an-embedding"
   },
   {
@@ -3614,7 +3890,17 @@
       "BPE is not the only subword method. WordPiece, used by BERT, merges the pair that most raises the likelihood of the training text, not the most frequent one, and marks word continuations with ##. Unigram, used with SentencePiece in T5, starts from a large vocabulary and prunes it. SentencePiece also treats the space as an ordinary symbol, so it needs no language-specific word splitting.",
       "In practice, count tokens with the model's own tokenizer, such as tiktoken for OpenAI models or a Hugging Face AutoTokenizer for open ones; another model's tokenizer gives different counts. A tokenizer is fixed when a model is trained and cannot be swapped afterwards, because each embedding row belongs to one token ID. Interview follow-ups: why subwords beat words and characters, what happens to a word the tokenizer never saw, and what special tokens such as end-of-text are for."
     ],
-    "updated": "2026-12-01",
+    "sources": [
+      {
+        "label": "Sennrich, Haddow and Birch (2016)",
+        "url": "https://aclanthology.org/P16-1162/"
+      },
+      {
+        "label": "Petrov et al. (2023)",
+        "url": "https://arxiv.org/abs/2305.15425"
+      }
+    ],
+    "updated": "2026-12-23",
     "slug": "how-does-byte-pair-encoding-tokenization-work"
   },
   {

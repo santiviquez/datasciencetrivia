@@ -330,6 +330,11 @@ Every card lives in `content/questions.json`:
   text of links to the card; the card itself still shows `question`.
 - `explanation` renders under the card on the question's page, and goes into
   its structured data, meta description and `llms.txt`.
+- `sources` is optional: the studies, papers and documentation pages a longer
+  answer names, as `{ "label": "Tibshirani (1996)", "url": "https://doi.org/…" }`.
+  They are linked under the answer. `npm run check:sources` requests every
+  link and reports the dead ones; it needs the network, so it is not part of
+  the build.
 - `updated` is the date the card's question, answer or explanation last
   changed. It becomes the page's `<lastmod>` in the sitemap, so set it whenever
   you edit a card.
@@ -339,7 +344,7 @@ add `{ "from": "<old-slug>", "to": "<kept-slug>" }` to `content/redirects.json`,
 so the old URL redirects permanently to the card that stays.
 
 `npm run check:content` validates required fields, categories, explanations,
-titles, dates, redirects, unique slugs and page titles, and the category hubs'
+sources, titles, dates, redirects, unique slugs and page titles, and the category hubs'
 starter cards. It runs
 before every build.
 

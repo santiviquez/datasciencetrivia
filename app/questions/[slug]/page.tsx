@@ -79,6 +79,9 @@ export default async function QuestionPage({ params }: { params: Promise<Params>
         "@type": "Answer",
         text: q.explanation ? [q.answer, ...q.explanation].join("\n\n") : q.answer,
         url: absoluteUrl(`/questions/${q.slug}`),
+        ...(q.sources && {
+          citation: q.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })),
+        }),
       },
       // Carries the same @id as the Person on /about, so all 197 answers are
       // attributed to one author instead of 197 look-alike ones.
@@ -152,6 +155,24 @@ export default async function QuestionPage({ params }: { params: Promise<Params>
                   </p>
                 ))}
               </div>
+              {q.sources ? (
+                <p className="mt-6 text-sm">
+                  <span className="text-[var(--muted)]">Sources: </span>
+                  {q.sources.map((s, i) => (
+                    <span key={s.url}>
+                      {i ? "; " : ""}
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-[var(--rule)] underline-offset-2 hover:decoration-current"
+                      >
+                        {s.label}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              ) : null}
             </section>
           ) : null}
 
