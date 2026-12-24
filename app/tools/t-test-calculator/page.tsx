@@ -17,7 +17,7 @@ const FAQ: Faq[] = [
   },
   {
     q: "How do you calculate the t statistic?",
-    a: "Divide the difference by its standard error. For one sample, t = (x̄ − μ₀) / (s / √n). For two samples, t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂).",
+    a: "Divide the difference by its standard error. For one sample, t = (x̄ − μ₀) / (s / √n). For two samples (Welch's test), t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂).",
   },
   {
     q: "What is the difference between Welch's and Student's t-test?",

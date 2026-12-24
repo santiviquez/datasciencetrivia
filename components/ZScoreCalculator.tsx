@@ -38,8 +38,8 @@ function parse(raw: string | null): number | null {
 const inRange = (v: number | null): v is number => v !== null && Math.abs(v) <= MAX;
 const validSd = (v: number | null): v is number => v !== null && v > 0 && v <= MAX;
 
-/** At most four decimals, no trailing zeros. */
-const tidy = (v: number) => String(Number(v.toFixed(4)));
+/** At most four decimals, or four significant digits below 1 so a small number doesn't print as 0. No trailing zeros. */
+const tidy = (v: number) => String(Number(Math.abs(v) < 1 ? v.toPrecision(4) : v.toFixed(4)));
 const shown = (v: number) => tidy(v).replace("-", "−");
 const bracketed = (v: number) => (v < 0 ? `(${shown(v)})` : shown(v));
 
@@ -121,7 +121,7 @@ export default function ZScoreCalculator({ look }: { look: CardLook }) {
       ? null
       : z === 0
         ? "At the mean."
-        : `${shown(Math.abs(z))} standard deviation${Math.abs(z) === 1 ? "" : "s"} ${z > 0 ? "above" : "below"} the mean.`;
+        : `${shown(Math.abs(z))} standard deviation${shown(Math.abs(z)) === "1" ? "" : "s"} ${z > 0 ? "above" : "below"} the mean.`;
 
   // An empty mean or standard deviation is fine while a z score is being typed on its own.
   const optional = (raw: string) => source === "z" && raw.trim() === "";

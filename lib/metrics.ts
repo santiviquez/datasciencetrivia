@@ -71,12 +71,17 @@ export function mccOf(c: ConfusionCounts): number | null {
   return den === 0 ? null : (tp * tn - fp * fn) / den;
 }
 
-export function kappaOf(c: ConfusionCounts): number | null {
+/** The chance agreement in Cohen's kappa (p_e): what the same row and column totals would agree on at random. */
+export function chanceAgreementOf(c: ConfusionCounts): number | null {
   const n = total(c);
   if (n === 0) return null;
-  const observed = (c.tp + c.tn) / n;
-  const expected =
-    ((c.tp + c.fp) * (c.tp + c.fn) + (c.fn + c.tn) * (c.fp + c.tn)) / (n * n);
+  return ((c.tp + c.fp) * (c.tp + c.fn) + (c.fn + c.tn) * (c.fp + c.tn)) / (n * n);
+}
+
+export function kappaOf(c: ConfusionCounts): number | null {
+  const expected = chanceAgreementOf(c);
+  if (expected === null) return null;
+  const observed = (c.tp + c.tn) / total(c);
   return expected === 1 ? null : (observed - expected) / (1 - expected);
 }
 
@@ -154,7 +159,7 @@ export const METRICS: MetricDef[] = [
   {
     key: "kappa",
     name: "Cohen's kappa",
-    formula: "(p_o − p_e) / (1 − p_e)",
+    formula: "(Accuracy − Chance) / (1 − Chance)",
     meaning: "How much better than chance agreement the predictions are. 0 means no better than guessing with the same class rates.",
     card: "what-is-cohens-kappa",
     range: [-1, 1],

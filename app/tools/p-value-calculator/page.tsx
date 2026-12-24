@@ -17,7 +17,7 @@ const FAQ: Faq[] = [
   },
   {
     q: "One-tailed or two-tailed?",
-    a: "Two-tailed, unless you predicted the direction before seeing the data. Chi-square and F tests use the right tail.",
+    a: "Two-tailed for z and t, unless you predicted the direction before seeing the data. Chi-square tests of fit or independence and the ANOVA F test use the right tail.",
   },
   {
     q: "How do I get a p-value from a z score?",

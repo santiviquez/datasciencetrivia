@@ -13,7 +13,7 @@ export const metadata = toolMetadata(SLUG, TITLE, DESCRIPTION);
 const FAQ: Faq[] = [
   {
     q: "How do I calculate a 95% confidence interval?",
-    a: "Take the sample mean plus or minus a critical value times the standard error, s/√n. The critical value is 1.96 for large samples and a little more, from the t distribution, for small ones.",
+    a: "Take the sample mean plus or minus a critical value times the standard error, s/√n. The critical value is 1.96 for large samples and larger, from the t distribution, for small ones: 2.26 at n = 10.",
   },
   {
     q: "Should I use t or z?",

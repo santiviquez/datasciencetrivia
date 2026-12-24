@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import DensityCurve, { type Tail } from "@/components/DensityCurve";
 import ToolCard, { type CardLook } from "@/components/ToolCard";
 import { NumberCell, ResultChoice, Segmented, ToolActions, replaceUrlSearch, useUrlSearch } from "@/components/ToolControls";
@@ -240,13 +240,24 @@ export default function PValueCalculator({ look }: { look: CardLook }) {
               <tr><th>Significance level</th><th>Result</th><th>Rejection region</th></tr>
             </thead>
             <tbody>
-              {levels.map((l) => (
-                <tr key={l.alpha} className="border-t border-[var(--rule)] align-baseline">
-                  <th scope="row" className="py-2 pr-3 text-left font-normal tabular-nums">α = {l.alpha.toFixed(2)}</th>
-                  <td className="py-2 pr-3 text-right font-semibold">{l.significant ? "Significant" : "Not significant"}</td>
-                  <td className="hidden w-1/2 py-2 font-mono text-xs text-[var(--muted)] sm:table-cell">{l.region ? `reject H₀ if ${l.region}` : null}</td>
-                </tr>
-              ))}
+              {levels.map((l) => {
+                const rule = l.region ? `reject H₀ if ${l.region}` : null;
+                return (
+                  <Fragment key={l.alpha}>
+                    <tr className="border-t border-[var(--rule)] align-baseline">
+                      <th scope="row" className={`pt-2 pr-3 text-left font-normal tabular-nums sm:pb-2 ${rule ? "pb-1" : "pb-2"}`}>α = {l.alpha.toFixed(2)}</th>
+                      <td className={`pt-2 text-right font-semibold sm:pb-2 sm:pr-3 ${rule ? "pb-1" : "pb-2"}`}>{l.significant ? "Significant" : "Not significant"}</td>
+                      <td className="hidden w-1/2 py-2 font-mono text-xs text-[var(--muted)] sm:table-cell">{rule}</td>
+                    </tr>
+                    {/* A phone has no room for a third column, so the critical value takes a row of its own. */}
+                    {rule ? (
+                      <tr className="sm:hidden">
+                        <td colSpan={2} className="pb-2 font-mono text-xs text-[var(--muted)]">{rule}</td>
+                      </tr>
+                    ) : null}
+                  </Fragment>
+                );
+              })}
             </tbody>
           </table>
         ) : null}
