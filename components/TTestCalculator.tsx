@@ -224,7 +224,13 @@ export default function TTestCalculator({ look }: { look: CardLook }) {
 
     if (!samples || !inRange(mu) || samples.some((s) => !inRange(s.mean))) return { solved: null, note };
     const test = samples.length === 2 ? twoSampleT(samples[0], samples[1]) : oneSampleT(samples[0], mu);
-    if (!(test.se > 0)) return { solved: null, note: "The numbers don't vary, so there is no t statistic." };
+    // Differences of typed decimals carry rounding error (1.1 − 0.1 is not exactly 1), so a standard
+    // error that small beside the numbers themselves is zero, as in R's "data are essentially constant".
+    const typedIn = entry !== "data" ? [] : kind === "one" ? lists.one.values : [...lists.a.values, ...lists.b.values];
+    const largest = typedIn.reduce((most, v) => Math.max(most, Math.abs(v)), 0);
+    if (!(test.se > 16 * Number.EPSILON * largest)) {
+      return { solved: null, note: "The numbers don't vary, so there is no t statistic." };
+    }
     const pooled = samples.length === 2 ? twoSampleT(samples[0], samples[1], true) : null;
     return { solved: { samples, mu, test, pooled }, note };
   }, [kind, entry, rawMu, state.one, state.first, state.second, state.diff, lists]);
@@ -309,7 +315,8 @@ export default function TTestCalculator({ look }: { look: CardLook }) {
     rows = [
       [`α = ${ALPHA}`, `${significant ? "Significant" : "Not significant"} (${region})`],
       [
-        `${kind === "one" ? "Mean" : kind === "two" ? "Difference" : "Mean diff"} (95% CI)`,
+        // The interval is two-sided whichever tail the test uses, and says so when they differ.
+        `${kind === "one" ? "Mean" : kind === "two" ? "Difference" : "Mean diff"} (95% CI${tail === "two" ? "" : ", two-sided"})`,
         `${shown(centre)} (${bound(centre - margin, margin)} to ${bound(centre + margin, margin)})`,
       ],
       ["Cohen's d", fixed2(d)],

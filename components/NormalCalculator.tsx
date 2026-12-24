@@ -77,11 +77,14 @@ const plain = (v: number) => v >= 0.0001 && v < 0.99995;
 /** A probability for its cell: the number as the results print it, without the "≈". */
 const cell = (v: number) => String(Number(v >= 0.0001 ? v.toFixed(4) : v.toPrecision(4)));
 
-/** A share of the values as a percentage. */
-function percent(v: number): string {
+/**
+ * A share of the values as a percentage. A normal curve never runs out, so "All" and "None"
+ * are only said where the region makes them certain, not where a tail has rounded to 0.
+ */
+function percent(v: number, certain: boolean): string {
   const pct = v * 100;
-  if (pct >= 99.995) return v === 1 ? "All" : "Nearly all";
-  if (pct < 0.005) return v === 0 ? "None" : "Almost none";
+  if (pct >= 99.995) return certain && v === 1 ? "All" : "Nearly all";
+  if (pct < 0.005) return certain && v === 0 ? "None" : "Almost none";
   return `${Number(pct.toFixed(2))}%`;
 }
 
@@ -235,7 +238,9 @@ export default function NormalCalculator({ look }: { look: CardLook }) {
       between: [[za, zb]],
       outside: [[-Infinity, za], [zb, Infinity]],
     }[show] as [number, number][];
-    sentence = `${percent(p)} of the values fall ${labels[show].toLowerCase()}.`;
+    // Only one region is ever certain: between a value and itself, and everything outside that.
+    const certain = a === b && (show === "between" || show === "outside");
+    sentence = `${percent(p, certain)} of the values fall ${labels[show].toLowerCase()}.`;
 
     if (source === "p" && typedP !== null) {
       // The other way round: from the probability to a z score, then to the values.

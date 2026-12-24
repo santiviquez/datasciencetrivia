@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import DotStrip from "@/components/DotStrip";
 import ToolCard, { type CardLook } from "@/components/ToolCard";
 import { ListCell, ResultChoice, ToolActions, replaceUrlSearch, useUrlSearch } from "@/components/ToolControls";
-import { MAX_LINK, badEntry, listFromSearch, parseList, shown } from "@/lib/number-list";
+import { MAX_LINK, badEntry, listFromSearch, parseList, shown, typed } from "@/lib/number-list";
 import { modes, sampleQuantile, spread } from "@/lib/stats";
 
 type Stat = "mean" | "median" | "mode" | "range";
@@ -54,15 +54,40 @@ function summarize(values: readonly number[]) {
   };
 }
 
-/** Values in a tight space: one is always written out, several only when they fit (otherwise null). */
+/** The most decimals any entered number carries, or null when one is written with an exponent. */
+function decimalsOf(values: readonly number[]): number | null {
+  let most = 0;
+  for (const v of values) {
+    const text = String(v);
+    if (text.includes("e")) return null;
+    const dot = text.indexOf(".");
+    if (dot >= 0) most = Math.max(most, text.length - dot - 1);
+  }
+  return most;
+}
+
+/**
+ * A difference, a half or a quarter of the entered numbers is exact in a known number of decimals,
+ * and prints in full so the line it ends can be checked. Past what a double holds, it is rounded.
+ */
+function exactly(v: number, places: number | null): string {
+  const whole = Math.floor(Math.log10(Math.max(1, Math.abs(v)))) + 1;
+  return places === null || whole + places > 15 ? shown(v) : typed(Number(v.toFixed(places)));
+}
+
+/**
+ * Values in a tight space: one is always written out, several only when they fit (otherwise null).
+ * They are the reader's own numbers, so they print as entered; a single long one is rounded to fit.
+ */
 function several(values: readonly number[], room: number): string | null {
-  const all = values.map(shown).join(", ");
-  return values.length === 1 || all.length <= room ? all : null;
+  const all = values.map(typed).join(", ");
+  if (all.length <= room) return all;
+  return values.length === 1 ? shown(values[0]) : null;
 }
 
 /** "4", "4 and 5", "4, 5 and 7", and past six values "… and 3 more". */
 function inWords(values: readonly number[]): string {
-  const head = values.slice(0, 6).map(shown);
+  const head = values.slice(0, 6).map(typed);
   if (values.length > 6) return `${head.join(", ")} and ${values.length - 6} more`;
   return head.length > 1 ? `${head.slice(0, -1).join(", ")} and ${head[head.length - 1]}` : head[0];
 }
@@ -93,6 +118,11 @@ export default function MeanMedianModeCalculator({ look }: { look: CardLook }) {
     range: s ? shown(s.max - s.min) : "—",
   };
 
+  // A range has the decimals of the numbers, a median one more (a half) and a quartile two more (a quarter).
+  const places = decimalsOf(values);
+  const half = places === null ? null : places + 1;
+  const quarter = places === null ? null : places + 2;
+
   let steps: string[] = [];
   let note: string | null = bad === null ? null : badEntry(bad);
   let footer = "";
@@ -104,20 +134,20 @@ export default function MeanMedianModeCalculator({ look }: { look: CardLook }) {
     marks = [s.mean];
   } else if (s && show === "median") {
     const { sorted, n } = s;
-    const inOrder = sorted.map(shown).join(", ");
+    const inOrder = sorted.map(typed).join(", ");
     if (n > 1 && inOrder.length <= MAX_SORTED) steps.push(`sorted: ${inOrder}`);
     steps.push(
       n === 1
-        ? `median = ${shown(s.median)}`
+        ? `median = ${typed(s.median)}`
         : n % 2
-          ? `median = value ${(n + 1) / 2} of ${n} in sorted order = ${shown(s.median)}`
-          : `median = (${shown(sorted[n / 2 - 1])} + ${shown(sorted[n / 2])}) / 2 = ${shown(s.median)}`,
+          ? `median = value ${(n + 1) / 2} of ${n} in sorted order = ${typed(s.median)}`
+          : `median = (${typed(sorted[n / 2 - 1])} + ${typed(sorted[n / 2])}) / 2 = ${exactly(s.median, half)}`,
     );
     footer = `median = ${shown(s.median)}`;
     marks = [s.median];
-    if (n >= MIN_FOR_QUARTILES && s.q3 > s.q1) {
-      band = [s.q1, s.q3];
-      note = `The middle half of the values runs from ${shown(s.q1)} to ${shown(s.q3)} (quartiles as in Excel's QUARTILE.INC), an interquartile range of ${shown(s.q3 - s.q1)}.`;
+    if (n >= MIN_FOR_QUARTILES) {
+      if (s.q3 > s.q1) band = [s.q1, s.q3];
+      note = `Quartiles, as in Excel's QUARTILE.INC: Q1 = ${exactly(s.q1, quarter)} and Q3 = ${exactly(s.q3, quarter)}, an interquartile range of ${exactly(s.q3 - s.q1, quarter)}.`;
     }
   } else if (s && show === "mode") {
     const { values: most, count } = s.mode;
@@ -131,7 +161,7 @@ export default function MeanMedianModeCalculator({ look }: { look: CardLook }) {
       marks = most.slice(0, 12);
     }
   } else if (s) {
-    steps = [`range = ${shown(s.max)} − ${s.min < 0 ? `(${shown(s.min)})` : shown(s.min)} = ${shown(s.max - s.min)}`];
+    steps = [`range = ${typed(s.max)} − ${s.min < 0 ? `(${typed(s.min)})` : typed(s.min)} = ${exactly(s.max - s.min, places)}`];
     footer = `range = ${shown(s.max - s.min)}`;
     band = [s.min, s.max];
   }

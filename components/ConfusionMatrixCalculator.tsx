@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import ToolCard, { type CardLook } from "@/components/ToolCard";
 import { NumberCell, ToolActions, replaceUrlSearch, useUrlSearch } from "@/components/ToolControls";
 import {
   EXAMPLE_COUNTS,
   METRICS,
+  chanceAgreementOf,
+  recallOf,
+  specificityOf,
   total,
   type ConfusionCounts,
   type MetricKey,
@@ -42,6 +45,24 @@ function working(key: MetricKey, c: ConfusionCounts): string | null {
       return `${fp} / (${fp} + ${tp})`;
     case "prevalence":
       return `(${tp} + ${fn}) / ${total(c)}`;
+    case "mcc":
+      return `(${tp}·${tn} − ${fp}·${fn}) / √(${tp + fp}·${tp + fn}·${tn + fp}·${tn + fn})`;
+    case "kappa": {
+      const chance = chanceAgreementOf(c);
+      if (chance === null) return null;
+      // Chance is close to 1 when one class is rare, so three decimals would not reproduce the result.
+      const exact = (v: number) => String(Number(v.toFixed(6)));
+      return `(${exact((tp + tn) / total(c))} − ${exact(chance)}) / (1 − ${exact(chance)})`;
+    }
+    case "balancedAccuracy":
+    case "youden": {
+      const recall = recallOf(c);
+      const specificity = specificityOf(c);
+      if (recall === null || specificity === null) return null;
+      return key === "youden"
+        ? `${show(recall)} + ${show(specificity)} − 1`
+        : `(${show(recall)} + ${show(specificity)}) / 2`;
+    }
     default:
       return null;
   }
@@ -53,7 +74,21 @@ function parseCount(raw: string | null): number | null {
   return Number.isInteger(n) && n >= 0 && n <= 1e9 ? n : null;
 }
 
-const show = (v: number | null) => (v === null ? "—" : v.toFixed(3));
+/** Three decimals. A value that rounds to zero prints without a minus sign. */
+function show(v: number | null): string {
+  if (v === null) return "—";
+  const text = v.toFixed(3);
+  return text === "-0.000" ? "0.000" : text;
+}
+
+/** "Only 5% of cases are positive": the rare class and its share, never rounded to 0%. */
+function rareClass(prevalence: number): string {
+  const positive = prevalence <= 0.5;
+  const share = (positive ? prevalence : 1 - prevalence) * 100;
+  const name = positive ? "positive" : "negative";
+  if (share < 0.1) return `Under 0.1% of cases are ${name}`;
+  return `Only ${share.toFixed(share < 1 ? 1 : 0)}% of cases are ${name}`;
+}
 
 const asRaw = (c: ConfusionCounts): Record<Cell, string> => ({
   tp: String(c.tp),
@@ -153,8 +188,7 @@ export default function ConfusionMatrixCalculator({ look }: { look: CardLook }) 
 
         {flattered ? (
           <p className="mt-3 text-sm text-[var(--muted)]">
-            Only {(prevalence! * 100).toFixed(0)}% of cases are positive, so accuracy flatters this model. MCC is{" "}
-            {mcc!.toFixed(2)}.
+            {rareClass(prevalence!)}, so accuracy flatters this model. MCC is {mcc!.toFixed(2)}.
           </p>
         ) : null}
 
@@ -165,23 +199,30 @@ export default function ConfusionMatrixCalculator({ look }: { look: CardLook }) 
           <tbody>
             {METRICS.map((m) => {
               const w = working(m.key, c);
+              const worked = `${m.formula}${w ? ` = ${w}` : ""}`;
               return (
-                <tr key={m.key} className="border-t border-[var(--rule)] align-baseline">
-                  <th scope="row" className="py-2 pr-3 text-left font-normal">
-                    {m.card ? (
-                      <Link href={`/questions/${m.card}`} className="underline decoration-[var(--rule)] underline-offset-2 hover:decoration-current">
-                        {m.name}
-                      </Link>
-                    ) : (
-                      m.name
-                    )}
-                  </th>
-                  <td className="py-2 pr-3 text-right font-semibold tabular-nums">{show(m.compute(c))}</td>
-                  <td className="hidden py-2 font-mono text-xs text-[var(--muted)] sm:table-cell">
-                    {m.formula}
-                    {w ? ` = ${w}` : ""}
-                  </td>
-                </tr>
+                <Fragment key={m.key}>
+                  <tr className="border-t border-[var(--rule)] align-baseline">
+                    <th scope="row" className="pt-2 pb-1 pr-3 text-left font-normal sm:pb-2">
+                      {m.card ? (
+                        <Link href={`/questions/${m.card}`} className="underline decoration-[var(--rule)] underline-offset-2 hover:decoration-current">
+                          {m.name}
+                        </Link>
+                      ) : (
+                        m.name
+                      )}
+                    </th>
+                    <td className="pt-2 pb-1 text-right font-semibold tabular-nums sm:pb-2 sm:pr-3">{show(m.compute(c))}</td>
+                    <td className="hidden py-2 font-mono text-xs text-[var(--muted)] sm:table-cell">{worked}</td>
+                  </tr>
+                  {/* A phone has no room for a third column, so the working takes a row of its own. */}
+                  <tr className="sm:hidden">
+                    <td colSpan={2} className="pb-2 font-mono text-xs text-[var(--muted)]">
+                      {m.formula}
+                      {w ? <span className="block">= {w}</span> : null}
+                    </td>
+                  </tr>
+                </Fragment>
               );
             })}
           </tbody>

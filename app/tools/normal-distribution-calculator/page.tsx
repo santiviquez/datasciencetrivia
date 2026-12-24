@@ -21,7 +21,7 @@ const FAQ: Faq[] = [
   },
   {
     q: "Which results match normalcdf and invNorm on a TI-84?",
-    a: "normalcdf(lower, upper, μ, σ) is the Between row. Leave From empty where a TI-84 needs −1E99, and To empty where it needs 1E99. invNorm(area, μ, σ) is the To value after typing the area into Probability with Below chosen.",
+    a: "normalcdf(lower, upper, μ, σ) is the Between row. Where a TI-84 needs −1E99, leave From empty and read the Below row; where it needs 1E99, leave To empty and read the Above row. invNorm(area, μ, σ) is the To value after typing the area into Probability with Below chosen.",
   },
 ];
 

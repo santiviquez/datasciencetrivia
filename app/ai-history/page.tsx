@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Author from "@/components/Author";
-import { CONTENT_UPDATED, SITE, absoluteUrl, described } from "@/lib/site";
+import { SITE, absoluteUrl, described } from "@/lib/site";
 import { SCHEMA_ID } from "@/lib/schema";
 import { CATEGORIES, pageTitle } from "@/lib/questions";
-import { TIMELINE_SPAN, getTimeline } from "@/lib/timeline";
+import { TIMELINE_SPAN, TIMELINE_UPDATED, getTimeline } from "@/lib/timeline";
 
 const PATH = "/ai-history";
 const TITLE = `History of Artificial Intelligence: A Timeline from ${TIMELINE_SPAN.from} to ${TIMELINE_SPAN.to}`;
@@ -35,7 +35,7 @@ export default function AiHistoryPage() {
     headline: TITLE,
     description: DESCRIPTION,
     url: absoluteUrl(PATH),
-    dateModified: CONTENT_UPDATED,
+    dateModified: TIMELINE_UPDATED,
     author: { "@type": "Person", "@id": SCHEMA_ID.person, name: SITE.author.name },
     isPartOf: { "@type": "WebSite", "@id": SCHEMA_ID.website },
     about: { "@type": "Thing", name: "History of artificial intelligence" },

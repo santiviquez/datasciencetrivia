@@ -160,7 +160,7 @@ export const TOOLS: Tool[] = [
   },
 ];
 
-export const TOOLS_UPDATED = "2026-11-30";
+export const TOOLS_UPDATED = "2026-12-24";
 
 export function getTool(slug: string): Tool {
   const tool = TOOLS.find((t) => t.slug === slug);

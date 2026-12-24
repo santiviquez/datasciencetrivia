@@ -21,7 +21,7 @@ const FAQ: Faq[] = [
   },
   {
     q: "Is this the same as LinReg on a TI-84 or SLOPE in Excel?",
-    a: "Yes. LinReg(ax+b) on a TI-84 returns the same slope a, intercept b, r and r², and Excel's SLOPE, INTERCEPT and RSQ give the same numbers.",
+    a: "Yes. LinReg(ax+b) on a TI-84 returns the same slope a and intercept b, and the same r and r² once DiagnosticOn is set. Excel's SLOPE, INTERCEPT and RSQ give the same numbers.",
   },
 ];
 

@@ -3,6 +3,7 @@ import { SITE, CONTENT_UPDATED, ABOUT_UPDATED, HOME_UPDATED, HUBS_UPDATED, lates
 import { CATEGORIES, CATEGORY_KEYS, deckUpdated, getAllQuestions, isIndexable } from "./questions";
 import { QUIZ_SLUGS, quizUpdated } from "./quiz";
 import { TOOLS, TOOLS_UPDATED } from "./tools";
+import { TIMELINE_UPDATED } from "./timeline";
 
 /**
  * Every page that is not a question card: the homepage, the calculators, the
@@ -10,7 +11,6 @@ import { TOOLS, TOOLS_UPDATED } from "./tools";
  * cards; /sitemap-pages.xml lists these alone.
  */
 export function pageEntries(): MetadataRoute.Sitemap {
-  const lastModified = new Date(CONTENT_UPDATED);
   // Pages that list cards changed when their cards last did; the homepage
   // also lists the calculators. A stale date tells a crawler not to come back.
   const deck = deckUpdated();
@@ -25,7 +25,7 @@ export function pageEntries(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.5,
     },
-    { url: `${SITE.url}/ai-history`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE.url}/ai-history`, lastModified: new Date(TIMELINE_UPDATED), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/quiz`, lastModified: new Date(quizUpdated()), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/tools`, lastModified: new Date(TOOLS_UPDATED), changeFrequency: "monthly", priority: 0.8 },
     ...TOOLS.map((t) => ({

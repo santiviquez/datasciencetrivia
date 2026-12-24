@@ -68,12 +68,15 @@ export default function StandardDeviationCalculator({ look }: { look: CardLook }
       `variance = ${shown(ss)} / ${kind === "sample" ? `(${n} − 1)` : n} = ${shown(v)}`,
       `${symbol} = √${shown(v)} = ${shown(chosen)}`,
     ];
-    const within = values.filter((x) => Math.abs(x - mean) <= chosen).length;
+    // A value on the edge of the band counts as inside; the margin keeps rounding from pushing it out.
+    const within = values.filter((x) => Math.abs(x - mean) <= chosen * (1 + 1e-9)).length;
     note =
       chosen === 0
         ? "Every value is the same, so there is no spread."
         : `${within.toLocaleString("en-US")} of ${n.toLocaleString("en-US")} values ${within === 1 ? "is" : "are"} within one standard deviation of the mean, ` +
-          `${shown(mean - chosen)} to ${shown(mean + chosen)}. Standard error of the mean: ${shown(chosen / Math.sqrt(n))}.`;
+          `${shown(mean - chosen)} to ${shown(mean + chosen)}.` +
+          // A whole population has no sampling error to report.
+          (kind === "sample" ? ` Standard error of the mean: ${shown(chosen / Math.sqrt(n))}.` : "");
   }
 
   return (
