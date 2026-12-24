@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import MassBars from "@/components/MassBars";
 import ToolCard, { type CardLook } from "@/components/ToolCard";
 import { NumberCell, ResultChoice, ToolActions, replaceUrlSearch, useUrlSearch } from "@/components/ToolControls";
+import { shown } from "@/lib/number-list";
 import { binomialLower, binomialPmf, binomialUpper, logGamma } from "@/lib/stats";
 
 /** Which probability is worked through: fewer than, at most, exactly, at least or more than x successes. */
@@ -49,6 +50,8 @@ const minus = (s: string) => s.replace(/-/g, "−");
 const whole = (v: number) => v.toLocaleString("en-US");
 /** At most four decimals, no trailing zeros. */
 const tidy = (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 4 });
+/** A mean, variance or standard deviation: below 1 it keeps its leading digits, so a small one is not printed as 0. */
+const moment = (v: number) => (v === 0 || v >= 1 ? tidy(v) : shown(v));
 
 /**
  * Four decimals, or four significant digits once that would round to zero.
@@ -121,6 +124,9 @@ export default function BinomialCalculator({ look }: { look: CardLook }) {
   const rawN = parse(state.n);
   const n = validN(rawN) ? rawN : null;
   const p = parseP(state.p);
+  // Anything above 1 was taken as a percentage. The page says so, in case 1.5 was a slip for 0.15.
+  const rawP = parse(state.p);
+  const percentRead = p !== null && rawP !== null && rawP > 1 ? `${rawP} is read as ${rawP}%, so p = ${p}. ` : "";
   const rawX = parse(state.x);
   const validX = rawX !== null && Number.isInteger(rawX) && rawX >= 0 && (n === null || rawX <= n);
   const x = validX && n !== null && p !== null ? rawX : null;
@@ -163,7 +169,8 @@ export default function BinomialCalculator({ look }: { look: CardLook }) {
     const result = equals(text[show]);
     if (show === "eq") {
       const c = choose(n, x);
-      const q = Number((1 - p).toPrecision(12));
+      // 1 − p is only good to about 16 decimals, so anything past the 15th is rounding error, not q.
+      const q = Number((1 - p).toFixed(15));
       steps = [`C(${n}, ${x}) = ${n}! / (${x}! × ${n - x}!) = ${c}`, `${left} = ${c} × ${p}^${x} × ${q}^${n - x} ${result}`];
       shade = [x, x];
     } else if (show === "le" || show === "lt") {
@@ -257,7 +264,7 @@ export default function BinomialCalculator({ look }: { look: CardLook }) {
         ) : null}
         {mean !== null && variance !== null ? (
           <p className="mt-2 text-sm">
-            Mean {tidy(mean)} (n × p), variance {tidy(variance)}, standard deviation {tidy(Math.sqrt(variance))}.
+            {percentRead}Mean {moment(mean)} (n × p), variance {moment(variance)}, standard deviation {moment(Math.sqrt(variance))}.
           </p>
         ) : null}
       </section>

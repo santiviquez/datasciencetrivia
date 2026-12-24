@@ -25,6 +25,11 @@ export function shown(v: number): string {
   return text.replace(/-/g, "−");
 }
 
+/** A number the reader entered, in full: a rounded input makes the working printed around it false. */
+export function typed(v: number): string {
+  return String(v).replace(/-/g, "−");
+}
+
 /** The list a shared link carries (?data=2,4,4,4,5,5,7,9), as the text of the input. Null when the link has none. */
 export function listFromSearch(params: URLSearchParams): string | null {
   const data = params.get("data");

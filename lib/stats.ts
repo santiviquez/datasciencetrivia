@@ -207,15 +207,19 @@ export function upperQuantile(dist: Distribution, p: number, df: Df = []): numbe
   const symmetric = dist === "z" || dist === "t";
   if (symmetric && p === 0.5) return 0;
   if (symmetric && p > 0.5) return -upperQuantile(dist, 1 - p, df);
+  // Whether x is still short of the quantile. Past the median the lower tail is the small one and
+  // carries the digits (the upper tail there is 1 minus it), so the search reads whichever is small.
+  const short = (x: number) => (p > 0.5 ? lowerTail(dist, x, df) < 1 - p : upperTail(dist, x, df) > p);
   let lo = 0;
   let hi = 1;
-  while (upperTail(dist, hi, df) > p && hi < 1e12) {
+  while (short(hi) && hi < 1e12) {
     lo = hi;
     hi *= 2;
   }
-  for (let i = 0; i < 200 && hi - lo > 1e-13 * Math.max(1, hi); i++) {
+  // The width is judged against the value itself, so a quantile far below 1 keeps its digits.
+  for (let i = 0; i < 1100 && hi - lo > 1e-13 * hi; i++) {
     const mid = (lo + hi) / 2;
-    if (upperTail(dist, mid, df) > p) lo = mid;
+    if (short(mid)) lo = mid;
     else hi = mid;
   }
   return (lo + hi) / 2;
@@ -302,7 +306,9 @@ export function spread(values: readonly number[]): Spread {
   const n = values.length;
   let sum = 0;
   for (const v of values) sum += v;
-  const mean = sum / n;
+  // Typed decimals are not exact in binary: 0.1 + 0.1 + 0.1 over 3 lands a hair off 0.1, and the
+  // list would seem to vary. When every value is the same, the mean is that value.
+  const mean = n > 0 && values.every((v) => v === values[0]) ? values[0] : sum / n;
   let ss = 0;
   for (const v of values) ss += (v - mean) ** 2;
   return { n, sum, mean, ss };

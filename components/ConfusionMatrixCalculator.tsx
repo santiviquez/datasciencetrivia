@@ -50,7 +50,9 @@ function working(key: MetricKey, c: ConfusionCounts): string | null {
     case "kappa": {
       const chance = chanceAgreementOf(c);
       if (chance === null) return null;
-      return `(${show((tp + tn) / total(c))} − ${show(chance)}) / (1 − ${show(chance)})`;
+      // Chance is close to 1 when one class is rare, so three decimals would not reproduce the result.
+      const exact = (v: number) => String(Number(v.toFixed(6)));
+      return `(${exact((tp + tn) / total(c))} − ${exact(chance)}) / (1 − ${exact(chance)})`;
     }
     case "balancedAccuracy":
     case "youden": {
@@ -200,23 +202,26 @@ export default function ConfusionMatrixCalculator({ look }: { look: CardLook }) 
               const worked = `${m.formula}${w ? ` = ${w}` : ""}`;
               return (
                 <Fragment key={m.key}>
-                <tr className="border-t border-[var(--rule)] align-baseline">
-                  <th scope="row" className="pt-2 pb-1 pr-3 text-left font-normal sm:pb-2">
-                    {m.card ? (
-                      <Link href={`/questions/${m.card}`} className="underline decoration-[var(--rule)] underline-offset-2 hover:decoration-current">
-                        {m.name}
-                      </Link>
-                    ) : (
-                      m.name
-                    )}
-                  </th>
-                  <td className="pt-2 pb-1 text-right font-semibold tabular-nums sm:pb-2 sm:pr-3">{show(m.compute(c))}</td>
-                  <td className="hidden py-2 font-mono text-xs text-[var(--muted)] sm:table-cell">{worked}</td>
-                </tr>
-                {/* A phone has no room for a third column, so the working takes a row of its own. */}
-                <tr className="sm:hidden">
-                  <td colSpan={2} className="pb-2 font-mono text-xs text-[var(--muted)]">{worked}</td>
-                </tr>
+                  <tr className="border-t border-[var(--rule)] align-baseline">
+                    <th scope="row" className="pt-2 pb-1 pr-3 text-left font-normal sm:pb-2">
+                      {m.card ? (
+                        <Link href={`/questions/${m.card}`} className="underline decoration-[var(--rule)] underline-offset-2 hover:decoration-current">
+                          {m.name}
+                        </Link>
+                      ) : (
+                        m.name
+                      )}
+                    </th>
+                    <td className="pt-2 pb-1 text-right font-semibold tabular-nums sm:pb-2 sm:pr-3">{show(m.compute(c))}</td>
+                    <td className="hidden py-2 font-mono text-xs text-[var(--muted)] sm:table-cell">{worked}</td>
+                  </tr>
+                  {/* A phone has no room for a third column, so the working takes a row of its own. */}
+                  <tr className="sm:hidden">
+                    <td colSpan={2} className="pb-2 font-mono text-xs text-[var(--muted)]">
+                      {m.formula}
+                      {w ? <span className="block">= {w}</span> : null}
+                    </td>
+                  </tr>
                 </Fragment>
               );
             })}
