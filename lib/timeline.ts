@@ -108,7 +108,7 @@ const ENTRIES: TimelineEntry[] = [
   {
     year: 1998,
     title: "MNIST",
-    text: "Yann LeCun, Corinna Cortes and Christopher Burges release MNIST, 70,000 images of handwritten digits that became the field's first benchmark.",
+    text: "Yann LeCun, Corinna Cortes and Christopher Burges release MNIST, 70,000 images of handwritten digits that became the best-known benchmark in machine learning.",
     cards: ["history-110"],
   },
   {
@@ -193,6 +193,9 @@ export function getTimeline(): TimelineEvent[] {
     }),
   }));
 }
+
+/** The day the entries above last changed: the date /ai-history gives search engines and feed readers. */
+export const TIMELINE_UPDATED = "2026-12-24";
 
 /** First and last year on the timeline, for titles and descriptions. */
 export const TIMELINE_SPAN = {
