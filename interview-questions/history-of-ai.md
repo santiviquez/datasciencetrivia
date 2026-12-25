@@ -56,7 +56,7 @@ From Turing's test in 1950 and the first neural network machine a year later, th
 
 ### When was the nearest neighbor algorithm first described?
 
-1951: Evelyn Fix and Joseph Hodges introduced nearest neighbor classification in a US Air Force report. The often-quoted 1967 is Thomas Cover and Peter Hart's paper proving that 1-NN's error is at most twice the Bayes error.
+1951: Evelyn Fix and Joseph Hodges introduced nearest neighbor classification in a US Air Force report. The often-quoted 1967 is Thomas Cover and Peter Hart's paper proving that, with enough data, 1-NN's error is at most twice the Bayes error.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-nearest-neighbor-algorithm-was-created)
 
@@ -144,7 +144,7 @@ MNIST dataset.
 
 ### When was Torch released?
 
-2002, when Ronan Collobert, Samy Bengio and Johnny Mariéthoz at IDIAP described the C++ library. The better-known Lua-based Torch7 followed in 2011.
+2001, when Ronan Collobert, Samy Bengio and Johnny Mariéthoz at IDIAP released the C++ library. The often-quoted 2002 is the date of their report on it, and the better-known Lua-based Torch7 followed in 2011.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/when-was-torch-released)
 

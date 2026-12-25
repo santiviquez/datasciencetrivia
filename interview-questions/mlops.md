@@ -72,7 +72,7 @@ A system that computes, stores and serves machine learning features from one def
 
 ### What is training-serving skew?
 
-A mismatch between how features are computed for training and how they are computed when the model serves predictions, so the live model sees inputs that differ from what it learned from. It is a pipeline bug, not a change in the world.
+A mismatch between how features are computed for training and how they are computed when the model serves predictions, so the live model sees inputs that differ from what it learned from. In this narrow sense it is a pipeline bug, not a change in the world.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-training-serving-skew)
 

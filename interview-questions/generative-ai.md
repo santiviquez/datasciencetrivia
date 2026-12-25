@@ -28,7 +28,7 @@ Self-attention lets every token weigh every other token in one parallel step, in
 
 ### How does BERT differ from a GPT-style model?
 
-BERT is an encoder: bidirectional, trained by masking tokens, so every position sees both sides, which suits classification and embeddings but cannot generate. GPT is a causal decoder trained to predict the next token, which is what enables generation.
+BERT is an encoder: bidirectional, trained by masking tokens, so every position sees both sides, which suits classification and embeddings, not generation. GPT is a causal decoder trained to predict the next token, which is what enables generation.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/how-does-bert-differ-from-a-gpt-style-model)
 
