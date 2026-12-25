@@ -42,7 +42,7 @@ All 26 multiple-choice questions of the Generative AI and LLM Quiz from [Data Sc
 <details>
 <summary>Answer</summary>
 
-**C. BERT is a bidirectional encoder; GPT is a left-to-right decoder**. BERT is an encoder: bidirectional, trained by masking tokens, so every position sees both sides, which suits classification and embeddings but cannot generate. GPT is a causal decoder trained to predict the next token, which is what enables generation. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-bert-differ-from-a-gpt-style-model)
+**C. BERT is a bidirectional encoder; GPT is a left-to-right decoder**. BERT is an encoder: bidirectional, trained by masking tokens, so every position sees both sides, which suits classification and embeddings, not generation. GPT is a causal decoder trained to predict the next token, which is what enables generation. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-bert-differ-from-a-gpt-style-model)
 
 </details>
 

@@ -62,7 +62,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**C. BERT is a bidirectional encoder; GPT is a left-to-right decoder**. BERT is an encoder: bidirectional, trained by masking tokens, so every position sees both sides, which suits classification and embeddings but cannot generate. GPT is a causal decoder trained to predict the next token, which is what enables generation. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-bert-differ-from-a-gpt-style-model)
+**C. BERT is a bidirectional encoder; GPT is a left-to-right decoder**. BERT is an encoder: bidirectional, trained by masking tokens, so every position sees both sides, which suits classification and embeddings, not generation. GPT is a causal decoder trained to predict the next token, which is what enables generation. [Longer answer →](https://www.datasciencetrivia.com/questions/how-does-bert-differ-from-a-gpt-style-model)
 
 </details>
 
@@ -1170,7 +1170,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**D. 1951, in a report by Fix and Hodges**. 1951: Evelyn Fix and Joseph Hodges introduced nearest neighbor classification in a US Air Force report. The often-quoted 1967 is Thomas Cover and Peter Hart's paper proving that 1-NN's error is at most twice the Bayes error. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-nearest-neighbor-algorithm-was-created)
+**D. 1951, in a report by Fix and Hodges**. 1951: Evelyn Fix and Joseph Hodges introduced nearest neighbor classification in a US Air Force report. The often-quoted 1967 is Thomas Cover and Peter Hart's paper proving that, with enough data, 1-NN's error is at most twice the Bayes error. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-the-nearest-neighbor-algorithm-was-created)
 
 </details>
 
@@ -1347,14 +1347,14 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 ### 94. When was Torch released?
 
 - A. 2007
-- B. 2002
+- B. 2001
 - C. 2015
 - D. 1997
 
 <details>
 <summary>Answer</summary>
 
-**B. 2002**, when Ronan Collobert, Samy Bengio and Johnny Mariéthoz at IDIAP described the C++ library. The better-known Lua-based Torch7 followed in 2011. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-torch-released)
+**B. 2001**, when Ronan Collobert, Samy Bengio and Johnny Mariéthoz at IDIAP released the C++ library. The often-quoted 2002 is the date of their report on it, and the better-known Lua-based Torch7 followed in 2011. [Longer answer →](https://www.datasciencetrivia.com/questions/when-was-torch-released)
 
 </details>
 

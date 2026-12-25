@@ -20,7 +20,7 @@ const ENTRIES: TimelineEntry[] = [
   {
     year: 1763,
     title: "Bayes' theorem is published, after Bayes",
-    text: "Richard Price publishes Thomas Bayes' essay on inverse probability two years after Bayes' death. The idea of updating a belief with evidence sits under every probabilistic model that followed.",
+    text: "Richard Price has Thomas Bayes' essay on inverse probability read to the Royal Society two years after Bayes' death. The idea of updating a belief with evidence sits under every probabilistic model that followed.",
     cards: ["history-136"],
   },
   {
@@ -112,7 +112,7 @@ const ENTRIES: TimelineEntry[] = [
     cards: ["history-110"],
   },
   {
-    year: 2002,
+    year: 2001,
     title: "Torch is released",
     text: "The Torch machine learning library is released. Its design later carried over to PyTorch.",
     cards: ["history-121"],
@@ -195,7 +195,7 @@ export function getTimeline(): TimelineEvent[] {
 }
 
 /** The day the entries above last changed: the date /ai-history gives search engines and feed readers. */
-export const TIMELINE_UPDATED = "2026-12-24";
+export const TIMELINE_UPDATED = "2026-12-25";
 
 /** First and last year on the timeline, for titles and descriptions. */
 export const TIMELINE_SPAN = {
