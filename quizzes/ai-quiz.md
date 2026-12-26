@@ -960,7 +960,7 @@ All 109 multiple-choice questions of the AI Quiz from [Data Science Trivia](http
 <details>
 <summary>Answer</summary>
 
-**B. Decoding that keeps the k best partial sequences at each step**. A decoding method that keeps the k most probable partial sequences, the beam, at each step instead of only the single best next token. It finds higher-probability outputs than greedy decoding, which can commit early to a token that leads nowhere, at roughly k times the cost. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-beam-search)
+**B. Decoding that keeps the k best partial sequences at each step**. A decoding method that keeps the k most probable partial sequences, the beam, at each step instead of only the single best next token. It usually finds higher-probability outputs than greedy decoding, which can commit early to a token that leads nowhere, at roughly k times the cost. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-beam-search)
 
 </details>
 

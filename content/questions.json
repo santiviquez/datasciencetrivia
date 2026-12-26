@@ -2955,11 +2955,11 @@
     "title": "What are some popular deep learning frameworks?",
     "answer": "PyTorch, TensorFlow and JAX. Keras is a popular high-level API that runs on top of them; older frameworks include Caffe and Theano.",
     "explanation": [
-      "Three widely used deep learning frameworks are PyTorch, TensorFlow and JAX. Keras is often named too, though it is a high-level API that runs on top of a backend engine. A framework provides GPU and TPU tensors, automatic differentiation, and building blocks such as layers, losses and optimizers.",
+      "Three widely used deep learning frameworks are PyTorch, TensorFlow and JAX. Keras is often named too, though it is a high-level API that runs on top of a backend engine. A framework provides tensors that run on GPUs and other accelerators, automatic differentiation, and building blocks such as layers, losses and optimizers, which for JAX come from companion libraries such as Flax and Optax.",
       "PyTorch, created at Facebook (now Meta) and run by the PyTorch Foundation since 2022, is the most common choice in research. Google released TensorFlow in 2015, and it is known for production tools such as TensorFlow Lite (now LiteRT). JAX, also from Google, offers NumPy-style code with transformations such as grad, jit and vmap. Keras 3 runs on any of the three. Caffe and Theano mattered early on but are rarely used now.",
       "A common follow-up is static versus dynamic graphs. TensorFlow 1.x had you define a graph and then run it in a session; PyTorch builds the graph as the code runs, which makes debugging easy. TensorFlow 2.0 made eager execution the default and PyTorch 2.0 added torch.compile, so the gap has narrowed."
     ],
-    "updated": "2026-12-10",
+    "updated": "2026-12-26",
     "slug": "name-three-different-deep-learning-frameworks"
   },
   {
@@ -3022,10 +3022,10 @@
     "answer": "The set of training examples processed together in one forward and one backward pass, producing one weight update. The number of examples in it is the batch size.",
     "explanation": [
       "A batch is the group of training examples a network processes together in one forward and one backward pass, producing a single weight update. The number of examples in it is the batch size, a hyperparameter often confused with the batch itself.",
-      "Example: 32 RGB images of 224 × 224 pixels form a tensor of shape [32, 3, 224, 224]. The network makes 32 predictions at once, the loss is averaged over them, and backpropagation returns one gradient for that average. With 1,200 training images and a batch size of 32, an epoch has 37 full batches and a final batch of 16, so 38 updates, unless the partial batch is dropped (drop_last=True in PyTorch).",
+      "Example: 32 RGB images of 224 × 224 pixels form a tensor of shape [32, 3, 224, 224] in PyTorch, or [32, 224, 224, 3] in Keras, which puts channels last by default. The network makes 32 predictions at once, the loss is averaged over them, and backpropagation returns one gradient for that average. With 1,200 training images and a batch size of 32, an epoch has 37 full batches and a final batch of 16, so 38 updates, unless the partial batch is dropped (drop_last=True in PyTorch).",
       "Terminology trap: in batch gradient descent the batch is the whole dataset, while everyday usage means a mini-batch. Defaults differ: Keras's fit uses 32, PyTorch's DataLoader 1. Activation memory grows roughly linearly with batch size, which usually caps it on a GPU. At inference, batching requests raises throughput but adds latency."
     ],
-    "updated": "2026-10-14",
+    "updated": "2026-12-26",
     "slug": "what-is-a-batch"
   },
   {
@@ -3102,10 +3102,10 @@
     "answer": "Provides probabilities for each possible class in a multi-class classification model. The probabilities add up to exactly 1.",
     "explanation": [
       "The softmax function turns a vector of raw scores, called logits, into a probability distribution: each output lies between 0 and 1 and the outputs sum to exactly 1. It is the usual output layer of a multi-class classifier: softmax(z)ᵢ = e^(zᵢ) / Σⱼ e^(zⱼ).",
-      "Example: logits [2, 1, 0.1] exponentiate to about 7.39, 2.72 and 1.11, which sum to about 11.21, giving probabilities of about 0.66, 0.24 and 0.10. The exponential keeps every output positive and stretches the gaps, so the largest logit takes most of the probability, a smooth version of argmax. Adding the same constant to every logit changes nothing, so implementations subtract the maximum first to avoid overflow.",
+      "Example: logits [2, 1, 0.1] exponentiate to about 7.39, 2.72 and 1.11, which sum to about 11.21, giving probabilities of about 0.66, 0.24 and 0.10. The exponential keeps every output positive and stretches the gaps, so a logit with a clear lead takes most of the probability, a smooth version of argmax. Adding the same constant to every logit changes nothing, so implementations subtract the maximum first to avoid overflow.",
       "Softmax is usually paired with cross-entropy loss, and the gradient of the pair with respect to the logits is simply p − y, the predicted probabilities minus the one-hot label. Interviewers also ask when not to use it: for multi-label problems, use one sigmoid per class. With two classes, softmax reduces to the sigmoid of the logit difference."
     ],
-    "updated": "2026-12-10",
+    "updated": "2026-12-26",
     "slug": "explain-what-a-softmax-function-does"
   },
   {
@@ -3148,9 +3148,9 @@
     "explanation": [
       "Between 0 and 1. The sigmoid, or logistic, function σ(x) = 1 / (1 + e^(−x)) maps any real number into the open interval (0, 1), approaching 1 for large positive inputs and 0 for large negative ones without ever reaching either. That is why its output can be read as a probability in a binary classifier's output layer.",
       "Some values: σ(0) = 0.5, σ(2) ≈ 0.88, σ(−2) ≈ 0.12 and σ(5) ≈ 0.993. The curve is symmetric, σ(−x) = 1 − σ(x), and its inverse is the logit, log(p / (1 − p)). Its relative tanh(x) = 2σ(2x) − 1 has the same S-shape but maps to (−1, 1).",
-      "In practice the limits do arrive, through rounding: in 32-bit floats σ(x) evaluates to exactly 1.0 once x passes about 17, and a confident wrong prediction then puts log 0 into the binary cross-entropy. That is why frameworks offer losses that take the raw score, such as PyTorch's BCEWithLogitsLoss. In hidden layers, saturation shrinks gradients, so ReLU replaced sigmoid there."
+      "In practice the limits do arrive, through rounding: in 32-bit floats σ(x) evaluates to exactly 1.0 once x passes about 17, and a confident wrong prediction then puts log 0 into the binary cross-entropy (PyTorch's BCELoss clamps the log at −100 to keep the loss finite). That is why frameworks offer losses that take the raw score, such as PyTorch's BCEWithLogitsLoss. In hidden layers, saturation shrinks gradients, so ReLU replaced sigmoid there."
     ],
-    "updated": "2026-12-10",
+    "updated": "2026-12-26",
     "slug": "sigmoid-squishes-values-to-be-between"
   },
   {
@@ -3161,11 +3161,11 @@
     "answer": "A Gated Recurrent Unit: a recurrent neural network cell with two gates, reset and update, and no separate cell state. It is a simpler alternative to the LSTM, with about 25% fewer parameters, and it usually performs about as well.",
     "explanation": [
       "GRU stands for Gated Recurrent Unit, a recurrent neural network cell that uses gates to decide how much of its past state to keep at each time step. Kyunghyun Cho and colleagues proposed it in a 2014 EMNLP paper on encoder-decoder models for machine translation, as a simpler alternative to the LSTM.",
-      "It has two gates, each a sigmoid layer with outputs between 0 and 1. The reset gate rₜ controls how much of the previous state feeds the candidate state, h̃ₜ = tanh(W xₜ + U (rₜ ⊙ hₜ₋₁)); near 0, the candidate depends almost only on the current input. The update gate zₜ blends old and new, hₜ = (1 − zₜ) ⊙ hₜ₋₁ + zₜ ⊙ h̃ₜ, doing the job of the LSTM's forget and input gates at once. Watch the convention: Cho and colleagues' paper multiplies the old state by z, many later sources by 1 − z.",
-      "Compared with an LSTM, a GRU merges the cell state and hidden state into one, so it needs no output gate: an LSTM's output gate chooses how much of its separate cell to expose, while a GRU exposes its whole state. With three weight blocks instead of four, it has about 25% fewer parameters than an LSTM of the same size. A layer with 100 inputs and 256 units has 3 × (256 × (100 + 256) + 256) = 274,176 parameters against the LSTM's 365,568, counting one bias per block.",
+      "It has two gates, each a sigmoid layer with outputs between 0 and 1. The reset gate rₜ controls how much of the previous state feeds the candidate state, h̃ₜ = tanh(W xₜ + U (rₜ ⊙ hₜ₋₁)); near 0, the candidate depends almost only on the current input. The update gate zₜ blends old and new, hₜ = (1 − zₜ) ⊙ hₜ₋₁ + zₜ ⊙ h̃ₜ, doing the job of the LSTM's forget and input gates at once. Watch the convention: Cho and colleagues' paper and PyTorch multiply the old state by z instead, so there a z near 1 keeps the memory.",
+      "Compared with an LSTM, a GRU merges the cell state and hidden state into one, so it needs no output gate: an LSTM's output gate chooses how much of its separate cell to expose, while a GRU exposes its whole state. With three weight blocks instead of four, it has about 25% fewer parameters than an LSTM of the same size. A layer with 100 inputs and 256 units has 3 × (256 × (100 + 256) + 256) = 274,176 parameters against the LSTM's 365,568, counting one bias per block (PyTorch keeps two, adding 768).",
       "The update gate is how a GRU holds memory: if it keeps 99% of a state each step, 0.99¹⁰⁰ ≈ 0.37 of it survives 100 steps. Which to pick is the usual follow-up. A 2014 comparison by Chung, Gulcehre, Cho and Bengio found the two comparable, and neither has won outright since, so in practice you try both. A GRU trains a little faster and is often preferred when data or compute is limited; an LSTM's separate cell sometimes helps on very long sequences. Both ease the vanishing gradient problem of plain RNNs, and Transformers have replaced both for most language tasks."
     ],
-    "updated": "2026-11-08",
+    "updated": "2026-12-26",
     "slug": "what-is-gru"
   },
   {
@@ -3174,11 +3174,11 @@
     "question": "What if we set all the weights of a neural network to 0?",
     "answer": "The network can't learn useful features: every unit in a layer computes the same output and gets the same gradient, so the symmetry never breaks. With tanh or ReLU the weights don't move at all; with sigmoid they move in lockstep. Use small random weights instead.",
     "explanation": [
-      "The network cannot learn useful features. With all weights at zero, every unit in a layer computes the same output and gets the same gradient, so the units never diverge. Depending on the activation, weights either never move or move in lockstep, so each layer acts like one neuron.",
+      "The network cannot learn useful features. With all weights at zero and biases equal, every unit in a layer computes the same output and gets the same gradient, so the units never diverge. Depending on the activation, weights either never move or move in lockstep, so each layer acts like one neuron.",
       "Take h = tanh(W₁x + b₁) and ŷ = W₂h + b₂, all at 0. Every hidden unit outputs tanh(0) = 0, so W₂'s gradient, the output error times h, is 0. The error sent back to the hidden layer is scaled by W₂ = 0, so W₁ gets none. Only b₂ learns, and the model predicts a constant. ReLU fails the same way. With sigmoid, h = 0.5, so W₂ changes, but all hidden units get identical updates.",
       "The fix is small random weights, such as He or Xavier initialization; biases can start at zero. Zero can be deliberate: LoRA zeroes its B matrix so the adapter starts as a no-op, which works because its partner A is random."
     ],
-    "updated": "2026-10-14",
+    "updated": "2026-12-26",
     "proposedBy": "@Al_Grigor",
     "slug": "what-if-we-set-all-the-weights-of-a-neural-network-to-0"
   },
@@ -3190,9 +3190,9 @@
     "explanation": [
       "Without activation functions, a neural network of any depth can only represent a linear function of its input. An activation function applies a nonlinear function such as ReLU, tanh or sigmoid to each unit's weighted sum, and that nonlinearity lets stacked layers model curved decision boundaries and complex relationships.",
       "The collapse is one line of algebra: W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂), a single linear layer. Ten linear layers are still one. XOR shows what nonlinearity buys: no linear model outputs 0, 1, 1, 0 for the inputs (0,0), (0,1), (1,0), (1,1), but h₁ = ReLU(x₁ + x₂), h₂ = ReLU(x₁ + x₂ − 1) and y = h₁ − 2h₂ do exactly that.",
-      "Follow-ups: the universal approximation theorem says one hidden layer with any non-polynomial activation can approximate any continuous function on a bounded region, though it may need very many units. Regression output layers often use no activation. And a ReLU network is piecewise linear, not linear: each unit adds a bend."
+      "Follow-ups: the universal approximation theorem says one hidden layer with any continuous non-polynomial activation can approximate any continuous function on a closed, bounded region, though it may need very many units. Regression output layers often use no activation. And a ReLU network is piecewise linear, not linear: each unit adds a bend."
     ],
-    "updated": "2026-10-14",
+    "updated": "2026-12-26",
     "proposedBy": "@Al_Grigor",
     "slug": "why-do-we-need-activation-functions"
   },
@@ -3205,10 +3205,10 @@
     "explanation": [
       "Sigmoid has three problems as a hidden-layer activation: it saturates, causing vanishing gradients; its output is not zero-centered; and it is relatively expensive to compute.",
       "Saturation is the big one. For large positive or negative inputs the curve is flat, so its derivative is close to zero, and even at its peak the derivative is only 0.25. Backpropagation multiplies these derivatives layer after layer, so in a deep network the gradient reaching the early layers shrinks toward zero and those layers barely learn.",
-      "Because sigmoid outputs are always positive, the gradients for a neuron's weights all share the same sign, which pushes updates into an inefficient zig-zag. That is why ReLU and its variants replaced sigmoid in hidden layers, and tanh is preferred when a bounded output is needed. Sigmoid is still the right choice in the output layer for binary classification and inside the gates of LSTMs and GRUs.",
+      "Because sigmoid outputs are always positive, on any one example the gradients for the weights of a neuron fed by them all share the same sign, which pushes updates into an inefficient zig-zag; averaging over a mini-batch softens it. That is why ReLU and its variants replaced sigmoid in hidden layers, and tanh is preferred when a bounded output is needed. Sigmoid is still the right choice in the output layer for binary classification and inside the gates of LSTMs and GRUs.",
       "Tanh, tanh(x) = (eˣ − e⁻ˣ) / (eˣ + e⁻ˣ), squashes inputs into (−1, 1) instead of (0, 1). It is a rescaled sigmoid, tanh(x) = 2σ(2x) − 1, so its outputs are zero-centered, and its derivative, 1 − tanh²(x), peaks at 1, four times sigmoid's 0.25. That is why tanh trained better than sigmoid in hidden layers before ReLU. It still saturates: the derivative is about 0.07 at x = 2 and 0.0099 at x = 3. Tanh lives on inside LSTMs and GRUs, which squash candidate states to (−1, 1), and in the output layer of image generators such as DCGAN."
     ],
-    "updated": "2026-11-09",
+    "updated": "2026-12-26",
     "proposedBy": "@Al_Grigor",
     "slug": "what-are-the-problems-with-sigmoid-as-an-activation-function"
   },
@@ -3265,10 +3265,10 @@
     "answer": "False",
     "explanation": [
       "False. One-hot encoding turns each value of a categorical feature into its own binary column. It suits low-cardinality features, but a high-cardinality feature, such as product or user IDs, has thousands of distinct values, so it becomes thousands of mostly-zero columns.",
-      "Take a product_id column with 50,000 values, many seen only a few times. Feeding 50,000 one-hot columns into a 128-unit dense layer means 6.4 million weights, and those for a rare product are learned from a handful of rows, so they mostly fit noise. A product first seen at prediction time becomes an all-zero row. Trees suffer too, since each split isolates one product.",
+      "Take a product_id column with 50,000 values, many seen only a few times. Feeding 50,000 one-hot columns into a 128-unit dense layer means 6.4 million weights, and those for a rare product are learned from a handful of rows, so they mostly fit noise. A product first seen at prediction time has no column: scikit-learn's OneHotEncoder raises an error by default, and with handle_unknown=\"ignore\" encodes it as all zeros. Trees suffer too, since each split isolates one product.",
       "Better options: an embedding layer, a short learned dense vector per category (16 numbers per product is 800,000 weights), out-of-fold target encoding, hashing, or one catch-all category for rare values. An embedding is mathematically a one-hot vector times a weight matrix, computed as a lookup. Very wide one-hot features do work in sparse linear models trained on huge data, as in ad click prediction."
     ],
-    "updated": "2026-12-10",
+    "updated": "2026-12-26",
     "proposedBy": "@svpino",
     "slug": "one-hot-encoding-is-an-excellent-solution-to-transform-categorical-features-with-high"
   },
@@ -3294,11 +3294,11 @@
     "title": "Should you initialize neural network weights to zero?",
     "answer": "False: with zero weights every unit in a layer computes the same thing and receives the same gradient, so the symmetry never breaks and the layer behaves like a single neuron. Use small random values scaled to the layer's size: He (variance 2/fan_in) for ReLU, Xavier (variance 2/(fan_in + fan_out)) for tanh. Biases can start at zero.",
     "explanation": [
-      "False. With zero weights every unit in a hidden layer computes the same output and receives the same update, so the units stay identical and the layer acts like one neuron. Weights must differ, at a scale that keeps signals stable across layers.",
+      "False. With zero weights every unit in a hidden layer computes the same output and receives the same update, so the units stay identical and the layer acts like one neuron; with ReLU or tanh, and biases at zero too, the update is itself zero and the weights never move. Weights must differ, at a scale that keeps signals stable across layers.",
       "A unit with fan-in n sums n weighted inputs, so its variance grows with n · Var(w). He initialization uses variance 2/n for ReLU, the 2 offsetting the half of inputs that ReLU zeroes; for n = 512 the standard deviation is 0.0625. With a tiny 0.01 instead, each ReLU layer scales the signal by √(512 × 0.0001 / 2) = 0.16, leaving about 10⁻⁸ of it after 10 layers.",
       "Xavier, or Glorot, initialization uses variance 2/(fan_in + fan_out), for tanh and sigmoid. Zero is fine where there is no symmetry to break: biases, and models without hidden layers, such as logistic regression. Some networks zero one piece on purpose, like the last batch-norm scale in each residual block, so the block starts as an identity map."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-26",
     "proposedBy": "@svpino",
     "slug": "initializing-a-neural-networks-weights-with-zero-is-our-best-bet-to-allow-the-network-to"
   },
@@ -3327,10 +3327,10 @@
     "noindex": true,
     "explanation": [
       "True. Stochastic gradient descent, and in practice its mini-batch form, is the standard way to train when the data does not fit in memory. Each update needs only one example or one small batch, so the rest of the dataset can stay on disk and be streamed in, an approach called out-of-core learning.",
-      "The numbers make the point. ImageNet's 1.28 million training images, decoded to 224 × 224 × 3 arrays of 32-bit floats, would take about 770 GB, while a batch of 256 takes about 154 MB. Data loaders read one batch at a time and prepare the next while the GPU works.",
+      "The numbers make the point. ImageNet's 1.28 million training images, decoded to 224 × 224 × 3 arrays of 32-bit floats, would take about 770 GB, while a batch of 256 takes about 154 MB. Data loaders read one batch at a time and, given worker processes, prepare the next while the GPU works.",
       "The nuance: full-batch gradient descent does not strictly need the data in memory either, since you can stream chunks and sum their gradients, but then every update costs a full pass over the data. In scikit-learn, SGDClassifier and SGDRegressor train out of core through partial_fit, one chunk at a time, whereas a standard kernel SVM solver needs the whole training set in memory."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-26",
     "proposedBy": "@svpino",
     "slug": "stochastic-gradient-descent-is-the-proper-technique-to-use-when-the-full-dataset-doesnt"
   },
@@ -3406,9 +3406,9 @@
     "explanation": [
       "False. That describes ReLU, max(0, x). Softmax turns a whole vector of scores into a probability distribution: softmax(z)ᵢ = e^(zᵢ) / Σⱼ e^(zⱼ). Every output depends on every input and lies strictly between 0 and 1, and the outputs sum to 1, so softmax neither passes positive values through nor zeroes out negative ones.",
       "Example: for the scores [3, 0, −3], ReLU returns [3, 0, 0]. Softmax exponentiates them to about 20.09, 1 and 0.05, which sum to 21.14, and returns about [0.950, 0.047, 0.002]. The 3 becomes a probability, and the negative score still gets a small positive share.",
-      "The two also live in different places: ReLU acts element by element in hidden layers, softmax across the output layer of a multi-class classifier. Their gradients show it: ReLU's derivative is 1 or 0 per unit, while softmax's, ∂pᵢ/∂zⱼ = pᵢ(δᵢⱼ − pⱼ), couples all outputs. The name misleads too: softmax smooths argmax, not max, which is why Goodfellow, Bengio and Courville suggest calling it softargmax."
+      "The two also live in different places: ReLU acts element by element in hidden layers, softmax across a whole vector, usually the output layer of a multi-class classifier or the scores inside an attention layer. Their gradients show it: ReLU's derivative is 1 or 0 per unit, while softmax's, ∂pᵢ/∂zⱼ = pᵢ(δᵢⱼ − pⱼ), couples all outputs. The name misleads too: softmax smooths argmax, not max, which is why Goodfellow, Bengio and Courville suggest calling it softargmax."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-26",
     "proposedBy": "@svpino",
     "slug": "softmax-is-an-activation-function-that-always-returns-the-input-value-if-its-positive-and"
   },
@@ -3420,10 +3420,10 @@
     "answer": "False. The fire-or-not idea comes from early step-function neurons. An activation function's essential role is to add nonlinearity, without which stacked layers collapse into one linear map.",
     "explanation": [
       "False. Firing is a loose biological metaphor. The essential role of an activation function is to add nonlinearity: without it, any stack of layers collapses into a single linear function. Most modern activations make no yes-or-no decision; they output graded values whose size carries information.",
-      "The metaphor comes from early models. The 1943 neuron of Warren McCulloch and Walter Pitts and Frank Rosenblatt's 1958 perceptron used a step function: 1 if the weighted sum passes a threshold, otherwise 0. That is a true fire-or-not decision, but the step's derivative is 0 everywhere except at the threshold, so gradient descent gets no signal. Backpropagation, popularized in 1986, needed smooth activations such as the sigmoid.",
+      "The metaphor comes from early models. The 1943 neuron of Warren McCulloch and Walter Pitts and Frank Rosenblatt's 1958 perceptron used a step function: 1 if the summed input, weighted in the perceptron, passes a threshold, otherwise 0. That is a true fire-or-not decision, but the step's derivative is 0 everywhere except at the threshold, so gradient descent gets no signal. Backpropagation, popularized in 1986, needed activations with a usable gradient, such as the sigmoid.",
       "Counterexamples: tanh outputs negative values, GELU dips below zero, and an identity output layer for regression decides nothing. ReLU does switch negative inputs off, but positive ones pass as 0.1 or 50, not just \"on\". Switch language fits best in LSTM gates, where sigmoids act as soft valves. In interviews, name nonlinearity first, differentiability second."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-26",
     "proposedBy": "@svpino",
     "slug": "in-neural-networks-an-activation-functions-most-essential-role-is-to-decide-whether-a"
   },
@@ -3451,9 +3451,9 @@
     "explanation": [
       "False. Convolutional layers are translation equivariant, not invariant: shift the input and the feature map shifts by the same amount, whereas invariance would mean the output does not change at all. A whole CNN is only approximately invariant to small shifts, mostly thanks to pooling.",
       "Example in one dimension: the input [0, 0, 5, 0, 0, 0] with kernel [1, 2, 1] gives the feature map [5, 10, 5, 0]. Shift the input one step right and the map becomes [0, 5, 10, 5], the same values shifted. A global max gives 10 for both, which is invariant, but max pooling with width 2 and stride 2 gives [10, 5] and [5, 10], which differ.",
-      "This matters in practice. Azulay and Weiss showed in 2019 that shifting an image by a few pixels can change the predictions of standard ImageNet CNNs, and Richard Zhang's 2019 anti-aliased CNNs blur before downsampling to reduce the effect. Random crops and shifts in data augmentation teach the invariance that the architecture only approximates."
+      "This matters in practice. Azulay and Weiss showed in 2019 that shifting an image by a few pixels can change the predictions of standard ImageNet CNNs: strided convolutions and pooling downsample without regard to the sampling theorem, so equivariance is exact only at stride 1. Richard Zhang's 2019 anti-aliased CNNs blur before downsampling to reduce the effect. Random crops and shifts in data augmentation help less than hoped: in Azulay and Weiss's study they taught invariance only for images close to the training set."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-26",
     "proposedBy": "@svpino",
     "slug": "convolutional-neural-networks-are-translation-invariant"
   },
@@ -3466,10 +3466,10 @@
     "explanation": [
       "An autoencoder is a neural network trained to reproduce its input at its output. An encoder f compresses x into a smaller code z, a decoder g rebuilds an approximation x̂ = g(f(x)), and training minimizes a reconstruction loss such as the mean squared error between x and x̂. Each input is its own target, so no labels are needed.",
       "Example: a 28 × 28 MNIST digit has 784 pixel values. An encoder might map them through layers of 256 and 64 units to a 32-number code, and a mirror-image decoder maps it back. The code is 24.5 times smaller than the image, so the network has to learn which features summarize a digit instead of copying pixels. Without a bottleneck or another constraint, it could just learn the identity function; denoising autoencoders instead corrupt the input and keep the clean original as the target.",
-      "Are autoencoders supervised? No: they are unsupervised, or more precisely self-supervised. Supervised learning needs input-label pairs (x, y) and minimizes L(f(x), y); an autoencoder minimizes L(g(f(x)), x), with the target taken from the data itself. That made autoencoders a pretraining tool: Hinton and Salakhutdinov's 2006 Science paper trained deep autoencoders on unlabeled data, and their codes beat linear methods such as PCA at compressing images and documents. A classifier can then be trained on the codes with few labels, which is semi-supervised learning.",
+      "Are autoencoders supervised? No: they are unsupervised, or more precisely self-supervised. Supervised learning needs input-label pairs (x, y) and minimizes L(f(x), y); an autoencoder minimizes L(g(f(x)), x), with the target taken from the data itself. That made autoencoders a way to learn features from unlabeled data: Hinton and Salakhutdinov's 2006 Science paper trained deep autoencoders, their layers first pretrained one at a time as restricted Boltzmann machines, and their codes beat linear methods such as PCA at compressing images and documents. A classifier can then be trained on the codes with few labels, which is semi-supervised learning.",
       "Uses include dimensionality reduction and anomaly detection, where high reconstruction error flags unusual inputs. A common follow-up: a linear autoencoder trained with squared error learns the same subspace as the top principal components, as Baldi and Hornik showed in 1989, so non-linear activations are what let it do more. Variational autoencoders learn a distribution over codes so that new samples can be generated, and masked autoencoders, which hide 75% of an image's patches and rebuild them, are a modern self-supervised pretraining method."
     ],
-    "updated": "2026-11-09",
+    "updated": "2026-12-26",
     "proposedBy": "@svpino",
     "slug": "what-is-an-autoencoder"
   },
@@ -3592,24 +3592,24 @@
     "question": "What is positional encoding in transformers?",
     "answer": "Information about each token's position, added to or mixed into its representation, because self-attention on its own treats the input as an unordered set. The original Transformer added fixed sine and cosine waves of different frequencies; most current LLMs use rotary position embeddings (RoPE) instead.",
     "explanation": [
-      "Without positions, attention would see \"dog bites man\" and \"man bites dog\" as the same input. The sinusoidal encoding sets dimension 2i of position pos to sin(pos / 10000^(2i/d)) and dimension 2i + 1 to the matching cosine. Fixed encodings work at any position; learned position embeddings, as in BERT and GPT-2, stop at the longest position seen in training, 512 and 1,024 tokens.",
+      "Without positions, unmasked attention would see \"dog bites man\" and \"man bites dog\" as the same input. The sinusoidal encoding sets dimension 2i of position pos to sin(pos / 10000^(2i/d)) and dimension 2i + 1 to the matching cosine. Fixed encodings work at any position; learned position embeddings, as in BERT and GPT-2, stop at the longest position seen in training, 512 and 1,024 tokens.",
       "Example: with d = 512, the first pair of dimensions repeats every 2π ≈ 6.3 positions and the last pair only every 60,000 or so, so together the waves give each position a distinct pattern, fast-changing in the first dimensions and slow in the last. RoPE (Su and colleagues, 2021) instead rotates each pair of query and key dimensions by an angle proportional to the position, so position enters the attention score only through how far apart the two tokens are.",
-      "Follow-ups: ALiBi drops position embeddings and subtracts a penalty proportional to distance from the attention scores; models struggle with sequences longer than those seen in training, which is why methods such as position interpolation and YaRN rescale RoPE to extend the context window."
+      "Follow-ups: a causal language model with no positional encoding still learns positions, probably from how many earlier tokens each one can see (Haviv and colleagues, 2022); ALiBi drops position embeddings and subtracts a penalty proportional to distance from the attention scores; models struggle with sequences longer than those seen in training, which is why methods such as position interpolation and YaRN rescale RoPE to extend the context window."
     ],
-    "updated": "2026-12-10",
+    "updated": "2026-12-26",
     "slug": "what-is-positional-encoding-in-transformers"
   },
   {
     "id": "dl-252",
     "category": "dl",
     "question": "What is beam search?",
-    "answer": "A decoding method that keeps the k most probable partial sequences, the beam, at each step instead of only the single best next token. It finds higher-probability outputs than greedy decoding, which can commit early to a token that leads nowhere, at roughly k times the cost.",
+    "answer": "A decoding method that keeps the k most probable partial sequences, the beam, at each step instead of only the single best next token. It usually finds higher-probability outputs than greedy decoding, which can commit early to a token that leads nowhere, at roughly k times the cost.",
     "explanation": [
       "At each step every sequence in the beam is extended by every possible next token, the candidates are scored by total log-probability, and the top k are kept. Greedy decoding is beam search with k = 1. Typical beams are 4 to 10 wide; wider beams cost more and often stop improving quality.",
       "Example: the first token is A with probability 0.5 or B with 0.4. After A, the best next token has probability 0.4; after B, 0.9. Greedy decoding takes A and ends with 0.5 × 0.4 = 0.20. A beam of 2 keeps both A and B and finds B followed by its best token, 0.4 × 0.9 = 0.36.",
       "Follow-ups: since each extra token multiplies in a probability below 1, beam search favors short outputs, so scores are normalized by length, as in Google's neural machine translation system (Wu and colleagues, 2016). For open-ended text it produces bland, repetitive output (Holtzman and colleagues, 2019, on neural text degeneration), which is why chat models sample with temperature and top-p instead. Beam search remains common in translation, speech recognition and other tasks with one right answer."
     ],
-    "updated": "2026-10-24",
+    "updated": "2026-12-26",
     "slug": "what-is-beam-search"
   },
   {

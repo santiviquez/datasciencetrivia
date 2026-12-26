@@ -316,7 +316,7 @@ Because of the residual connections.
 
 ### What is beam search?
 
-A decoding method that keeps the k most probable partial sequences, the beam, at each step instead of only the single best next token. It finds higher-probability outputs than greedy decoding, which can commit early to a token that leads nowhere, at roughly k times the cost.
+A decoding method that keeps the k most probable partial sequences, the beam, at each step instead of only the single best next token. It usually finds higher-probability outputs than greedy decoding, which can commit early to a token that leads nowhere, at roughly k times the cost.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-beam-search)
 
