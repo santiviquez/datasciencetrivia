@@ -767,7 +767,7 @@ All 168 multiple-choice questions of the Data Science Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. Mean absolute percentage error: the average of \|error\| / \|actual\|**. Mean absolute percentage error: the average of \|actual − forecast\| / \|actual\|, as a percentage. It is easy to explain, but it is undefined when an actual value is 0, explodes near 0, and penalizes over-forecasts more than under-forecasts. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-mape)
+**A. Mean absolute percentage error: the average of \|error\| / \|actual\|**. Mean absolute percentage error: the average of \|actual − forecast\| / \|actual\|, as a percentage. It is easy to explain, but it is undefined when an actual value is 0, explodes near 0, and caps an under-forecast's error at 100% while an over-forecast's has no limit, so it favors low forecasts. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-mape)
 
 </details>
 
@@ -867,7 +867,7 @@ All 168 multiple-choice questions of the Data Science Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**C. Replacing each category with how often it appears in the data**. Count encoding replaces each categorical value with the number of times it appears in the dataset. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-count-encoding)
+**C. Replacing each category with how often it appears in the data**. Count encoding replaces each categorical value with the number of times it appears in the training data. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-count-encoding)
 
 </details>
 
@@ -1007,7 +1007,7 @@ All 168 multiple-choice questions of the Data Science Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**D. No: use time-ordered splits, so training never sees the future**. Not standard shuffled k-fold: time series rows are ordered and autocorrelated, so random folds train on the future to predict the past. Use time-ordered splits instead, such as walk-forward validation (scikit-learn's TimeSeriesSplit). [Longer answer →](https://www.datasciencetrivia.com/questions/would-you-use-k-fold-cross-validation-on-time-series-data-explain)
+**D. No: use time-ordered splits, so training never sees the future**. Not standard k-fold: time series rows are ordered and autocorrelated, so its folds train on the future to predict the past. Use time-ordered splits instead, such as walk-forward validation (scikit-learn's TimeSeriesSplit). [Longer answer →](https://www.datasciencetrivia.com/questions/would-you-use-k-fold-cross-validation-on-time-series-data-explain)
 
 </details>
 
