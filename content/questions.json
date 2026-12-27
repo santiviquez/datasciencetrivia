@@ -64,10 +64,10 @@
     "answer": "Removing sub-nodes that do not earn their keep, so a fully grown tree stops fitting noise. Pre-pruning caps growth up front with max depth or minimum samples per leaf; post-pruning grows the tree, then collapses branches whose removal does not hurt held-out error.",
     "explanation": [
       "Pruning removes branches of a decision tree that add complexity without improving predictions on new data, so the tree stops memorizing noise in the training set. It is the main way to control a single tree's overfitting.",
-      "Pre-pruning stops the tree from growing in the first place, with limits such as max_depth, min_samples_split, min_samples_leaf or a minimum impurity decrease. Post-pruning grows the full tree and then cuts it back. The standard method is cost-complexity pruning, used by CART and exposed in scikit-learn as ccp_alpha, which trades the tree's error against its number of leaves and picks the strength by cross-validation.",
+      "Pre-pruning stops the tree from growing in the first place, with limits such as max_depth, min_samples_split, min_samples_leaf or a minimum impurity decrease. Post-pruning grows the full tree and then cuts it back. The standard method is cost-complexity pruning, used by CART and exposed in scikit-learn as ccp_alpha, which trades the tree's error against its number of leaves; you pick the strength by cross-validation, and scikit-learn's default of 0 does no pruning.",
       "Pruned trees are smaller, faster and easier to explain. Ensembles change the picture: random forests usually grow deep, unpruned trees and rely on averaging to cut variance, while gradient boosting uses shallow trees that are effectively pre-pruned."
     ],
-    "updated": "2026-10-11",
+    "updated": "2026-12-27",
     "slug": "what-is-pruning-in-a-decision-tree"
   },
   {
@@ -88,13 +88,13 @@
     "category": "ml",
     "question": "Would you use k-fold cross validation on time series data? Explain.",
     "title": "Can you use k-fold cross-validation on time series data?",
-    "answer": "Not standard shuffled k-fold: time series rows are ordered and autocorrelated, so random folds train on the future to predict the past. Use time-ordered splits instead, such as walk-forward validation (scikit-learn's TimeSeriesSplit).",
+    "answer": "Not standard k-fold: time series rows are ordered and autocorrelated, so its folds train on the future to predict the past. Use time-ordered splits instead, such as walk-forward validation (scikit-learn's TimeSeriesSplit).",
     "explanation": [
-      "Not in its standard form. Ordinary k-fold cross-validation shuffles rows into k folds and assumes they are independent and interchangeable. Time series rows are ordered and autocorrelated, so shuffled folds train on the future to predict the past, with each test point's neighbors in the training set, and scores come out optimistic.",
+      "Not in its standard form. Ordinary k-fold cross-validation splits the rows into k folds and assumes they are independent and interchangeable. Time series rows are ordered and autocorrelated, so the folds train on the future to predict the past, shuffled or not, and shuffling also puts each test point's neighbors in the training set, so scores come out optimistic.",
       "Use forward-chaining, or walk-forward, validation instead: every training window ends before its test window begins. With 60 months of data, scikit-learn's TimeSeriesSplit with five splits trains on months 1 to 10, tests on 11 to 20, then trains on 1 to 20, tests on 21 to 30, and so on up to training on 1 to 50 and testing on 51 to 60.",
       "Follow-ups: leave a gap between train and test when features use lags or labels look ahead, match the test window to the forecast horizon, and use a fixed-length rolling window if old data goes stale. A nuance: Bergmeir, Hyndman and Koo (2018) showed standard k-fold is valid for purely autoregressive models with uncorrelated errors."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-27",
     "slug": "would-you-use-k-fold-cross-validation-on-time-series-data-explain"
   },
   {
@@ -115,13 +115,13 @@
     "id": "ml-11",
     "category": "ml",
     "question": "What is count encoding?",
-    "answer": "Count encoding replaces each categorical value with the number of times it appears in the dataset.",
+    "answer": "Count encoding replaces each categorical value with the number of times it appears in the training data.",
     "explanation": [
       "Count encoding, also called frequency encoding, replaces each value of a categorical feature with how many times that value appears in the training data. A city that appears 1,200 times becomes 1,200; a city that appears 3 times becomes 3.",
       "It is useful for high-cardinality columns, where one-hot encoding would create thousands of sparse columns. It produces a single numeric column, tree models can split on it directly, and how common a category is often carries signal, as with rare merchant IDs in fraud detection.",
       "Its weakness is that different categories with the same count become indistinguishable, so it is often combined with other encodings. Compute the counts on the training data only and map unseen categories to 0 or 1, otherwise information from the test set leaks into the features."
     ],
-    "updated": "2026-10-11",
+    "updated": "2026-12-27",
     "slug": "what-is-count-encoding"
   },
   {
@@ -278,9 +278,9 @@
     "explanation": [
       "Three. In k-means k is the number of clusters, and each cluster is represented by one centroid, the mean of its points. With k = 3 the algorithm returns three centroids, and each point joins the cluster of the nearest one.",
       "Lloyd's algorithm alternates two steps: assign each point to its closest centroid, then move each centroid to the mean of its points. For the points 1, 2, 9, 10, 20 and 22 with starting centroids 1, 9 and 10, the first pass gives {1, 2}, {9} and {10, 20, 22}, moving the centroids to 1.5, 9 and 17.3. The next gives {1, 2}, {9, 10} and {20, 22}, with centroids 1.5, 9.5 and 21, and then nothing changes.",
-      "None of these centroids is a data point; k-medoids uses actual points instead. K-means only finds a local minimum of the within-cluster sum of squares, so the result depends on the start; libraries use k-means++ seeding and several restarts. Fewer than three distinct points cannot form three distinct clusters."
+      "None of these centroids is a data point; k-medoids uses actual points instead. K-means only finds a local minimum of the within-cluster sum of squares, so the result depends on the start; k-means++ seeding and several restarts guard against a bad one (scikit-learn seeds with k-means++ and then runs once unless you raise n_init). Fewer than three distinct points cannot form three distinct clusters."
     ],
-    "updated": "2026-10-15",
+    "updated": "2026-12-27",
     "slug": "how-many-centroids-a-k-means-algorithm-with-k-3-would-find"
   },
   {
@@ -320,11 +320,11 @@
     "question": "What is downsampling in the context of class-imbalanced dataset?",
     "answer": "Training on a disproportionately low percentage of over-represented class examples in order to improve model training on under-represented classes.",
     "explanation": [
-      "Downsampling, or undersampling, means training on only a fraction of the majority-class examples so the minority class makes up a larger share of the training set. If fraud is 1% of transactions, keeping every fraud but one legitimate transaction in ten puts more positives in each batch, so easy negatives stop dominating the loss.",
+      "Downsampling, or undersampling, means training on only a fraction of the majority-class examples so the minority class makes up a larger share of the training set. If fraud is 1% of transactions, keeping every fraud but one legitimate transaction in ten puts more positives in each batch, so every batch holds enough frauds to learn from.",
       "With 1,000 frauds and 99,000 legitimate rows, keeping 10% of the legitimate ones leaves 1,000 against 9,900, about 9% positive. The catch: the model now overestimates fraud. With keep rate β = 0.1, a sample probability p maps back to β·p / (β·p + 1 − p), so 0.5 means about 0.09. A common fix is to upweight each kept negative by 10 in the loss.",
       "The cost is discarded data, which hurts when the majority class is varied or the dataset small; oversampling, SMOTE or class weights keep every row. Resample only the training split: validation and test sets must keep the real class ratio, or precision will look better than it will in production."
     ],
-    "updated": "2026-10-15",
+    "updated": "2026-12-27",
     "slug": "what-is-downsampling-in-the-context-of-class-imbalanced-dataset"
   },
   {
@@ -374,11 +374,11 @@
     "title": "How does a random forest work?",
     "answer": "An ensemble of many decision trees, each trained on a bootstrap sample of the rows and choosing each split from a random subset of features. It predicts by majority vote or by averaging the trees' outputs; it doesn't pick one best tree.",
     "explanation": [
-      "A random forest is an ensemble of many decision trees whose predictions are combined: a majority vote for classification, an average for regression. It does not pick one best-fitting tree or build an \"average\" tree, a common misreading; every tree is kept. One deep tree overfits; many different ones averaged generalize far better.",
+      "A random forest is an ensemble of many decision trees whose predictions are combined: a majority vote for classification, an average for regression (scikit-learn averages the trees' class probabilities instead of counting votes). It does not pick one best-fitting tree or build an \"average\" tree, a common misreading; every tree is kept. One deep tree overfits; many different ones averaged generalize far better.",
       "The trees differ because each is grown on a bootstrap sample of the rows, and each split may only consider a random subset of the features, often √p of p, so 8 of 64. Example: 500 trees predict whether a customer will churn: 340 vote yes and 160 no, so the forest predicts churn with a score of 0.68.",
       "Common follow-ups: why it needs little tuning (more trees cost time but do not overfit), and why impurity-based feature importance favors features with many distinct values, making permutation importance safer. A surprising limit: a regression forest outputs averages of training targets, so it can never predict outside the range of targets it was trained on."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-27",
     "slug": "explain-the-basic-concept-of-random-forest"
   },
   {
@@ -402,10 +402,10 @@
     "answer": "Underfitting: high bias, a model too simple for the signal, so training and validation error are both high and close to each other. Add capacity or better features, weaken the regularization, or train longer. More data will not rescue a model that cannot fit what it already has.",
     "explanation": [
       "Underfitting. A model underfits when it is too simple or too constrained to capture the real pattern in the data, so it performs poorly on the training set itself and on new data too. In bias-variance terms it has high bias, and more training data will not fix it.",
-      "Example: fit a straight line to y = x² with x spread evenly from −3 to 3. Because the curve is symmetric, the best line is flat at about y = 3, its training R² is close to 0, and validation error is about as high. Learning curves show the signature: training and validation error converge quickly and plateau at a high level with little gap.",
+      "Example: fit a straight line to y = x² with x spread evenly from −3 to 3. Because the curve is symmetric, the best line is flat at the mean of y, about 3 on a fine grid, its training R² is 0, and validation error is about as high. Learning curves show the signature: training and validation error converge quickly and plateau at a high level with little gap.",
       "Fixes run the opposite way from overfitting: add features or interactions, use a more flexible model, weaken regularization or train longer. Interviewers often ask how you tell underfitting from noisy data. Compare training error with a baseline or human-level error: if it is far above what is achievable, the model is underfitting."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-27",
     "slug": "producing-a-model-with-poor-predictive-ability-because-the-model-hasnt-captured-the"
   },
   {
@@ -463,9 +463,9 @@
       "Elastic net adds a weighted mix of the L1 and L2 penalties to a model's loss: loss + λ₁ Σ |wᵢ| + λ₂ Σ wᵢ². So yes, a linear model can have both penalties at once. It keeps lasso's ability to set weights exactly to zero and adds ridge's smooth shrinkage, and lasso and ridge are its two extreme cases. Hui Zou and Trevor Hastie introduced it in 2005.",
       "The L2 part fixes a lasso weakness. Suppose x₁ and x₂ are identical copies and the fit needs w₁ + w₂ = 2. Every non-negative split has L1 norm 2, so lasso may keep (2, 0), one copy only. The L2 penalty is 4 for (2, 0) but 2 for (1, 1), so elastic net shares the weight equally: the grouping effect.",
       "The mechanism is clearest with squared loss ½ ‖y − Xw‖² and orthonormal features (XᵀX = I). Each weight then has a closed form: ŵ = sign(β̂) · max(|β̂| − λ₁, 0) / (1 + 2λ₂), where β̂ is the least-squares estimate. With λ₁ = λ₂ = 0.5, estimates of 4.0, 0.3 and −2.0 become 1.75, 0 and −0.75: lasso's thresholding, then ridge's proportional shrinkage.",
-      "Watch the naming: in scikit-learn, alpha is the overall strength and l1_ratio the L1 share (1 is lasso, 0 is ridge), while in R's glmnet, alpha is the L1 share and lambda the strength. Tune both by cross-validation, for example with ElasticNetCV, after scaling the features. It suits wide data such as gene expression, where features outnumber samples and come in correlated groups: lasso selects at most n features from n samples, while elastic net can keep more."
+      "Watch the naming: in scikit-learn, alpha is the overall strength and l1_ratio the L1 share (1 is lasso, 0 is ridge), while in R's glmnet, alpha is the L1 share and lambda the strength. Tune both by cross-validation after scaling the features, for example with ElasticNetCV, which searches alpha by default and l1_ratio only when given a list. It suits wide data such as gene expression, where features outnumber samples and come in correlated groups: lasso selects at most n features from n samples, while elastic net can keep more."
     ],
-    "updated": "2026-11-01",
+    "updated": "2026-12-27",
     "slug": "what-is-elastic-net-regularization"
   },
   {
@@ -532,9 +532,9 @@
     "explanation": [
       "Naive Bayes is called naive because it assumes the features are conditionally independent given the class: once the class is known, one feature says nothing more about another. The likelihood then factors into one-feature terms: P(y | x) ∝ P(y) × P(x₁ | y) × … × P(xₙ | y).",
       "Example: 30% of mail is spam; 'free' appears in 40% of spam and 5% of normal mail, 'winner' in 20% and 1%. With just these two features, an email containing both scores 0.3 × 0.4 × 0.2 = 0.024 for spam and 0.7 × 0.05 × 0.01 = 0.00035 for normal, so P(spam) ≈ 0.986. Words that usually appear together get counted twice.",
-      "Why does it work at all? Classification only needs the right class to score highest, and Domingos and Pazzani showed in 1997 that naive Bayes can be optimal under zero-one loss despite strong dependence, though its probabilities are often too extreme. Textbooks that call the features equally important mean no feature gets a learned weight."
+      "Why does it work at all? Classification only needs the right class to score highest, and Domingos and Pazzani showed in 1997 that naive Bayes can be optimal under zero-one loss despite strong dependence, though its probabilities are often too extreme. Textbooks that call the features equally important mean each likelihood enters the product once, with no weights fitted across features."
     ],
-    "updated": "2026-10-14",
+    "updated": "2026-12-27",
     "slug": "why-is-naive-bayes-naive"
   },
   {
@@ -585,10 +585,10 @@
     "answer": "Yes.",
     "explanation": [
       "Yes. A network with no hidden layer, one output unit, an identity activation and mean squared error loss is exactly linear regression: ŷ = w·x + b, with the weights as coefficients and the bias as the intercept. Only the fitting method differs.",
-      "Ordinary least squares solves for the weights in one step with the normal equation, w = (XᵀX)⁻¹Xᵀy; the network finds them by gradient descent. On the points (1, 3), (2, 5) and (3, 7), both routes reach w = 2 and b = 1: the loss is convex with one minimum, which gradient descent finds with a suitable learning rate. Gradient descent pays off when the data is too large for XᵀX or arrives as a stream.",
+      "Ordinary least squares solves for the weights in one step with the normal equation, w = (XᵀX)⁻¹Xᵀy; the network finds them by gradient descent. On the points (1, 3), (2, 5) and (3, 7), both routes reach w = 2 and b = 1: the loss is convex, here with a single minimum, which gradient descent finds with a suitable learning rate. Gradient descent pays off when the data is too large for XᵀX or arrives as a stream.",
       "Follow-ups: stacking linear layers adds nothing, because W₂(W₁x) = (W₂W₁)x is still one linear map; non-linear activations are what make a network more than a regression. Swap in a sigmoid and log loss and the same neuron is logistic regression; add an L2 penalty and it is ridge regression."
     ],
-    "updated": "2026-10-15",
+    "updated": "2026-12-27",
     "slug": "it-is-possible-to-design-a-linear-regression-algorithm-using-a-neural-network"
   },
   {
@@ -597,11 +597,11 @@
     "question": "Which regularization would you use if your model is underfitting?",
     "answer": "None: regularization fights overfitting, and adding it to an underfitting model makes things worse. If the model is already regularized, weaken or remove it, and add capacity or better features.",
     "explanation": [
-      "None. Underfitting means the model is too constrained to capture the real pattern, a high-bias problem, and every regularizer, from L1 and L2 to dropout and early stopping, adds constraints that would push training error up further. If the model is already regularized, weaken or remove that regularization.",
+      "None. Underfitting means the model is too constrained to capture the real pattern, a high-bias problem, and regularizers, from L1 and L2 to dropout and early stopping, add constraints that would push training error up further. If the model is already regularized, weaken or remove that regularization.",
       "Ridge regression shows why. With orthonormal features and loss ‖y − Xw‖² + λ Σ wᵢ², each weight is its least-squares value divided by (1 + λ). If that value is 3 and λ = 9, the model estimates 0.3, a tenth of the effect, on training and validation data alike. Dropping λ to 0.1 gives about 2.73, and the underfitting disappears without changing the model's form.",
       "Interviewers then ask what to do instead: add features or interactions, use a more flexible model, or train longer. The subtlety is that the cure can bring regularization back: a bigger network that fixes underfitting may then overfit and need weight decay or dropout. Judge the balance by training and validation error together."
     ],
-    "updated": "2026-10-15",
+    "updated": "2026-12-27",
     "slug": "which-regularization-would-you-use-if-your-model-is-underfitting"
   },
   {
@@ -611,10 +611,10 @@
     "answer": "No — rescaling a feature just rescales its coefficient, so the predictions are unchanged. It still matters in practice: gradient descent converges far faster when features share a scale, and any L1 or L2 penalty is scale-dependent, so unscaled features get penalised unevenly.",
     "explanation": [
       "No, not for plain, unregularized logistic regression. Standardization rescales a feature to mean 0 and standard deviation 1, z = (x − μ) / σ. The model sees features only through the score w·x + b, so rescaling a feature rescales its coefficient by the opposite factor and the predicted probabilities do not change.",
-      "Example: an income coefficient of 0.00002 per dollar becomes 0.02 per thousand dollars, and w·x is identical. Standardizing makes the coefficient w·σ; the intercept absorbs w·μ. A penalty changes this: an L2 penalty λ Σ wᵢ² barely touches the tiny coefficient of a feature in dollars but shrinks one on a 0 to 1 scale hard, so units, not signal, decide what gets shrunk. scikit-learn's LogisticRegression applies an L2 penalty by default (C = 1.0), so there scaling does change the model.",
+      "Example: an income coefficient of 0.00002 per dollar becomes 0.02 per thousand dollars, and w·x is identical. Standardizing makes the coefficient w·σ; the intercept absorbs w·μ. A penalty changes this: an L2 penalty λ Σ wᵢ² barely touches the tiny coefficient of a feature in dollars but shrinks one on a 0 to 1 scale hard, so units, not signal, decide what gets shrunk. scikit-learn's LogisticRegression applies an L2 penalty by default (alpha = 1.0; before version 1.10 its inverse, C = 1.0), so there scaling does change the model.",
       "Unscaled features also slow gradient-based solvers. A typical follow-up asks which models need scaling: KNN, SVMs, PCA, k-means and penalized models do; trees do not. Fit the scaler on training data only."
     ],
-    "updated": "2026-10-13",
+    "updated": "2026-12-27",
     "slug": "standardization-of-features-is-required-before-training-a-logistic-regression"
   },
   {
@@ -755,9 +755,9 @@
     "explanation": [
       "TF-IDF, term frequency times inverse document frequency, weights each word in a document by how characteristic it is: tfidf(t, d) = tf(t, d) × idf(t). Term frequency is how often t appears in document d; idf(t) = log(N / df(t)), where t occurs in df(t) of the N documents, rewards rare words. Words frequent in one document but rare overall score highest.",
       "Example: a 100-word article among 1,000 documents. 'Learning' appears 5 times and occurs in 100 documents: tf = 0.05, idf = log₁₀(1000/100) = 1, weight 0.05. 'The' appears 6 times but occurs in all 1,000: idf = log₁₀(1000/1000) = 0, weight 0. Karen Spärck Jones introduced IDF in 1972.",
-      "Why the log? Without it, a word in 1 document would outweigh one in 10 by a factor of 10; here log₁₀ makes it 3 against 2. Libraries vary: scikit-learn uses raw counts, a smoothed idf plus 1, and unit-length rows, so its numbers differ. Fit IDF on training documents only. TF-IDF ignores word order and meaning."
+      "Why the log? Without it, a word in 1 document would outweigh one in 10 by a factor of 10; here log₁₀ makes it 3 against 2. Libraries vary: by default scikit-learn uses raw counts, a smoothed natural-log idf plus 1, and unit-length rows, so its numbers differ. Fit IDF on training documents only. TF-IDF ignores word order and meaning."
     ],
-    "updated": "2026-10-14",
+    "updated": "2026-12-27",
     "proposedBy": "@Al_Grigor",
     "slug": "what-is-tf-idf"
   },
@@ -867,9 +867,9 @@
     "explanation": [
       "A time series is a sequence of observations recorded in time order, usually at equal intervals such as hourly, daily or monthly. Order carries information: each value tends to depend on earlier ones, so unlike rows in most machine learning datasets, observations are not independent and cannot be shuffled.",
       "Analysts split a series into components. Monthly electricity demand might show a trend (rising with population), seasonality (summer and winter peaks repeating every 12 months), economic cycles and random noise. A standard baseline is the seasonal naive forecast: each month's value from a year earlier. To use an ordinary regressor, build lag features, such as the values 1 and 12 months back.",
-      "Follow-ups concern validation and stationarity. Avoid shuffled k-fold cross-validation; train on the past and test on the future. ARMA models assume a stationary series, whose mean and variance do not change over time; ARIMA differences it first to remove trend. And 'usually' matters: trades and sensor events arrive at irregular times and are often resampled to a regular grid."
+      "Follow-ups concern validation and stationarity. Avoid shuffled k-fold cross-validation; train on the past and test on the future. ARMA models assume a stationary series, whose mean, variance and autocorrelation do not change over time; ARIMA differences it first to remove trend. And 'usually' matters: trades and sensor events arrive at irregular times and are often resampled to a regular grid."
     ],
-    "updated": "2026-10-14",
+    "updated": "2026-12-27",
     "proposedBy": "@Al_Grigor",
     "slug": "what-is-a-time-series"
   },
@@ -924,9 +924,9 @@
     "explanation": [
       "Calibration is about whether a probability means what it says. It is separate from discrimination, which AUC measures: a model can rank cases perfectly and still output 0.9 for cases that are positive only 60% of the time. Calibration matters whenever the probability itself drives a decision, such as an expected cost, a price or a risk threshold.",
       "To draw the curve, bin the predictions, for example into tenths, and plot each bin's mean predicted probability against the share of positives in it. If cases scored 0.7 to 0.8 are positive only 55% of the time, the model is overconfident there. The expected calibration error averages these gaps across bins, weighted by how many predictions each bin holds.",
-      "Some models drift from the diagonal in typical ways: naive Bayes pushes probabilities towards 0 and 1, while SVMs and boosted trees push them away from the extremes (Niculescu-Mizil and Caruana, 2005), and Guo et al. (2017) found modern deep networks overconfident. Undersampling the majority class also shifts probabilities. Fix it on held-out data with Platt scaling, isotonic regression or, for neural networks, temperature scaling. The Brier score and log loss both reward calibration."
+      "Some models drift from the diagonal in typical ways. In Niculescu-Mizil and Caruana's 2005 study, naive Bayes pushed probabilities towards 0 and 1, while max-margin methods such as SVMs and boosted trees pushed them away from the extremes. Guo et al. (2017) found the deep networks of the time overconfident, and Minderer et al. (2021) found newer architectures better calibrated. Undersampling the majority class also shifts probabilities. Fix it on held-out data with Platt scaling, isotonic regression or, for neural networks, temperature scaling. The Brier score and log loss both reward calibration."
     ],
-    "updated": "2026-10-21",
+    "updated": "2026-12-27",
     "slug": "what-does-it-mean-for-a-classifier-to-be-well-calibrated"
   },
   {
@@ -935,11 +935,11 @@
     "question": "What is the Brier score?",
     "answer": "The mean squared difference between predicted probabilities and actual outcomes coded as 0 or 1: (1/N) Σ (pᵢ − yᵢ)². Lower is better: 0 is perfect, and always predicting 0.5 scores 0.25.",
     "explanation": [
-      "The Brier score measures the accuracy of probabilistic predictions. Glenn Brier proposed it in 1950 for weather forecasts. It is a proper scoring rule: you get the best expected score by reporting your true belief, so it rewards honest probabilities. It reflects both calibration and how well the model separates the classes.",
+      "The Brier score measures the accuracy of probabilistic predictions. Glenn Brier proposed it in 1950 for weather forecasts, in a form that sums over both outcomes and runs from 0 to 2; the binary form here is half of that. It is a proper scoring rule: you get the best expected score by reporting your true belief, so it rewards honest probabilities. It reflects both calibration and how well the model separates the classes.",
       "Example: three forecasts of rain, 0.9, 0.6 and 0.2, and it rains only on the first day. Brier = ((0.9 − 1)² + (0.6 − 0)² + (0.2 − 0)²) / 3 = (0.01 + 0.36 + 0.04) / 3 ≈ 0.137. The 0.6 forecast on a dry day costs the most.",
       "Two follow-ups. Compared with log loss, it is bounded at 1 and punishes a confident miss far less, so one bad prediction can't dominate. And on rare events it looks deceptively small: always predicting a 1% base rate scores 0.0099 while knowing nothing about individual cases. So compare against a reference forecast with the Brier skill score, 1 − BS / BS_reference."
     ],
-    "updated": "2026-10-21",
+    "updated": "2026-12-27",
     "slug": "what-is-the-brier-score"
   },
   {
@@ -976,10 +976,10 @@
     "answer": "A regression loss that is squared for small errors and linear for large ones, with a threshold δ between the two. It behaves like squared error near zero and like absolute error for outliers, so a few extreme points can't dominate the fit.",
     "explanation": [
       "For an error e, Huber loss is ½e² when |e| ≤ δ and δ(|e| − ½δ) otherwise. The two pieces meet smoothly, so the loss is differentiable everywhere, and its gradient never exceeds δ in size. Peter Huber introduced it in 1964 as a robust way to estimate a location parameter.",
-      "Example with δ = 1: an error of 0.5 costs 0.125, the same as half the squared error. An error of 10 costs 1 × (10 − 0.5) = 9.5, where half the squared error would be 50. The outlier pulls on the fit about five times less, while small errors are still treated smoothly, unlike absolute error, which has a kink at zero.",
+      "Example with δ = 1: an error of 0.5 costs 0.125, the same as half the squared error. An error of 10 costs 1 × (10 − 0.5) = 9.5, where half the squared error would be 50. The outlier costs about five times less and pulls on the fit ten times less, a gradient of 1 against 10, while small errors are still treated smoothly, unlike absolute error, which has a kink at zero.",
       "δ sets where \"normal noise\" ends, so pick it from the scale of typical residuals or by cross-validation. The same idea appears elsewhere: deep Q-networks clip the error in a way equivalent to Huber loss, and Fast R-CNN's \"smooth L1\" box regression loss is Huber loss with δ = 1. If outliers should be ignored entirely rather than down-weighted, losses such as Tukey's biweight go further."
     ],
-    "updated": "2026-10-21",
+    "updated": "2026-12-27",
     "slug": "what-is-huber-loss"
   },
   {
@@ -1000,13 +1000,13 @@
     "id": "ml-224",
     "category": "ml",
     "question": "What is MAPE?",
-    "answer": "Mean absolute percentage error: the average of |actual − forecast| / |actual|, as a percentage. It is easy to explain, but it is undefined when an actual value is 0, explodes near 0, and penalizes over-forecasts more than under-forecasts.",
+    "answer": "Mean absolute percentage error: the average of |actual − forecast| / |actual|, as a percentage. It is easy to explain, but it is undefined when an actual value is 0, explodes near 0, and caps an under-forecast's error at 100% while an over-forecast's has no limit, so it favors low forecasts.",
     "explanation": [
       "MAPE expresses forecast error as a percentage of the actual value, so it is scale-free and reads easily: \"we are off by 8% on average\". That makes it popular in demand and sales forecasting, and also misleading whenever actual values can be small.",
       "Example: actual sales are 2, 100 and 100 units, and the forecasts are 4, 90 and 110. The percentage errors are 100%, 10% and 10%, so MAPE is 40%, driven almost entirely by the 2-unit day. Weighted by volume, the forecasts are off by 22 of 202 units, about 11%, which is the WAPE.",
       "The asymmetry is the interview point. For non-negative forecasts, an under-forecast can be at most 100% wrong, while an over-forecast has no limit, so a model tuned to minimize MAPE learns to forecast low. Alternatives: WAPE, which divides total error by total volume; sMAPE, which divides by the average of actual and forecast but has its own quirks; and MASE (Hyndman and Koehler, 2006), which scales error by that of a naive forecast."
     ],
-    "updated": "2026-10-21",
+    "updated": "2026-12-27",
     "slug": "what-is-mape"
   },
   {
@@ -1028,11 +1028,11 @@
     "question": "What is NDCG?",
     "answer": "Normalized discounted cumulative gain, a ranking metric: add up each result's relevance, discounted by the log of its position, then divide by the same sum for the ideal ordering. It runs from 0 to 1 and rewards putting the most relevant items at the top.",
     "explanation": [
-      "DCG@k = Σ relᵢ / log₂(i + 1) over the top k positions, so a relevant item at position 1 counts fully, at position 3 half as much, and further down less and less. Dividing by the ideal DCG, the score of the best possible ordering of the same items, gives NDCG, comparable across queries with different numbers of relevant results. A common variant uses 2^relᵢ − 1 as the gain to stress highly relevant items. Järvelin and Kekäläinen introduced it in 2002.",
+      "DCG@k = Σ relᵢ / log₂(i + 1) over the top k positions, so a relevant item at position 1 counts fully, at position 3 half as much, and further down less and less. Dividing by the ideal DCG, the score of the best possible ordering of the same items, gives NDCG, comparable across queries with different numbers of relevant results. A common variant uses 2^relᵢ − 1 as the gain to stress highly relevant items. Järvelin and Kekäläinen introduced NDCG in 2002.",
       "Example: four results with graded relevance 3, 2, 1 and 0. In the ideal order the DCG is 3 + 2/log₂3 + 1/2 ≈ 4.76. Showing them as 2, 3, 1, 0 scores about 0.92, and the worst order, 0, 1, 2, 3, about 0.61. NDCG is gentler than you might expect, because the log discount falls slowly.",
       "Related metrics: precision@k ignores order within the top k, mean reciprocal rank only looks at the first relevant result, and mean average precision needs binary relevance. NDCG's strength is graded relevance. Offline NDCG computed from click logs inherits the logs' position bias, so it doesn't always predict how a ranking does online."
     ],
-    "updated": "2026-10-21",
+    "updated": "2026-12-27",
     "slug": "what-is-ndcg"
   },
   {
