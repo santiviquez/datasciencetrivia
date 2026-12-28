@@ -1093,7 +1093,7 @@ All 168 multiple-choice questions of the Data Science Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. The median, the quartiles, the whisker ends and any outliers**. The median (the line inside the box, not the mean), the first and third quartiles (the box edges, whose gap is the IQR), the whisker ends and any outliers. Whiskers stop at the most extreme point within 1.5 × IQR of the box, so they show the minimum and maximum only when no outliers are drawn. [Longer answer →](https://www.datasciencetrivia.com/questions/what-values-could-you-infer-from-a-boxplot)
+**A. The median, the quartiles, the whisker ends and any outliers**. The median (the line inside the box, not the mean), the first and third quartiles (the box edges, whose gap is the IQR), the whisker ends and any outliers. In the usual Tukey style, whiskers stop at the most extreme point within 1.5 × IQR of the box, so they show the minimum and maximum only when no outliers are drawn. [Longer answer →](https://www.datasciencetrivia.com/questions/what-values-could-you-infer-from-a-boxplot)
 
 </details>
 
@@ -2211,7 +2211,7 @@ All 168 multiple-choice questions of the Data Science Quiz from [Data Science Tr
 <details>
 <summary>Answer</summary>
 
-**A. R-squared penalized for the number of predictors**. R-squared corrected for the number of predictors: 1 − (1 − R²)(n − 1)/(n − p − 1), with n rows and p predictors. Unlike R², it only rises when a new predictor improves the fit by more than chance would, so it can fall when you add a useless one. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-adjusted-r-squared)
+**A. R-squared penalized for the number of predictors**. R-squared corrected for the number of predictors: 1 − (1 − R²)(n − 1)/(n − p − 1), with n rows and p predictors. Unlike R², it rises only when a new predictor improves the fit by more than chance would on average, so it can fall when you add a useless one. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-adjusted-r-squared)
 
 </details>
 

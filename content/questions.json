@@ -1083,12 +1083,12 @@
     "explanation": [
       "In wide format each subject has one row and its repeated measurements sit in separate columns; in long format each row is a single observation. One row per student with columns math, physics and chemistry is wide. The long version lists each student three times, with a subject column and a score column.",
       "Example: two students with three scores each are 2 rows by 4 columns in wide format (student, math, physics, chemistry) and 6 rows by 3 columns in long format (student, subject, score). The data is identical; only the layout changes. In long format, adding a fourth subject adds rows rather than a column.",
-      "Long format is what most plotting and modelling tools expect, because each variable is one column. It is the \"tidy data\" convention, and it is what seaborn and ggplot2 need to color or facet by subject, what repeated-measures and mixed-effects models take, and how time series databases store readings. Wide format is easier for people to read, is how spreadsheets and reports usually look, and is what a scikit-learn feature matrix needs: one row per example, one column per feature.",
+      "Long format is what most plotting and modelling tools expect, because each variable is one column. It is the \"tidy data\" convention, and it is what ggplot2 needs to color or facet by subject and what seaborn needs to assign a column to the hue or the facets, what repeated-measures and mixed-effects models take, and how time series databases store readings. Wide format is easier for people to read, is how spreadsheets and reports usually look, and is what a scikit-learn feature matrix needs: one row per example, one column per feature.",
       "Converting between them is called melting (wide to long) and pivoting (long to wide). In pandas, df.melt(id_vars=\"student\", var_name=\"subject\", value_name=\"score\") goes long and df.pivot(index=\"student\", columns=\"subject\", values=\"score\") goes back; pivot_table does the same while aggregating duplicates. In R, tidyr's pivot_longer and pivot_wider do the same job, and in SQL a pivot is a GROUP BY with one CASE expression per new column.",
       "Two things go wrong in practice. pivot raises an error when a student has two rows for the same subject, so deduplicate first or use pivot_table with an aggregation such as the mean. And pivoting wide on a column with many values, like one column per day for a year, creates hundreds of columns that are mostly missing; that data usually belongs in long format.",
-      "Interview follow-ups: how you would turn event logs, one row per user per event, into model features (aggregate or pivot to one row per user), and which format a seaborn line chart of each subject's score over time needs (long, with subject as the hue)."
+      "Interview follow-ups: how you would turn event logs, one row per user per event, into model features (aggregate or pivot to one row per user), and which format a seaborn line chart of each subject's score over time needs (long, with subject as the hue; seaborn also takes a wide table and draws one line per column)."
     ],
-    "updated": "2026-11-15",
+    "updated": "2026-12-28",
     "slug": "what-is-the-difference-between-long-and-wide-format-data"
   },
   {
@@ -1100,9 +1100,9 @@
     "explanation": [
       "Cluster sampling. This probability sampling method divides the population into naturally occurring groups, called clusters, like schools or villages, and randomly selects whole clusters. One-stage designs measure every element in a chosen cluster; two-stage designs take a random subsample within each one.",
       "It is cheap: you only need a list of clusters, and fieldwork is concentrated. To test a state's fifth graders, pick 50 schools at random and test all their fifth graders, about 30 per school. The price is precision, because pupils in one school resemble each other. With intraclass correlation ρ = 0.1 and m = 30, the design effect is 1 + (m − 1)ρ = 3.9, so the 1,500 pupils carry about as much information as 385 sampled at random.",
-      "The classic follow-up is stratified sampling, which samples within every group and improves precision; cluster sampling selects only some groups and usually lowers it. Analyses must account for the clustering, for example with cluster-robust standard errors, or they overstate precision."
+      "The classic follow-up is stratified sampling, which samples within every group and usually improves precision; cluster sampling selects only some groups and usually lowers it. Analyses must account for the clustering, for example with cluster-robust standard errors, or they overstate precision."
     ],
-    "updated": "2026-10-16",
+    "updated": "2026-12-28",
     "slug": "technique-used-to-sample-based-on-a-probability-where-each-sample-unit-is-a-collection-of"
   },
   {
@@ -1378,13 +1378,13 @@
     "id": "stats-93",
     "category": "stats",
     "question": "What values could you infer from a boxplot?",
-    "answer": "The median (the line inside the box, not the mean), the first and third quartiles (the box edges, whose gap is the IQR), the whisker ends and any outliers. Whiskers stop at the most extreme point within 1.5 × IQR of the box, so they show the minimum and maximum only when no outliers are drawn.",
+    "answer": "The median (the line inside the box, not the mean), the first and third quartiles (the box edges, whose gap is the IQR), the whisker ends and any outliers. In the usual Tukey style, whiskers stop at the most extreme point within 1.5 × IQR of the box, so they show the minimum and maximum only when no outliers are drawn.",
     "explanation": [
       "The median (the line inside the box), the first and third quartiles (the box edges, spanning the interquartile range, IQR = Q3 − Q1), the whisker ends and any outliers. In Tukey's style, a whisker stops at the most extreme point within 1.5 × IQR of the box and points beyond are drawn singly, so the whiskers reach the minimum and maximum only when no outliers appear.",
-      "For 1, 3, 4, 5, 6, 7, 8, 10, 13, 18 and 31, the median is 7, Q1 = 4.5 and Q3 = 11.5, so IQR = 7 and the upper fence is 22. The upper whisker ends at 18; 31 is a lone dot. A median nearer Q1 than Q3 and a longer upper whisker signal right skew.",
+      "For 1, 3, 4, 5, 6, 7, 8, 10, 13, 18 and 31, the median is 7, Q1 = 4.5 and Q3 = 11.5 (NumPy's default; other quartile rules differ slightly), so IQR = 7 and the upper fence is 22. The upper whisker ends at 18; 31 is a lone dot. A median nearer Q1 than Q3 and a longer upper whisker signal right skew.",
       "It hides shape: a bimodal sample and a flat one can share a box, and neither the mean nor the sample size is shown, so overlay the points or use a violin plot. Notches, median ± 1.58 × IQR / √n, help compare medians."
     ],
-    "updated": "2026-10-15",
+    "updated": "2026-12-28",
     "slug": "what-values-could-you-infer-from-a-boxplot"
   },
   {
@@ -1437,13 +1437,13 @@
     "answer": "No. A Pearson correlation of 0 only rules out a linear relationship. Two variables can be strongly related in a non-linear way, like y = x² with x symmetric around zero, and still have a correlation of exactly 0.",
     "explanation": [
       "No. A Pearson correlation of 0 only means there is no linear relationship between the two variables. They can still be strongly, even perfectly, related in a non-linear way.",
-      "The classic example is y = x² with x symmetric around zero. Take x = −2, −1, 0, 1, 2, so y = 4, 1, 0, 1, 4. The mean of x is 0 and the mean of y is 2, so the covariance is proportional to Σ x(y − 2) = (−2)(2) + (−1)(−1) + 0 + (1)(−1) + (2)(2) = 0, and the correlation is exactly 0, although y is completely determined by x. The rising half of the curve cancels the falling half. A circle, a U-shape or a sine wave over a full period behave the same way.",
-      "The implication only runs one way. Independent variables always have zero covariance, so zero correlation, but zero correlation doesn't imply independence. The exception is jointly normal variables: for them, uncorrelated does mean independent. Being normal one at a time isn't enough: if X is standard normal and Y = S·X, where S is a random sign independent of X, Y is standard normal too and uncorrelated with X, yet |Y| always equals |X|.",
+      "The classic example is y = x² with x symmetric around zero. Take x = −2, −1, 0, 1, 2, so y = 4, 1, 0, 1, 4. The mean of x is 0 and the mean of y is 2, so the covariance is proportional to Σ x(y − 2) = (−2)(2) + (−1)(−1) + 0 + (1)(−1) + (2)(2) = 0, and the correlation is exactly 0, although y is completely determined by x. The rising half of the curve cancels the falling half. A circle, a U-shape or a wave traced from one peak to the next behave the same way.",
+      "The implication only runs one way. Independent variables with finite variances always have zero covariance, so zero correlation, but zero correlation doesn't imply independence. The exception is jointly normal variables: for them, uncorrelated does mean independent. Being normal one at a time isn't enough: if X is standard normal and Y = S·X, where S is a random sign independent of X, Y is standard normal too and uncorrelated with X, yet |Y| always equals |X|.",
       "A correlation near zero over a whole dataset can also hide strong relationships inside groups that point in opposite directions, a cousin of Simpson's paradox, and a single outlier can pull a correlation toward 0 or away from it.",
       "Always plot the data before trusting the coefficient, as Anscombe's quartet famously shows: four datasets with the same correlation of about 0.82 and completely different shapes. Spearman's rank correlation detects monotonic relationships, though it still gives 0 for y = x² on a symmetric range, because that curve isn't monotonic. For general dependence use mutual information or distance correlation, which is zero only when the variables are truly independent.",
       "Interview follow-ups: whether you can drop a feature because its correlation with the target is near zero (no: a tree model or an interaction term can still use it), and what a correlation of exactly 0 means for a simple linear regression of y on x (the fitted slope is 0, since the slope is cov(x, y) / var(x))."
     ],
-    "updated": "2026-12-16",
+    "updated": "2026-12-28",
     "slug": "if-pearson-correlation-is-0-between-two-variables-can-we-assume-that-there-isnt-any"
   },
   {
@@ -1588,10 +1588,10 @@
     "answer": "It is the correlation of a signal with a delayed copy of itself, as a function of the delay (lag).",
     "explanation": [
       "Autocorrelation is the correlation between a series and a lagged copy of itself, as a function of the lag. The lag-k autocorrelation compares each yₜ with yₜ₋ₖ: rₖ = Σ (yₜ − ȳ)(yₜ₋ₖ − ȳ) / Σ (yₜ − ȳ)². It is also called serial correlation, and plotting rₖ against k gives the autocorrelation function, or ACF.",
-      "Monthly temperatures in a city show strong positive autocorrelation at lag 12, since January resembles last January, and strong negative autocorrelation at lag 6, January against July. The ACF of daily retail sales often spikes at lag 7, a weekly cycle. For white noise, about 95% of sample autocorrelations fall within ±2/√n, the dashed bands on an ACF plot.",
+      "Monthly temperatures in a city show strong positive autocorrelation at lag 12, since January resembles last January, and strong negative autocorrelation at lag 6, January against July. The ACF of daily retail sales often spikes at lag 7, a weekly cycle. For white noise, about 95% of sample autocorrelations fall within ±2/√n, the bands R draws on an ACF plot (statsmodels widens its bands with the lag by default).",
       "In practice, ACF and partial ACF plots guide the choice of ARIMA orders. Autocorrelated regression residuals break the independence assumption, so standard errors usually come out too small and p-values too optimistic; the Durbin-Watson and Ljung-Box tests check for this. It is also why a random train-test split leaks information in time series."
     ],
-    "updated": "2026-10-14",
+    "updated": "2026-12-28",
     "slug": "what-is-autocorrelation"
   },
   {
@@ -1712,9 +1712,9 @@
     "explanation": [
       "The one-sample Kolmogorov-Smirnov test compares a sample's empirical CDF with a reference distribution; the two-sample test compares two empirical CDFs. The statistic is D = max |F₁(x) − F₂(x)|, and for continuous data its distribution under the null hypothesis doesn't depend on what the underlying distribution is. It reacts to any difference: location, spread or shape.",
       "Example: a drift check compares 10,000 transaction amounts from training with 10,000 from last week and gets D = 0.03. With samples that large, the 5% critical value is about 0.019, and the p-value is about 0.0002, so the shift is significant. Yet the two CDFs never differ by more than 3 percentage points, which may not matter at all to the model.",
-      "That is the point interviewers press: with big samples almost any difference is significant, so in monitoring, threshold on D itself or use a distance such as Wasserstein rather than the p-value. The test assumes continuous data (ties make it conservative), so use chi-squared for categorical features, and it is least sensitive in the tails, where Anderson-Darling does better. Andrey Kolmogorov published the one-sample test in 1933, Nikolai Smirnov the two-sample version in 1939."
+      "That is the point interviewers press: with big samples almost any difference is significant, so in monitoring, threshold on D itself or use a distance such as Wasserstein rather than the p-value. The test assumes continuous data (ties make the two-sample test conservative), so use chi-squared for categorical features, and it is least sensitive in the tails, where Anderson-Darling does better. Andrey Kolmogorov published the one-sample test in 1933, Nikolai Smirnov the two-sample version in 1939."
     ],
-    "updated": "2026-10-19",
+    "updated": "2026-12-28",
     "slug": "what-is-the-kolmogorov-smirnov-test"
   },
   {
@@ -1832,9 +1832,9 @@
     "explanation": [
       "Simpson's paradox is a reversal between aggregated and stratified data. It arises when a lurking variable is related both to the grouping and to the outcome, so combining groups mixes very different populations in different proportions. Edward Simpson described it in 1951; Udny Yule had noted the effect in 1903.",
       "Example: in 1973 the University of California, Berkeley admitted about 44% of 8,442 male graduate applicants and 35% of 4,321 female ones. Department by department, women were admitted at similar or higher rates. Women applied more often to competitive departments that admitted few applicants of either sex, which pulled their overall rate down (Bickel, Hammel and O'Connell, Science, 1975).",
-      "Which table to trust depends on the causal structure. If the third variable is a confounder, such as department choice here, compare within groups; if it lies on the causal path, a mediator, the aggregate answers the question. In product analytics it shows up as mix shift: average order value can fall overall while rising in every country, simply because traffic moved toward a lower-value country."
+      "Which table to trust depends on the causal structure and on the question. If the third variable is a confounder, a common cause of the grouping and the outcome, compare within groups. If it lies on the causal path, a mediator, the aggregate gives the total effect and the within-group tables the direct one. Department choice at Berkeley is a mediator, because sex shaped which departments people applied to; the departmental tables are the right ones there because the question was whether committees treated men and women differently, a direct effect. In product analytics it shows up as mix shift: average order value can fall overall while rising in every country, simply because traffic moved toward a lower-value country."
     ],
-    "updated": "2026-10-20",
+    "updated": "2026-12-28",
     "slug": "what-is-simpsons-paradox"
   },
   {
@@ -1844,10 +1844,10 @@
     "answer": "Skewness measures a distribution's asymmetry: positive when the right tail is longer, negative when the left one is. Kurtosis measures how heavy the tails are compared with a normal distribution, which has kurtosis 3, or excess kurtosis 0.",
     "explanation": [
       "Skewness is the third standardized moment, E[(X − μ)³]/σ³, and kurtosis the fourth, E[(X − μ)⁴]/σ⁴. Kurtosis is often described as \"peakedness\", but it is driven almost entirely by the tails: high kurtosis means extreme values are more common than a normal distribution predicts.",
-      "Examples: salaries are right-skewed, so the mean sits above the median because a few very high salaries pull it up. The exponential distribution has skewness 2 and excess kurtosis 6; the uniform distribution has skewness 0 and excess kurtosis −1.2, lighter tails than a normal. Note that pandas' kurt() and SciPy's kurtosis() return excess kurtosis by default, so a normal sample scores near 0, not 3.",
+      "Examples: salaries are right-skewed, so the mean sits above the median because a few very high salaries pull it up. The exponential distribution has skewness 2 and excess kurtosis 6; the uniform distribution has skewness 0 and excess kurtosis −1.2, lighter tails than a normal. Note that pandas' kurt() returns excess kurtosis and SciPy's kurtosis() does by default, so a normal sample scores near 0, not 3; the two disagree on small samples because pandas corrects for bias and SciPy by default does not.",
       "Why interviewers care: a skewed target often fits better after a log transform, and skew makes the mean a poor summary. Heavy tails mean outliers are part of the distribution, not errors, and models that assume normal tails, like many risk models, underestimate extreme events. Both statistics are noisy in small samples, especially kurtosis, which a single outlier can dominate."
     ],
-    "updated": "2026-10-20",
+    "updated": "2026-12-28",
     "slug": "what-do-skewness-and-kurtosis-measure"
   },
   {
@@ -2004,13 +2004,13 @@
     "id": "stats-226",
     "category": "stats",
     "question": "What is adjusted R-squared?",
-    "answer": "R-squared corrected for the number of predictors: 1 − (1 − R²)(n − 1)/(n − p − 1), with n rows and p predictors. Unlike R², it only rises when a new predictor improves the fit by more than chance would, so it can fall when you add a useless one.",
+    "answer": "R-squared corrected for the number of predictors: 1 − (1 − R²)(n − 1)/(n − p − 1), with n rows and p predictors. Unlike R², it rises only when a new predictor improves the fit by more than chance would on average, so it can fall when you add a useless one.",
     "explanation": [
-      "In least squares, adding a predictor never lowers the training R², even if the predictor is pure noise, because the model can always set its coefficient to zero. Adjusted R² charges for each predictor through the degrees of freedom, n − p − 1, so it measures fit per parameter spent. It can be negative when the model explains less than the penalty costs.",
+      "In least squares, adding a predictor never lowers the training R², even if the predictor is pure noise, because the model can always set its coefficient to zero. Adjusted R² charges for each predictor through the degrees of freedom, n − p − 1, so it measures fit per parameter spent. It can be negative when the model explains less than the penalty costs. It rises exactly when the new predictor's t statistic is above 1 in absolute value, which a pure-noise column manages about a third of the time, so a rise alone is weak evidence.",
       "Example: a model with 5 predictors on 50 rows has R² = 0.60, so adjusted R² = 1 − 0.40 × 49/44 ≈ 0.555. Add 5 noise columns and R² might creep up to 0.62, but adjusted R² falls to 1 − 0.38 × 49/39 ≈ 0.523, flagging that the new columns didn't earn their place.",
       "It is still an in-sample number, so for choosing between models, cross-validated error or information criteria such as AIC and BIC are better guides. The gap between R² and adjusted R² is a quick warning sign of too many predictors for the amount of data, and it shrinks as n grows relative to p."
     ],
-    "updated": "2026-10-21",
+    "updated": "2026-12-28",
     "slug": "what-is-adjusted-r-squared"
   },
   {
@@ -2088,9 +2088,9 @@
     "explanation": [
       "For each pair, take the difference, drop the zeros, rank the absolute differences from smallest to largest, and give each rank the sign of its difference. If there is no systematic change, the positive and negative rank sums should be similar. Using ranks makes the test robust to outliers, and it assumes the differences are roughly symmetric around their median. Frank Wilcoxon introduced it in 1945.",
       "Example: eight users complete a task before and after a redesign, and their time differences in seconds are −3, −5, −1, −8, +2, −6, −4 and −7. The absolute differences rank 1 to 8, and the only positive difference has rank 2, so W⁺ = 2 and W⁻ = 34. Only 3 of the 256 equally likely sign patterns give a positive sum of 2 or less, so the exact two-sided p = 6/256 ≈ 0.023.",
-      "Follow-ups: zero differences are dropped in Wilcoxon's original version, while Pratt's variant keeps them in the ranking; the sign test, which only counts positive and negative differences, needs even fewer assumptions but has less power; and for independent groups the matching test is the Mann-Whitney U test."
+      "Follow-ups: zero differences are dropped in Wilcoxon's original version, while Pratt's variant keeps them in the ranking; the sign test, which only counts positive and negative differences, needs even fewer assumptions but usually has less power (it can win when the differences have very heavy tails); and for independent groups the matching test is the Mann-Whitney U test."
     ],
-    "updated": "2026-10-23",
+    "updated": "2026-12-28",
     "slug": "what-is-the-wilcoxon-signed-rank-test"
   },
   {
@@ -2219,10 +2219,10 @@
     "answer": "Estimating the uncertainty of a statistic by resampling the data with replacement many times, recomputing the statistic on each resample, and using the spread of those values as its sampling distribution. It gives standard errors and confidence intervals without needing a formula.",
     "explanation": [
       "Each bootstrap sample has the same size as the original data and is drawn from it with replacement, so some points appear several times and others not at all. The idea is that the sample stands in for the population. Bradley Efron introduced the method in 1979, and it made intervals possible for statistics with no simple formula, such as a median, a ratio or a model's AUC.",
-      "Example: ten order values, 12, 15, 9, 22, 30, 11, 14, 18, 95 and 16, have a median of 15.5. Resampling them 10,000 times and taking the 2.5th and 97.5th percentiles of the resampled medians gives a 95% interval of about 12 to 24. Each resample leaves out (1 − 1/10)¹⁰ ≈ 35% of the original points, approaching 1/e ≈ 37% for large samples, which is where a random forest's out-of-bag rows come from.",
+      "Example: ten order values, 12, 15, 9, 22, 30, 11, 14, 18, 95 and 16, have a median of 15.5. Resampling them 10,000 times and taking the 2.5th and 97.5th percentiles of the resampled medians gives a 95% interval of about 12 to 24. On average a resample leaves out (1 − 1/10)¹⁰ ≈ 35% of the original points, approaching 1/e ≈ 37% for large samples, which is where a random forest's out-of-bag rows come from.",
       "Limits: the bootstrap assumes independent observations, so time series need a block bootstrap that resamples runs of consecutive points; it does poorly for extremes such as a maximum; and with very small samples it can only reproduce what little the data show. In machine learning, bagging trains one model on each bootstrap sample."
     ],
-    "updated": "2026-10-23",
+    "updated": "2026-12-28",
     "slug": "what-is-bootstrapping-in-statistics"
   },
   {
@@ -2233,9 +2233,9 @@
     "explanation": [
       "Corrections such as Bonferroni control the family-wise error rate, the chance of even one false positive, which becomes very strict when you run many tests. Benjamini-Hochberg instead accepts that a share q of the discoveries, often 5% or 10%, may be false, and in exchange finds far more real effects. Yoav Benjamini and Yosef Hochberg published it in 1995.",
       "Example: ten tests give p-values of 0.001, 0.008, 0.012, 0.03, 0.041, 0.09, 0.2, 0.4, 0.6 and 0.9. With q = 0.05, the thresholds are 0.005, 0.010, 0.015, 0.020 and so on. The first three p-values sit under their thresholds and the fourth, 0.03, is above 0.020, as is every later one, so the procedure rejects three hypotheses. Bonferroni, which tests each against 0.05 / 10 = 0.005, rejects only one.",
-      "It is guaranteed when the tests are independent or positively correlated; the Benjamini-Yekutieli variant works under any dependence at the cost of power. It is standard in genomics, where thousands of genes are tested at once, and useful in A/B testing when an experiment tracks many metrics or segments."
+      "It is guaranteed when the tests are independent or positively dependent in a specific sense, positive regression dependence (Benjamini and Yekutieli, 2001); the Benjamini-Yekutieli variant works under any dependence at the cost of power. It is standard in genomics, where thousands of genes are tested at once, and useful in A/B testing when an experiment tracks many metrics or segments."
     ],
-    "updated": "2026-10-23",
+    "updated": "2026-12-28",
     "slug": "what-is-the-benjamini-hochberg-procedure"
   },
   {
@@ -2244,11 +2244,11 @@
     "question": "What is p-hacking?",
     "answer": "Trying many analyses, such as different metrics, subgroups, outlier rules or stopping points, and reporting only those that reach p < 0.05. Each extra try is another chance for a false positive, so the reported p-value overstates the evidence.",
     "explanation": [
-      "A p-value is valid for one analysis decided in advance. When the analysis is chosen after seeing the data, the real false positive rate is much higher than the nominal 5%, even if no single step looks dishonest. Gelman and Loken called this the garden of forking paths: many reasonable choices, each of which could have gone another way.",
+      "A p-value is valid for one analysis decided in advance. When the analysis is chosen after seeing the data, the real false positive rate is much higher than the nominal 5%, even if no single step looks dishonest. Gelman and Loken called this the garden of forking paths, and it needs no deliberate fishing: one reasonable analysis is enough if its choices would have gone another way with different data.",
       "Example: test 20 independent metrics in an experiment with no real effect, and the chance that at least one comes out significant is 1 − 0.95²⁰ ≈ 64%. Simmons, Nelson and Simonsohn showed in 2011 that combining four common flexible choices, such as adding a covariate or collecting more data after a first look, pushed the false positive rate in their simulations to about 61%.",
       "Fixes interviewers expect: decide the primary metric, sample size and analysis before the test, or pre-register them; correct for multiple comparisons; don't stop an A/B test the first time it looks significant unless you use a sequential method built for repeated looks; and report every analysis you ran, including the ones that didn't work."
     ],
-    "updated": "2026-10-23",
+    "updated": "2026-12-28",
     "slug": "what-is-p-hacking"
   },
   {
@@ -2259,9 +2259,9 @@
     "explanation": [
       "The adjusted metric is Y − θ(X − mean of X), where X is the pre-experiment covariate and θ = cov(X, Y) / var(X), the slope from regressing Y on X. Because X was measured before assignment, the treatment can't affect it, so the adjustment leaves the estimated effect unbiased and only removes noise that X explains. Alex Deng, Ya Xu, Ron Kohavi and Toby Walker described it in 2013, from Bing's experimentation platform at Microsoft.",
       "Example: the adjusted metric's variance is the original times 1 − ρ², where ρ is the correlation between X and Y. If last month's spend correlates 0.6 with spend during the test, variance falls by 36%, and since the required sample size scales with variance, the test needs about 64% of the users. With a correlation of 0.8, it needs only 36%.",
-      "Follow-ups: CUPED is equivalent to regression adjustment, as in ANCOVA; new users have no pre-period data, so they are usually given the covariate's mean, which leaves their metric unadjusted; and later variants such as DoorDash's CUPAC use a machine learning prediction of the outcome as the covariate to get a higher correlation."
+      "Follow-ups: CUPED is equivalent to regression adjustment, as in ANCOVA; new users have no pre-period data, so a simple fix gives them the covariate's mean, which leaves their metric unadjusted (the original paper adds an indicator for having pre-period data); and later variants such as DoorDash's CUPAC use a machine learning prediction of the outcome as the covariate to get a higher correlation."
     ],
-    "updated": "2026-10-23",
+    "updated": "2026-12-28",
     "slug": "what-is-cuped-in-a-b-testing"
   },
   {
@@ -2296,11 +2296,11 @@
     "question": "What is regression discontinuity design?",
     "answer": "A causal method for treatments assigned by a cutoff on a score, such as a scholarship for test scores above a threshold. Units just above and just below the cutoff are nearly identical, so a jump in the outcome right at the cutoff estimates the treatment's effect there.",
     "explanation": [
-      "Fit the relationship between the score and the outcome separately on each side of the cutoff, usually within a narrow bandwidth, and measure the gap where the two fits meet the threshold. In a sharp design everyone above the cutoff is treated; in a fuzzy design the cutoff only raises the chance of treatment, and the jump in treatment is used as an instrument. Donald Thistlethwaite and Donald Campbell introduced the design in 1960 to study the effect of merit awards on students.",
+      "Fit the relationship between the score and the outcome separately on each side of the cutoff, usually within a narrow bandwidth, and measure the gap where the two fits meet the threshold. In a sharp design everyone above the cutoff is treated; in a fuzzy design the cutoff only raises the chance of treatment, and crossing it is used as an instrument for treatment: the jump in the outcome divided by the jump in the treatment rate. Donald Thistlethwaite and Donald Campbell introduced the design in 1960 to study the effect of merit awards on students.",
       "Example: customers who spend $500 or more in a year get a loyalty tier. Fitting next-year spend against this year's spend, the line from the left predicts $520 at $500, and the line from the right starts at $560. The estimated effect of the tier, for customers near the cutoff, is $40.",
       "Interview follow-ups: the estimate is local, so it may not hold for customers far from the cutoff; the design breaks if people can manipulate their score to land just above it, which a jump in the number of units at the cutoff reveals (McCrary's density test); and results should be checked across bandwidths."
     ],
-    "updated": "2026-10-23",
+    "updated": "2026-12-28",
     "slug": "what-is-regression-discontinuity-design"
   },
   {
@@ -2407,9 +2407,9 @@
     "explanation": [
       "Work with the complement, the chance that all the birthdays differ. The second person avoids the first with probability 364/365, the third avoids both with 363/365, and so on. For 23 people the product 365/365 × 364/365 × … × 343/365 ≈ 0.493, so a shared birthday has probability about 0.507. With 22 people it is about 47.6%.",
       "The number is small because what matters is pairs, not people: 23 people form C(23, 2) = 253 pairs, each with a 1/365 chance of matching. It is not the chance that someone shares your own birthday; for that to pass 50% you need 253 other people.",
-      "The same arithmetic says how soon random IDs and hash values collide: after about √N draws from N possible values."
+      "The same arithmetic says how soon random IDs and hash values collide: a collision becomes more likely than not after about 1.18 × √N draws from N possible values, 22.5 for N = 365."
     ],
-    "updated": "2026-12-13",
+    "updated": "2026-12-28",
     "slug": "birthday-problem-how-many-people-for-a-50-percent-chance"
   },
   {
@@ -2419,11 +2419,11 @@
     "title": "Should you switch doors in the Monty Hall problem?",
     "answer": "2/3. Your first pick is right 1/3 of the time. The other 2/3 of the time the car is behind one of the two other doors, and the host has just removed the wrong one.",
     "explanation": [
-      "This is the Monty Hall problem. Switching wins exactly when the first pick was wrong, which happens with probability 2/3. The host knows where the car is and always opens a door with a goat, so his reveal tells you nothing about your own door: it only removes a wrong door from the two you did not pick.",
+      "This is the Monty Hall problem. Switching wins exactly when the first pick was wrong, which happens with probability 2/3. The host knows where the car is, always opens a door with a goat and picks at random when both of the others hide one, so his reveal tells you nothing about your own door: it only removes a wrong door from the two you did not pick.",
       "The answer 1/2 treats the two closed doors as alike, and they are not. Yours was chosen blind; the other one survived a host who was avoiding the car. With 100 doors, where the host opens 98 goat doors, switching wins 99 times in 100, which is easier to see.",
       "The assumptions matter. If the host opened one of the other doors at random and it happened to show a goat, switching would win only 1/2 of the time."
     ],
-    "updated": "2026-12-13",
+    "updated": "2026-12-28",
     "slug": "monty-hall-problem-probability-of-winning-if-you-switch"
   },
   {
@@ -4406,10 +4406,10 @@
     "title": "Why do unrelated time series show spurious correlations?",
     "answer": "Because both trend over time. Any two series that drift steadily up or down correlate strongly, whether or not they have anything to do with each other. Correlate their period-to-period changes instead.",
     "explanation": [
-      "Two series that both drift the same way line up whether or not they are related. In Tyler Vigen's well-known example, the divorce rate in Maine and US margarine consumption per person both fell between 2000 and 2009 and correlate at 0.99. The shared decline does most of the work; the rest is selection, because the pair was picked from thousands of series for the closest match.",
-      "The fix is to remove the trend before correlating: use differences (this period minus the last), growth rates or the residuals from a fitted trend. If the changes still move together, and the pair was not picked out of thousands, the link deserves attention. Two random walks show the same effect without any trend, because each wanders far from its mean. Udny Yule showed this in 1926 under the name nonsense correlations, and Granger and Newbold called the regression version spurious regression in 1974."
+      "Two series that both drift the same way line up whether or not they are related. In Tyler Vigen's well-known example, the divorce rate in Maine and US margarine consumption per person both fell between 2000 and 2009 and correlate at 0.99. The shared decline does most of the work; the rest is selection, because the pair was picked from about 25,000 series for the closest match.",
+      "The fix is to remove the trend before correlating: use differences (this period minus the last), growth rates or the residuals from a fitted trend. If the changes still move together, and the pair was not picked out of thousands, the link deserves attention. Vigen's pair fails the second test: its year-to-year changes still correlate at 0.93, which is what choosing the best match over ten points does. Two random walks show the same effect without any trend, because each wanders far from its mean. Udny Yule showed this in 1926 under the name nonsense correlations, and Granger and Newbold called the regression version spurious regression in 1974."
     ],
-    "updated": "2026-12-16",
+    "updated": "2026-12-28",
     "slug": "spurious-correlation-between-time-series"
   },
   {
