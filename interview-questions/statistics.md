@@ -62,7 +62,7 @@ Q3 - Q1
 
 ### What values could you infer from a boxplot?
 
-The median (the line inside the box, not the mean), the first and third quartiles (the box edges, whose gap is the IQR), the whisker ends and any outliers. Whiskers stop at the most extreme point within 1.5 × IQR of the box, so they show the minimum and maximum only when no outliers are drawn.
+The median (the line inside the box, not the mean), the first and third quartiles (the box edges, whose gap is the IQR), the whisker ends and any outliers. In the usual Tukey style, whiskers stop at the most extreme point within 1.5 × IQR of the box, so they show the minimum and maximum only when no outliers are drawn.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-values-could-you-infer-from-a-boxplot)
 
@@ -658,7 +658,7 @@ R-squared, the coefficient of determination, is the proportion of variance in th
 
 ### What is adjusted R-squared?
 
-R-squared corrected for the number of predictors: 1 − (1 − R²)(n − 1)/(n − p − 1), with n rows and p predictors. Unlike R², it only rises when a new predictor improves the fit by more than chance would, so it can fall when you add a useless one.
+R-squared corrected for the number of predictors: 1 − (1 − R²)(n − 1)/(n − p − 1), with n rows and p predictors. Unlike R², it rises only when a new predictor improves the fit by more than chance would on average, so it can fall when you add a useless one.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/what-is-adjusted-r-squared)
 
