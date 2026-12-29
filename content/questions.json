@@ -1071,7 +1071,17 @@
       "The median minimizes the sum of absolute errors, Σ |yᵢ − q|; the p-quantile minimizes the pinball loss, which weighs errors unevenly. With p = 0.9, predicting 10 too low costs 0.9 × 10 = 9 and 10 too high costs 0.1 × 10 = 1, so the best guess sits high, at the 90th percentile. Roger Koenker and Gilbert Bassett built quantile regression on this in 1978.",
       "Quantiles describe the tails a mean hides, such as p99 latency. For a 90% prediction interval, fit models at p = 0.05 and p = 0.95 with the quantile loss in scikit-learn's gradient boosting or LightGBM. Sample quantile conventions differ, so tools can disagree slightly."
     ],
-    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "Koenker and Bassett (1978)",
+        "url": "https://doi.org/10.2307/1913643"
+      },
+      {
+        "label": "scikit-learn: GradientBoostingRegressor",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingRegressor.html"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-generalization-of-the-median"
   },
   {
@@ -1088,7 +1098,21 @@
       "Two things go wrong in practice. pivot raises an error when a student has two rows for the same subject, so deduplicate first or use pivot_table with an aggregation such as the mean. And pivoting wide on a column with many values, like one column per day for a year, creates hundreds of columns that are mostly missing; that data usually belongs in long format.",
       "Interview follow-ups: how you would turn event logs, one row per user per event, into model features (aggregate or pivot to one row per user), and which format a seaborn line chart of each subject's score over time needs (long, with subject as the hue; seaborn also takes a wide table and draws one line per column)."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "Wickham (2014), Tidy Data",
+        "url": "https://doi.org/10.18637/jss.v059.i10"
+      },
+      {
+        "label": "pandas: melt",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.melt.html"
+      },
+      {
+        "label": "seaborn: data structures",
+        "url": "https://seaborn.pydata.org/tutorial/data_structure.html"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-difference-between-long-and-wide-format-data"
   },
   {
@@ -1115,7 +1139,17 @@
       "Example: an A/B test of a new checkout page uses α = 0.05 and 80% power to detect a 1-point lift. If the page changes nothing, there is still a 5% chance of declaring a winner, a Type I error. If it adds 1 point, there is a 20% chance of missing it, a Type II error. Across 100 tests of useless changes, about 5 will look significant by luck.",
       "With a fixed sample size, lowering α raises β; reducing both takes more data or a larger effect. Which error is worse depends on the costs: if the null is \"the defendant is innocent\", convicting an innocent person is a Type I error. Jerzy Neyman and Egon Pearson formalized both errors in papers from 1928 on."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "Neyman and Pearson (1928)",
+        "url": "https://doi.org/10.1093/biomet/20A.1-2.175"
+      },
+      {
+        "label": "Neyman and Pearson (1933)",
+        "url": "https://doi.org/10.1098/rsta.1933.0009"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-a-type-i-and-a-type-ii-error"
   },
   {
@@ -1176,7 +1210,13 @@
       "The terms come from Stanley Smith Stevens's 1946 levels of measurement: nominal, ordinal, interval and ratio. Nominal data supports counts and the mode. Ordinal data adds the median, percentiles and rank methods such as Spearman's correlation. A mean of ordinal codes assumes the step from A to B equals the step from D to E, which nothing guarantees.",
       "In machine learning, ordinal features are usually encoded as integers in their natural order, 0 to 3 for education, though a linear model then assumes equal steps. Nominal features get one-hot, target or count encoding, since any order would be invented. Binary features like pass/fail are a gray area: one outcome is better, but either way the column is 0/1."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "Stevens (1946)",
+        "url": "https://doi.org/10.1126/science.103.2684.677"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-difference-of-and-nominal-and-ordinal-feature"
   },
   {
@@ -1384,7 +1424,17 @@
       "For 1, 3, 4, 5, 6, 7, 8, 10, 13, 18 and 31, the median is 7, Q1 = 4.5 and Q3 = 11.5 (NumPy's default; other quartile rules differ slightly), so IQR = 7 and the upper fence is 22. The upper whisker ends at 18; 31 is a lone dot. A median nearer Q1 than Q3 and a longer upper whisker signal right skew.",
       "It hides shape: a bimodal sample and a flat one can share a box, and neither the mean nor the sample size is shown, so overlay the points or use a violin plot. Notches, median ± 1.58 × IQR / √n, help compare medians."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "Matplotlib: boxplot",
+        "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.boxplot.html"
+      },
+      {
+        "label": "NumPy: quantile",
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.quantile.html"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-values-could-you-infer-from-a-boxplot"
   },
   {
@@ -1397,7 +1447,13 @@
       "A further rotation such as varimax is optional, borrowed from factor analysis. It turns the k retained components within the space they span so each variable loads strongly on as few components as possible, making them easier to name. The total explained variance is unchanged but spread out: components explaining 60% and 25% might become 45% and 40%, still 85%.",
       "After varimax the components are no longer ordered by variance and the first no longer captures the maximum, so the property that defines PCA is lost. Rotation never reduces how many components you need, and the rotated scores span the same space, so a linear model fit on them gives identical predictions. Its only purpose is interpretation."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "R: prcomp",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "is-rotation-necessary-in-pca"
   },
   {
@@ -1456,7 +1512,17 @@
       "Take height and weight with a correlation of 0.8, and weight missing completely at random in 30% of rows. A tall and a short person with missing weight both get the average weight, so imputed points sit on a flat line. The variance of weight and the slope of weight on height both shrink by about 30%, and the correlation falls to about 0.8 × √0.7 ≈ 0.67.",
       "To use the correlation, predict missing values from the other columns: regression, k-NN or chained equations (MICE), which inspired scikit-learn's IterativeImputer. Plain regression imputation errs the other way: imputed points fall exactly on the fitted line, overstating the correlation, so add residual noise or use multiple imputation. Fit any imputer on training data only."
     ],
-    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "scikit-learn: imputation of missing values",
+        "url": "https://scikit-learn.org/stable/modules/impute.html"
+      },
+      {
+        "label": "van Buuren and Groothuis-Oudshoorn (2011), mice",
+        "url": "https://doi.org/10.18637/jss.v045.i03"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "does-mean-imputation-takes-into-account-feature-correlation"
   },
   {
@@ -1483,7 +1549,13 @@
       "For a fair coin, 7 heads in 10 flips is unremarkable. After 10,000 flips the standard deviation of the proportion of heads is 0.5/√10,000 = 0.005, so about 95% of the time it lands between 0.49 and 0.51. Jacob Bernoulli proved this case in Ars Conjectandi, published in 1713 after his death; Siméon Denis Poisson named the law in 1837.",
       "The classic follow-up is the gambler's fallacy. The law does not say a run of tails will be balanced by extra heads: the gap between the count of heads and n/2 typically grows, like √n, and only the proportion settles. The central limit theorem then describes the shape of the fluctuations around the expected value."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "Seneta (2013), history of the law of large numbers",
+        "url": "https://doi.org/10.3150/12-BEJSP12"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-law-of-large-numbers"
   },
   {
@@ -1591,7 +1663,17 @@
       "Monthly temperatures in a city show strong positive autocorrelation at lag 12, since January resembles last January, and strong negative autocorrelation at lag 6, January against July. The ACF of daily retail sales often spikes at lag 7, a weekly cycle. For white noise, about 95% of sample autocorrelations fall within ±2/√n, the bands R draws on an ACF plot (statsmodels widens its bands with the lag by default).",
       "In practice, ACF and partial ACF plots guide the choice of ARIMA orders. Autocorrelated regression residuals break the independence assumption, so standard errors usually come out too small and p-values too optimistic; the Durbin-Watson and Ljung-Box tests check for this. It is also why a random train-test split leaks information in time series."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "R: plot.acf",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/plot.acf.html"
+      },
+      {
+        "label": "statsmodels: plot_acf",
+        "url": "https://www.statsmodels.org/stable/generated/statsmodels.graphics.tsaplots.plot_acf.html"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-autocorrelation"
   },
   {
@@ -1688,7 +1770,13 @@
       "Example: P is a fair coin, (0.5, 0.5), and Q is a biased one, (0.9, 0.1). KL(P ‖ Q) = 0.5 ln(0.5/0.9) + 0.5 ln(0.5/0.1) = 0.51 nats, but KL(Q ‖ P) = 0.9 ln(0.9/0.5) + 0.1 ln(0.1/0.5) = 0.37 nats. The order matters. If Q gives zero probability to something P can produce, KL(P ‖ Q) is infinite.",
       "It shows up across machine learning: the regularizer in a variational autoencoder's loss, the penalty that keeps an RLHF-tuned model close to its reference, the objective t-SNE minimizes, and, summed in both directions, the population stability index used to monitor drift. Fitting Q by minimizing KL(P ‖ Q) spreads it to cover all of P's modes; minimizing KL(Q ‖ P) locks onto one. Solomon Kullback and Richard Leibler introduced it in 1951."
     ],
-    "updated": "2026-10-19",
+    "sources": [
+      {
+        "label": "Kullback and Leibler (1951)",
+        "url": "https://doi.org/10.1214/aoms/1177729694"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-kl-divergence"
   },
   {
@@ -1701,7 +1789,13 @@
       "Example: P = (0.5, 0.5, 0) and Q = (0, 0.5, 0.5) over three categories. KL(P ‖ Q) is infinite, since P puts mass on the first category where Q has none. The mixture is M = (0.25, 0.5, 0.25), and KL(P ‖ M) = KL(Q ‖ M) = 0.5 ln 2, so JSD = 0.35 nats, or exactly 0.5 bits: halfway between identical (0) and fully disjoint (1 bit).",
       "Because it is bounded, the same threshold means the same thing for every feature, which makes it a common drift metric in model monitoring. It is also what the original GAN objective minimizes when the discriminator is optimal (Goodfellow et al., 2014). When the distributions don't overlap at all it stays stuck at its maximum and gives no gradient, one motivation for the Wasserstein GAN."
     ],
-    "updated": "2026-10-19",
+    "sources": [
+      {
+        "label": "Goodfellow et al. (2014)",
+        "url": "https://arxiv.org/abs/1406.2661"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-jensen-shannon-divergence"
   },
   {
@@ -1714,7 +1808,13 @@
       "Example: a drift check compares 10,000 transaction amounts from training with 10,000 from last week and gets D = 0.03. With samples that large, the 5% critical value is about 0.019, and the p-value is about 0.0002, so the shift is significant. Yet the two CDFs never differ by more than 3 percentage points, which may not matter at all to the model.",
       "That is the point interviewers press: with big samples almost any difference is significant, so in monitoring, threshold on D itself or use a distance such as Wasserstein rather than the p-value. The test assumes continuous data (ties make the two-sample test conservative), so use chi-squared for categorical features, and it is least sensitive in the tails, where Anderson-Darling does better. Andrey Kolmogorov published the one-sample test in 1933, Nikolai Smirnov the two-sample version in 1939."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "SciPy: ks_2samp",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-kolmogorov-smirnov-test"
   },
   {
@@ -1821,7 +1921,17 @@
       "Example: countries that eat more chocolate have won more Nobel prizes per capita, with a correlation of about 0.79 across 23 countries (Messerli, New England Journal of Medicine, 2012). Chocolate doesn't make laureates; national wealth is a plausible confounder that raises both chocolate consumption and research funding.",
       "Randomized experiments, such as A/B tests, settle causation because assignment can't depend on anything else. With observational data, causal inference methods such as matching, difference-in-differences, instrumental variables and regression discontinuity get closer under stated assumptions. A good follow-up: smoking was shown to cause lung cancer without a randomized trial, from the strength, consistency and dose-response of the evidence that Austin Bradford Hill summarized in 1965."
     ],
-    "updated": "2026-10-20",
+    "sources": [
+      {
+        "label": "Messerli (2012)",
+        "url": "https://doi.org/10.1056/NEJMon1211064"
+      },
+      {
+        "label": "Hill (1965)",
+        "url": "https://doi.org/10.1177/003591576505800503"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "why-doesnt-correlation-imply-causation"
   },
   {
@@ -1834,7 +1944,21 @@
       "Example: in 1973 the University of California, Berkeley admitted about 44% of 8,442 male graduate applicants and 35% of 4,321 female ones. Department by department, women were admitted at similar or higher rates. Women applied more often to competitive departments that admitted few applicants of either sex, which pulled their overall rate down (Bickel, Hammel and O'Connell, Science, 1975).",
       "Which table to trust depends on the causal structure and on the question. If the third variable is a confounder, a common cause of the grouping and the outcome, compare within groups. If it lies on the causal path, a mediator, the aggregate gives the total effect and the within-group tables the direct one. Department choice at Berkeley is a mediator, because sex shaped which departments people applied to; the departmental tables are the right ones there because the question was whether committees treated men and women differently, a direct effect. In product analytics it shows up as mix shift: average order value can fall overall while rising in every country, simply because traffic moved toward a lower-value country."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "Bickel, Hammel and O'Connell (1975)",
+        "url": "https://doi.org/10.1126/science.187.4175.398"
+      },
+      {
+        "label": "Simpson (1951)",
+        "url": "https://doi.org/10.1111/j.2517-6161.1951.tb00088.x"
+      },
+      {
+        "label": "Yule (1903)",
+        "url": "https://doi.org/10.1093/biomet/2.2.121"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-simpsons-paradox"
   },
   {
@@ -1847,7 +1971,17 @@
       "Examples: salaries are right-skewed, so the mean sits above the median because a few very high salaries pull it up. The exponential distribution has skewness 2 and excess kurtosis 6; the uniform distribution has skewness 0 and excess kurtosis −1.2, lighter tails than a normal. Note that pandas' kurt() returns excess kurtosis and SciPy's kurtosis() does by default, so a normal sample scores near 0, not 3; the two disagree on small samples because pandas corrects for bias and SciPy by default does not.",
       "Why interviewers care: a skewed target often fits better after a log transform, and skew makes the mean a poor summary. Heavy tails mean outliers are part of the distribution, not errors, and models that assume normal tails, like many risk models, underestimate extreme events. Both statistics are noisy in small samples, especially kurtosis, which a single outlier can dominate."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "SciPy: kurtosis",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kurtosis.html"
+      },
+      {
+        "label": "pandas: Series.kurt",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.kurt.html"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-do-skewness-and-kurtosis-measure"
   },
   {
@@ -1915,7 +2049,17 @@
       "Example: a coin lands heads 7 times in 10 flips. The likelihood is p⁷(1 − p)³, its log is 7 ln p + 3 ln(1 − p), and the derivative 7/p − 3/(1 − p) is zero at p = 0.7, the sample proportion. After a single flip that lands heads, the estimate is p = 1, which shows how maximum likelihood overfits tiny samples.",
       "Connections interviewers expect: minimizing squared error is maximum likelihood under Gaussian noise, and minimizing cross-entropy is maximum likelihood for a Bernoulli or categorical outcome. Under regularity conditions the estimator is consistent and asymptotically normal, but it can be biased: the MLE of a normal variance divides by n, not n − 1. Adding a prior gives the MAP estimate, which is where L2 and L1 regularization come from. Ronald Fisher developed the method between 1912 and 1922."
     ],
-    "updated": "2026-10-20",
+    "sources": [
+      {
+        "label": "Fisher (1922)",
+        "url": "https://doi.org/10.1098/rsta.1922.0009"
+      },
+      {
+        "label": "Aldrich (1997), Fisher and maximum likelihood",
+        "url": "https://doi.org/10.1214/ss/1030037906"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-maximum-likelihood-estimation"
   },
   {
@@ -1970,7 +2114,13 @@
       "Example: an A/B test reports 10 metrics. Without a correction, the chance that at least one moves \"significantly\" by luck alone is about 40% if the tests are independent. Bonferroni tests each metric at 0.05/10 = 0.005, so a metric with p = 0.01 no longer counts.",
       "Its weakness is that it is conservative, more so when the tests are correlated, so real effects get missed. Holm's step-down method (1979) controls the same error rate and always rejects at least as many hypotheses. When screening many hypotheses, as in genomics or feature selection, the Benjamini-Hochberg procedure (1995) controls the false discovery rate instead, the expected share of false positives among the discoveries, and keeps far more power."
     ],
-    "updated": "2026-10-20",
+    "sources": [
+      {
+        "label": "Benjamini and Hochberg (1995)",
+        "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-bonferroni-correction"
   },
   {
@@ -2077,7 +2227,17 @@
       "Example: group A is 3, 5, 8, 12 and group B is 1, 2, 4, 6. Of the 16 pairs, A wins 13, so U = 13 and A beats B 81% of the time, though with four values per group the exact two-sided p is 0.2. Change A's 12 to 120 and U and p stay exactly the same, while Welch's t-test p moves from 0.16 to 0.36.",
       "A common interview trap: it is often called a test of medians, but that only holds if the two distributions have the same shape. It answers whether one group tends to produce larger values. For paired data, such as the same users before and after, use the Wilcoxon signed-rank test instead."
     ],
-    "updated": "2026-10-23",
+    "sources": [
+      {
+        "label": "Mann and Whitney (1947)",
+        "url": "https://doi.org/10.1214/aoms/1177730491"
+      },
+      {
+        "label": "Wilcoxon (1945)",
+        "url": "https://doi.org/10.2307/3001968"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-mann-whitney-u-test"
   },
   {
@@ -2090,7 +2250,21 @@
       "Example: eight users complete a task before and after a redesign, and their time differences in seconds are −3, −5, −1, −8, +2, −6, −4 and −7. The absolute differences rank 1 to 8, and the only positive difference has rank 2, so W⁺ = 2 and W⁻ = 34. Only 3 of the 256 equally likely sign patterns give a positive sum of 2 or less, so the exact two-sided p = 6/256 ≈ 0.023.",
       "Follow-ups: zero differences are dropped in Wilcoxon's original version, while Pratt's variant keeps them in the ranking; the sign test, which only counts positive and negative differences, needs even fewer assumptions but usually has less power (it can win when the differences have very heavy tails); and for independent groups the matching test is the Mann-Whitney U test."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "Wilcoxon (1945)",
+        "url": "https://doi.org/10.2307/3001968"
+      },
+      {
+        "label": "Pratt (1959)",
+        "url": "https://doi.org/10.1080/01621459.1959.10501526"
+      },
+      {
+        "label": "SciPy: wilcoxon",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-wilcoxon-signed-rank-test"
   },
   {
@@ -2103,7 +2277,17 @@
       "Ronald Fisher's own example, from The Design of Experiments (1935), is the lady tasting tea. A colleague, Muriel Bristol, claimed she could tell whether milk was poured before or after the tea. She is given 8 cups, 4 of each kind, and told to pick the 4 milk-first cups. There are C(8, 4) = 70 ways to choose 4 cups, so picking all 4 correctly by guessing has probability 1/70 ≈ 0.014, which is the one-sided p-value.",
       "Follow-ups: because the p-value can only take a few discrete values, the test is conservative, rejecting less often than α; Barnard's test is a more powerful alternative for 2 × 2 tables; the Fisher-Freeman-Halton test extends it to larger tables; and with large counts the chi-square test gives nearly the same answer much faster."
     ],
-    "updated": "2026-10-23",
+    "sources": [
+      {
+        "label": "Barnard (1945)",
+        "url": "https://doi.org/10.1038/156177a0"
+      },
+      {
+        "label": "Freeman and Halton (1951)",
+        "url": "https://doi.org/10.1093/biomet/38.1-2.141"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-fishers-exact-test"
   },
   {
@@ -2222,7 +2406,13 @@
       "Example: ten order values, 12, 15, 9, 22, 30, 11, 14, 18, 95 and 16, have a median of 15.5. Resampling them 10,000 times and taking the 2.5th and 97.5th percentiles of the resampled medians gives a 95% interval of about 12 to 24. On average a resample leaves out (1 − 1/10)¹⁰ ≈ 35% of the original points, approaching 1/e ≈ 37% for large samples, which is where a random forest's out-of-bag rows come from.",
       "Limits: the bootstrap assumes independent observations, so time series need a block bootstrap that resamples runs of consecutive points; it does poorly for extremes such as a maximum; and with very small samples it can only reproduce what little the data show. In machine learning, bagging trains one model on each bootstrap sample."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "Efron (1979)",
+        "url": "https://doi.org/10.1214/aos/1176344552"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-bootstrapping-in-statistics"
   },
   {
@@ -2235,7 +2425,17 @@
       "Example: ten tests give p-values of 0.001, 0.008, 0.012, 0.03, 0.041, 0.09, 0.2, 0.4, 0.6 and 0.9. With q = 0.05, the thresholds are 0.005, 0.010, 0.015, 0.020 and so on. The first three p-values sit under their thresholds and the fourth, 0.03, is above 0.020, as is every later one, so the procedure rejects three hypotheses. Bonferroni, which tests each against 0.05 / 10 = 0.005, rejects only one.",
       "It is guaranteed when the tests are independent or positively dependent in a specific sense, positive regression dependence (Benjamini and Yekutieli, 2001); the Benjamini-Yekutieli variant works under any dependence at the cost of power. It is standard in genomics, where thousands of genes are tested at once, and useful in A/B testing when an experiment tracks many metrics or segments."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "Benjamini and Hochberg (1995)",
+        "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
+      },
+      {
+        "label": "Benjamini and Yekutieli (2001)",
+        "url": "https://doi.org/10.1214/aos/1013699998"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-benjamini-hochberg-procedure"
   },
   {
@@ -2248,7 +2448,17 @@
       "Example: test 20 independent metrics in an experiment with no real effect, and the chance that at least one comes out significant is 1 − 0.95²⁰ ≈ 64%. Simmons, Nelson and Simonsohn showed in 2011 that combining four common flexible choices, such as adding a covariate or collecting more data after a first look, pushed the false positive rate in their simulations to about 61%.",
       "Fixes interviewers expect: decide the primary metric, sample size and analysis before the test, or pre-register them; correct for multiple comparisons; don't stop an A/B test the first time it looks significant unless you use a sequential method built for repeated looks; and report every analysis you ran, including the ones that didn't work."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "Simmons, Nelson and Simonsohn (2011)",
+        "url": "https://doi.org/10.1177/0956797611417632"
+      },
+      {
+        "label": "Gelman and Loken (2013)",
+        "url": "https://sites.stat.columbia.edu/gelman/research/unpublished/p_hacking.pdf"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-p-hacking"
   },
   {
@@ -2261,7 +2471,13 @@
       "Example: the adjusted metric's variance is the original times 1 − ρ², where ρ is the correlation between X and Y. If last month's spend correlates 0.6 with spend during the test, variance falls by 36%, and since the required sample size scales with variance, the test needs about 64% of the users. With a correlation of 0.8, it needs only 36%.",
       "Follow-ups: CUPED is equivalent to regression adjustment, as in ANCOVA; new users have no pre-period data, so a simple fix gives them the covariate's mean, which leaves their metric unadjusted (the original paper adds an indicator for having pre-period data); and later variants such as DoorDash's CUPAC use a machine learning prediction of the outcome as the covariate to get a higher correlation."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "Deng, Xu, Kohavi and Walker (2013)",
+        "url": "https://doi.org/10.1145/2433396.2433413"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-cuped-in-a-b-testing"
   },
   {
@@ -2274,7 +2490,13 @@
       "Example: a feature launches in city A but not city B. Weekly orders in A go from 1,000 to 1,300, and in B from 800 to 960. Comparing A before and after credits the feature with 300 orders; subtracting B's change of 160 gives a difference-in-differences estimate of 140. If the trends are proportional rather than additive, compare logs instead: A grew 30% and B 20%, an effect of about 8%.",
       "The classic study is Card and Krueger's 1994 comparison of fast-food employment in New Jersey, which raised its minimum wage, and neighboring Pennsylvania, which did not. Check parallel trends with several pre-periods, watch for anything else that changed in only one group at the same time, and consider synthetic control when no single group is a good comparison."
     ],
-    "updated": "2026-10-23",
+    "sources": [
+      {
+        "label": "Card and Krueger, NBER working paper 4509",
+        "url": "https://doi.org/10.3386/w4509"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-difference-in-differences"
   },
   {
@@ -2287,7 +2509,25 @@
       "Example: you can't force users to adopt a feature, but you can randomly show half of them a prompt to try it. Adoption is 60% with the prompt and 20% without, and revenue per user is 10.80 against 10.00. The random prompt is the instrument: (10.80 − 10.00) / (0.60 − 0.20) = 2.00 per user, the effect on users who adopt because of the prompt, called the local average treatment effect.",
       "Philip Wright used the idea in 1928 to estimate supply and demand for animal and vegetable oils. Angrist and Krueger's 1991 study used quarter of birth, which shifts years of schooling through school-entry and compulsory attendance rules, to estimate the return to education. Angrist and Imbens shared the 2021 economics Nobel for this line of work, with David Card."
     ],
-    "updated": "2026-10-23",
+    "sources": [
+      {
+        "label": "Angrist and Krueger (1991)",
+        "url": "https://doi.org/10.2307/2937954"
+      },
+      {
+        "label": "Stock and Trebbi (2003), on Philip Wright",
+        "url": "https://doi.org/10.1257/089533003769204416"
+      },
+      {
+        "label": "Staiger and Stock (1997)",
+        "url": "https://doi.org/10.2307/2171753"
+      },
+      {
+        "label": "Nobel Prize: 2021 economics press release",
+        "url": "https://www.nobelprize.org/prizes/economic-sciences/2021/press-release/"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-an-instrumental-variable"
   },
   {
@@ -2300,7 +2540,17 @@
       "Example: customers who spend $500 or more in a year get a loyalty tier. Fitting next-year spend against this year's spend, the line from the left predicts $520 at $500, and the line from the right starts at $560. The estimated effect of the tier, for customers near the cutoff, is $40.",
       "Interview follow-ups: the estimate is local, so it may not hold for customers far from the cutoff; the design breaks if people can manipulate their score to land just above it, which a jump in the number of units at the cutoff reveals (McCrary's density test); and results should be checked across bandwidths."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "Thistlethwaite and Campbell (1960)",
+        "url": "https://doi.org/10.1037/h0044319"
+      },
+      {
+        "label": "McCrary (2008)",
+        "url": "https://doi.org/10.1016/j.jeconom.2007.05.005"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-regression-discontinuity-design"
   },
   {
@@ -4305,7 +4555,13 @@
       "In standardized units the regression line is z_y = r · z_x. With r = 0.5, the sons of very tall fathers are still tall, but on average only half as far from the mean. This happens whenever |r| is below 1, because part of any extreme value is luck that does not carry over.",
       "It is not a force that makes families more average, and it runs both ways: the fathers of sons 2 standard deviations above the mean are also only about 1 above on average. Francis Galton described it in 1886 from the heights of parents and their adult children. Forgetting it leads to false conclusions, such as crediting a treatment for the improvement of patients who were chosen because they were at their worst."
     ],
-    "updated": "2026-12-16",
+    "sources": [
+      {
+        "label": "Galton (1886)",
+        "url": "https://doi.org/10.2307/2841583"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-regression-to-the-mean"
   },
   {
@@ -4331,7 +4587,17 @@
       "Francis Anscombe published four small datasets in 1973, each with 11 points. All four have the same means (9 for x, about 7.5 for y), nearly the same variances, the same correlation of about 0.816 and the same fitted line, y = 3 + 0.5x.",
       "Plotted, they are nothing alike. One is an ordinary noisy linear trend, one is a smooth curve, one is a perfect line thrown off by a single outlier, and in the last every x is the same except for one point that creates the whole correlation. A correlation and a regression line summarize a linear pattern; they cannot tell you whether the pattern is there. The Datasaurus Dozen (2017) makes the same point with thirteen datasets, one of them shaped like a dinosaur."
     ],
-    "updated": "2026-12-16",
+    "sources": [
+      {
+        "label": "Anscombe (1973)",
+        "url": "https://doi.org/10.1080/00031305.1973.10478966"
+      },
+      {
+        "label": "Matejka and Fitzmaurice (2017)",
+        "url": "https://doi.org/10.1145/3025453.3025912"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-anscombes-quartet"
   },
   {
@@ -4396,7 +4662,13 @@
       "Averaging removes the variation between people inside each group, which is often most of the variation there is. What remains is a smooth pattern between group means, so correlations of averages run high. In W. S. Robinson's 1950 study of the 1930 US census, being foreign-born and being illiterate had a correlation of +0.12 among individuals, yet across states the percentage foreign-born and the percentage illiterate correlated at −0.53: immigrants tended to settle in states where literacy was higher.",
       "So a country-level r of 0.8 does not mean that income accounts for most of the differences in how long individual people live. The safe statement stays at the level of the data: richer countries tend to have longer-lived populations. To learn about individuals, you need individual-level data."
     ],
-    "updated": "2026-12-16",
+    "sources": [
+      {
+        "label": "Robinson (1950)",
+        "url": "https://doi.org/10.2307/2087176"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "what-is-the-ecological-fallacy"
   },
   {
@@ -4409,7 +4681,21 @@
       "Two series that both drift the same way line up whether or not they are related. In Tyler Vigen's well-known example, the divorce rate in Maine and US margarine consumption per person both fell between 2000 and 2009 and correlate at 0.99. The shared decline does most of the work; the rest is selection, because the pair was picked from about 25,000 series for the closest match.",
       "The fix is to remove the trend before correlating: use differences (this period minus the last), growth rates or the residuals from a fitted trend. If the changes still move together, and the pair was not picked out of thousands, the link deserves attention. Vigen's pair fails the second test: its year-to-year changes still correlate at 0.93, which is what choosing the best match over ten points does. Two random walks show the same effect without any trend, because each wanders far from its mean. Udny Yule showed this in 1926 under the name nonsense correlations, and Granger and Newbold called the regression version spurious regression in 1974."
     ],
-    "updated": "2026-12-28",
+    "sources": [
+      {
+        "label": "Tyler Vigen: margarine and divorce in Maine",
+        "url": "https://tylervigen.com/spurious/correlation/5920_per-capita-consumption-of-margarine_correlates-with_the-divorce-rate-in-maine"
+      },
+      {
+        "label": "Yule (1926)",
+        "url": "https://doi.org/10.2307/2341482"
+      },
+      {
+        "label": "Granger and Newbold (1974)",
+        "url": "https://doi.org/10.1016/0304-4076(74)90034-7"
+      }
+    ],
+    "updated": "2026-12-29",
     "slug": "spurious-correlation-between-time-series"
   },
   {
