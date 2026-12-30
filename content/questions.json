@@ -54,7 +54,13 @@
       "Take the kernel (x·z)² with x = (1, 2) and z = (3, 1): x·z = 5, so K = 25. The map φ(x) = (x₁², √2 x₁x₂, x₂²) gives (1, 2√2, 4) and (9, 3√2, 1), whose dot product is 9 + 12 + 4 = 25: the same number, without building the vectors. The RBF kernel's φ is infinite-dimensional, so only the kernel can use it.",
       "To choose, use linear when features far outnumber samples, as with TF-IDF text; otherwise start with RBF, scikit-learn's default. Tune C and γ on a log grid; a large γ makes the boundary wiggly. Scale features first. The sigmoid kernel, tanh(γ x·z + r), is not positive semi-definite for all parameters and is rarely used."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "scikit-learn: SVC",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "name-three-types-of-kernels-in-svm"
   },
   {
@@ -67,7 +73,13 @@
       "Pre-pruning stops the tree from growing in the first place, with limits such as max_depth, min_samples_split, min_samples_leaf or a minimum impurity decrease. Post-pruning grows the full tree and then cuts it back. The standard method is cost-complexity pruning, used by CART and exposed in scikit-learn as ccp_alpha, which trades the tree's error against its number of leaves; you pick the strength by cross-validation, and scikit-learn's default of 0 does no pruning.",
       "Pruned trees are smaller, faster and easier to explain. Ensembles change the picture: random forests usually grow deep, unpruned trees and rely on averaging to cut variance, while gradient boosting uses shallow trees that are effectively pre-pruned."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "scikit-learn: DecisionTreeClassifier",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-pruning-in-a-decision-tree"
   },
   {
@@ -94,7 +106,17 @@
       "Use forward-chaining, or walk-forward, validation instead: every training window ends before its test window begins. With 60 months of data, scikit-learn's TimeSeriesSplit with five splits trains on months 1 to 10, tests on 11 to 20, then trains on 1 to 20, tests on 21 to 30, and so on up to training on 1 to 50 and testing on 51 to 60.",
       "Follow-ups: leave a gap between train and test when features use lags or labels look ahead, match the test window to the forecast horizon, and use a fixed-length rolling window if old data goes stale. A nuance: Bergmeir, Hyndman and Koo (2018) showed standard k-fold is valid for purely autoregressive models with uncorrelated errors."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "scikit-learn: TimeSeriesSplit",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+      },
+      {
+        "label": "Bergmeir, Hyndman and Koo (2018)",
+        "url": "https://doi.org/10.1016/j.csda.2017.11.003"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "would-you-use-k-fold-cross-validation-on-time-series-data-explain"
   },
   {
@@ -134,7 +156,13 @@
       "Example: a payment_method feature with values card, cash and wallet becomes three columns, is_card, is_cash and is_wallet. A cash payment is [0, 1, 0] and a wallet payment is [0, 0, 1]. Every pair of categories ends up equally far apart, so the encoding implies no order, which is what a nominal feature needs.",
       "Interviewers often ask about the dummy variable trap. In a linear model with an intercept, the k columns always sum to 1 and are perfectly collinear with it, so you keep k − 1 columns and the dropped category becomes the baseline. In production, plan for categories never seen in training: scikit-learn's OneHotEncoder with handle_unknown='ignore' encodes them as all zeros. High-cardinality features usually need other encodings."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "scikit-learn: OneHotEncoder",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-one-hot-encoding"
   },
   {
@@ -147,7 +175,21 @@
       "Rare categories give noisy means, so they are shrunk toward the global mean: encoding = (n · category_mean + m · global_mean) / (n + m), with n the category's row count and m the strength. With a global rate of 0.10 and m = 20, a city with 3 conversions in 4 rows gets (3 + 2) / 24 ≈ 0.21 instead of 0.75, while one with 2,000 rows at 0.12 stays near 0.12.",
       "Leakage is the usual follow-up. If a row's own label feeds its encoding, a category seen once is encoded as its own answer. Compute encodings out of fold, as scikit-learn's TargetEncoder does in fit_transform, or use CatBoost's ordered target statistics. Daniele Micci-Barreca described the method, with empirical Bayes shrinkage, in 2001."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "Micci-Barreca (2001)",
+        "url": "https://doi.org/10.1145/507533.507538"
+      },
+      {
+        "label": "scikit-learn: TargetEncoder",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html"
+      },
+      {
+        "label": "Prokhorenkova et al. (2017), CatBoost",
+        "url": "https://arxiv.org/abs/1706.09516"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-target-encoding"
   },
   {
@@ -239,7 +281,13 @@
       "For a binary problem it is a 2 × 2 table. Example: on 100 test cases a model gets 40 true positives, 10 false positives, 5 false negatives and 45 true negatives. Accuracy is 85/100 = 0.85, precision is 40/50 = 0.80 and recall is 40/45 ≈ 0.89. With k classes it becomes a k × k table, and the off-diagonal cells show which classes get mistaken for which.",
       "Watch the layout: scikit-learn puts true labels on rows and predictions on columns, so its binary output is [[TN, FP], [FN, TP]], while some textbooks transpose it. In clustering, cluster IDs are arbitrary, so even when labels exist you compare clusters to them with a contingency table and scores such as the adjusted Rand index."
     ],
-    "updated": "2026-10-12",
+    "sources": [
+      {
+        "label": "scikit-learn: confusion_matrix",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "confusion-matrix-should-be-used-for-supervised-or-unsupervised-learning-problems"
   },
   {
@@ -252,7 +300,17 @@
       "In binary AdaBoost each example carries a weight. A stump with weighted error ε = 0.3 gets a vote of α = ½ ln((1 − ε)/ε) ≈ 0.42; the weights of the examples it got wrong are multiplied by e^α ≈ 1.53, the rest by e^−α ≈ 0.65, then all are renormalized. The mistakes go from 30% of the weight to exactly 50%, so the next stump targets them.",
       "It came from theory: Kearns and Valiant asked in the late 1980s whether weak learners can always be made strong, Schapire proved it in 1990, and Freund and Schapire introduced AdaBoost in 1995. Boosting mainly cuts bias but can overfit noisy labels; tune the number of rounds, often by early stopping."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "Schapire (1990), The Strength of Weak Learnability",
+        "url": "https://doi.org/10.1007/BF00116037"
+      },
+      {
+        "label": "Freund and Schapire (1995)",
+        "url": "https://doi.org/10.1007/3-540-59119-2_166"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-boosting-when-referring-to-machine-learning-algorithms"
   },
   {
@@ -337,7 +395,13 @@
       "Validation loss is noisy, so you wait a set number of epochs, the patience. Suppose it reads 0.52, 0.41, 0.36, 0.34, 0.35, 0.33, 0.34, 0.36 and 0.37 over nine epochs. Stopping at the first rise, epoch 5, would miss the better epoch 6. With a patience of 3, training ends after epoch 9 and the epoch 6 weights are restored.",
       "Interviewers ask why it counts as regularization: it limits how far the weights move from their small initial values, and for a quadratic loss trained by gradient descent it acts much like an L2 penalty. The epoch count is now tuned on validation data, so report results on a test set. Keras's EarlyStopping keeps the last weights unless restore_best_weights=True."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "Keras: EarlyStopping",
+        "url": "https://keras.io/api/callbacks/early_stopping/"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-early-stopping"
   },
   {
@@ -378,7 +442,13 @@
       "The trees differ because each is grown on a bootstrap sample of the rows, and each split may only consider a random subset of the features, often √p of p, so 8 of 64. Example: 500 trees predict whether a customer will churn: 340 vote yes and 160 no, so the forest predicts churn with a score of 0.68.",
       "Common follow-ups: why it needs little tuning (more trees cost time but do not overfit), and why impurity-based feature importance favors features with many distinct values, making permutation importance safer. A surprising limit: a regression forest outputs averages of training targets, so it can never predict outside the range of targets it was trained on."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "scikit-learn: random forests",
+        "url": "https://scikit-learn.org/stable/modules/ensemble.html#random-forests"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "explain-the-basic-concept-of-random-forest"
   },
   {
@@ -391,7 +461,25 @@
       "Feature sampling matters when one feature dominates. Bagged trees would nearly all split on it at the root, so they would look alike and share mistakes. With 25 features and 5 candidates per split, the strong feature is available at a given split only 20% of the time, so the trees decorrelate, and averaging decorrelated trees cuts variance far more.",
       "Tin Kam Ho's 1995 \"random decision forests\" grew each tree on one random feature subset; Leo Breiman's 2001 paper \"Random Forests\" combined bootstrap rows with per-split sampling, the version libraries implement. Defaults differ: scikit-learn's classifier tries √p features per split, but its regressor uses all p, which is bagging unless you lower max_features."
     ],
-    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "Ho (1995), Random Decision Forests",
+        "url": "https://doi.org/10.1109/ICDAR.1995.598994"
+      },
+      {
+        "label": "Breiman (2001), Random Forests",
+        "url": "https://doi.org/10.1023/A:1010933404324"
+      },
+      {
+        "label": "scikit-learn: RandomForestClassifier",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html"
+      },
+      {
+        "label": "scikit-learn: RandomForestRegressor",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-does-random-means-in-the-random-forest-term"
   },
   {
@@ -465,7 +553,21 @@
       "The mechanism is clearest with squared loss ½ ‖y − Xw‖² and orthonormal features (XᵀX = I). Each weight then has a closed form: ŵ = sign(β̂) · max(|β̂| − λ₁, 0) / (1 + 2λ₂), where β̂ is the least-squares estimate. With λ₁ = λ₂ = 0.5, estimates of 4.0, 0.3 and −2.0 become 1.75, 0 and −0.75: lasso's thresholding, then ridge's proportional shrinkage.",
       "Watch the naming: in scikit-learn, alpha is the overall strength and l1_ratio the L1 share (1 is lasso, 0 is ridge), while in R's glmnet, alpha is the L1 share and lambda the strength. Tune both by cross-validation after scaling the features, for example with ElasticNetCV, which searches alpha by default and l1_ratio only when given a list. It suits wide data such as gene expression, where features outnumber samples and come in correlated groups: lasso selects at most n features from n samples, while elastic net can keep more."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "Zou and Hastie (2005)",
+        "url": "https://doi.org/10.1111/j.1467-9868.2005.00503.x"
+      },
+      {
+        "label": "scikit-learn: ElasticNet",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNet.html"
+      },
+      {
+        "label": "R: glmnet",
+        "url": "https://glmnet.stanford.edu/reference/glmnet.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-elastic-net-regularization"
   },
   {
@@ -534,7 +636,13 @@
       "Example: 30% of mail is spam; 'free' appears in 40% of spam and 5% of normal mail, 'winner' in 20% and 1%. With just these two features, an email containing both scores 0.3 × 0.4 × 0.2 = 0.024 for spam and 0.7 × 0.05 × 0.01 = 0.00035 for normal, so P(spam) ≈ 0.986. Words that usually appear together get counted twice.",
       "Why does it work at all? Classification only needs the right class to score highest, and Domingos and Pazzani showed in 1997 that naive Bayes can be optimal under zero-one loss despite strong dependence, though its probabilities are often too extreme. Textbooks that call the features equally important mean each likelihood enters the product once, with no weights fitted across features."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "Domingos and Pazzani (1997)",
+        "url": "https://doi.org/10.1023/A:1007413511361"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "why-is-naive-bayes-naive"
   },
   {
@@ -614,7 +722,13 @@
       "Example: an income coefficient of 0.00002 per dollar becomes 0.02 per thousand dollars, and w·x is identical. Standardizing makes the coefficient w·σ; the intercept absorbs w·μ. A penalty changes this: an L2 penalty λ Σ wᵢ² barely touches the tiny coefficient of a feature in dollars but shrinks one on a 0 to 1 scale hard, so units, not signal, decide what gets shrunk. scikit-learn's LogisticRegression applies an L2 penalty by default (alpha = 1.0; before version 1.10 its inverse, C = 1.0), so there scaling does change the model.",
       "Unscaled features also slow gradient-based solvers. A typical follow-up asks which models need scaling: KNN, SVMs, PCA, k-means and penalized models do; trees do not. Fit the scaler on training data only."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "scikit-learn: LogisticRegression",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "standardization-of-features-is-required-before-training-a-logistic-regression"
   },
   {
@@ -643,7 +757,13 @@
       "That is why bagging helps unstable, high-variance learners such as deep decision trees and does little for stable ones like linear regression. A random forest is bagged trees plus a random subset of features at each split, which lowers ρ. The models train in parallel, and adding more of them does not cause overfitting.",
       "Interviewers usually follow up with boosting, the other main ensemble family. Boosting trains models one after another, each focusing on the examples the ensemble so far gets wrong, and mainly reduces bias rather than variance. So bagging wants strong, unstable base models, while boosting wants weak ones such as one-split stumps."
     ],
-    "updated": "2026-11-03",
+    "sources": [
+      {
+        "label": "Breiman (1996), Bagging Predictors",
+        "url": "https://doi.org/10.1007/BF00058655"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-bagging"
   },
   {
@@ -725,7 +845,13 @@
       "Example: if t = x + 2y, the coefficients (1, 2, 0), (0, 1, 1) and (3, 4, −2) on (x, y, z) give identical predictions. Since x + y − z = 0, any multiple of (1, 1, −1) can be added without changing the fit, so 'the effect of z' has no answer.",
       "R's lm reports NA for one coefficient, while NumPy's lstsq and scikit-learn return the minimum-norm solution, here (0, 1, 1); a literal matrix inverse may fail or return huge, meaningless numbers. Drop z or use ridge regression. Common follow-ups: the dummy variable trap, one-hot columns for every category plus an intercept, and z = x + y + small noise, which fits but gives unstable coefficients."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "NumPy: linalg.lstsq",
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@Al_Grigor",
     "slug": "what-happens-to-our-linear-regression-if-we-have-columns-x-y-z-and-z-is-a-sum-of-x-and-y"
   },
@@ -757,7 +883,17 @@
       "Example: a 100-word article among 1,000 documents. 'Learning' appears 5 times and occurs in 100 documents: tf = 0.05, idf = log₁₀(1000/100) = 1, weight 0.05. 'The' appears 6 times but occurs in all 1,000: idf = log₁₀(1000/1000) = 0, weight 0. Karen Spärck Jones introduced IDF in 1972.",
       "Why the log? Without it, a word in 1 document would outweigh one in 10 by a factor of 10; here log₁₀ makes it 3 against 2. Libraries vary: by default scikit-learn uses raw counts, a smoothed natural-log idf plus 1, and unit-length rows, so its numbers differ. Fit IDF on training documents only. TF-IDF ignores word order and meaning."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "Spärck Jones (1972)",
+        "url": "https://doi.org/10.1108/eb026526"
+      },
+      {
+        "label": "scikit-learn: TfidfTransformer",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfTransformer.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@Al_Grigor",
     "slug": "what-is-tf-idf"
   },
@@ -841,7 +977,13 @@
       "Example: 'the dog bit the man' and 'the man bit the dog' both become the: 2, dog: 1, bit: 1, man: 1, one vector for opposite meanings. Adding bigrams, pairs of adjacent words, separates them, since 'dog bit' appears only in the first. The cost is a bigger vocabulary; with 20,000 words a tweet fills perhaps 15 entries, so vectors are stored as sparse matrices.",
       "With naive Bayes or logistic regression it is a strong baseline for spam and topic classification. Interviewers probe its limits: unseen words are dropped, synonyms such as 'good' and 'great' share nothing, and preprocessing matters. scikit-learn's CountVectorizer, for instance, lowercases text and by default drops one-character tokens such as 'a' and 'I'. TF-IDF reweights the counts."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "scikit-learn: CountVectorizer",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.CountVectorizer.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@Al_Grigor",
     "slug": "what-is-bag-of-words"
   },
@@ -926,7 +1068,21 @@
       "To draw the curve, bin the predictions, for example into tenths, and plot each bin's mean predicted probability against the share of positives in it. If cases scored 0.7 to 0.8 are positive only 55% of the time, the model is overconfident there. The expected calibration error averages these gaps across bins, weighted by how many predictions each bin holds.",
       "Some models drift from the diagonal in typical ways. In Niculescu-Mizil and Caruana's 2005 study, naive Bayes pushed probabilities towards 0 and 1, while max-margin methods such as SVMs and boosted trees pushed them away from the extremes. Guo et al. (2017) found the deep networks of the time overconfident, and Minderer et al. (2021) found newer architectures better calibrated. Undersampling the majority class also shifts probabilities. Fix it on held-out data with Platt scaling, isotonic regression or, for neural networks, temperature scaling. The Brier score and log loss both reward calibration."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "Niculescu-Mizil and Caruana (2005)",
+        "url": "https://doi.org/10.1145/1102351.1102430"
+      },
+      {
+        "label": "Guo et al. (2017)",
+        "url": "https://arxiv.org/abs/1706.04599"
+      },
+      {
+        "label": "Minderer et al. (2021)",
+        "url": "https://arxiv.org/abs/2106.07998"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-does-it-mean-for-a-classifier-to-be-well-calibrated"
   },
   {
@@ -939,7 +1095,13 @@
       "Example: three forecasts of rain, 0.9, 0.6 and 0.2, and it rains only on the first day. Brier = ((0.9 − 1)² + (0.6 − 0)² + (0.2 − 0)²) / 3 = (0.01 + 0.36 + 0.04) / 3 ≈ 0.137. The 0.6 forecast on a dry day costs the most.",
       "Two follow-ups. Compared with log loss, it is bounded at 1 and punishes a confident miss far less, so one bad prediction can't dominate. And on rare events it looks deceptively small: always predicting a 1% base rate scores 0.0099 while knowing nothing about individual cases. So compare against a reference forecast with the Brier skill score, 1 − BS / BS_reference."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "Brier (1950)",
+        "url": "https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-the-brier-score"
   },
   {
@@ -979,7 +1141,13 @@
       "Example with δ = 1: an error of 0.5 costs 0.125, the same as half the squared error. An error of 10 costs 1 × (10 − 0.5) = 9.5, where half the squared error would be 50. The outlier costs about five times less and pulls on the fit ten times less, a gradient of 1 against 10, while small errors are still treated smoothly, unlike absolute error, which has a kink at zero.",
       "δ sets where \"normal noise\" ends, so pick it from the scale of typical residuals or by cross-validation. The same idea appears elsewhere: deep Q-networks clip the error in a way equivalent to Huber loss, and Fast R-CNN's \"smooth L1\" box regression loss is Huber loss with δ = 1. If outliers should be ignored entirely rather than down-weighted, losses such as Tukey's biweight go further."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "Huber (1964)",
+        "url": "https://doi.org/10.1214/aoms/1177703732"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-huber-loss"
   },
   {
@@ -993,7 +1161,13 @@
       "Example with τ = 0.9 and actual demand of 100 units: a forecast of 80 is short by 20 and costs 0.9 × 20 = 18, while a forecast of 120 is over by 20 and costs 0.1 × 20 = 2. Running short is nine times as expensive, so the model learns to aim high, which is right for stock where an empty shelf costs more than a spare unit.",
       "The common use is a prediction interval: train for τ = 0.05 and τ = 0.95 and you get a 90% interval that can widen and narrow with the inputs, unlike a fixed ± 2σ around a mean forecast. Check its coverage on held-out data, since nominal 90% often isn't, and watch for quantile crossing, where separately trained quantiles come out in the wrong order."
     ],
-    "updated": "2026-10-21",
+    "sources": [
+      {
+        "label": "Koenker and Bassett (1978)",
+        "url": "https://doi.org/10.2307/1913643"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-pinball-loss"
   },
   {
@@ -1006,7 +1180,13 @@
       "Example: actual sales are 2, 100 and 100 units, and the forecasts are 4, 90 and 110. The percentage errors are 100%, 10% and 10%, so MAPE is 40%, driven almost entirely by the 2-unit day. Weighted by volume, the forecasts are off by 22 of 202 units, about 11%, which is the WAPE.",
       "The asymmetry is the interview point. For non-negative forecasts, an under-forecast can be at most 100% wrong, while an over-forecast has no limit, so a model tuned to minimize MAPE learns to forecast low. Alternatives: WAPE, which divides total error by total volume; sMAPE, which divides by the average of actual and forecast but has its own quirks; and MASE (Hyndman and Koehler, 2006), which scales error by that of a naive forecast."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "Hyndman and Koehler (2006)",
+        "url": "https://doi.org/10.1016/j.ijforecast.2006.03.001"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-mape"
   },
   {
@@ -1032,7 +1212,13 @@
       "Example: four results with graded relevance 3, 2, 1 and 0. In the ideal order the DCG is 3 + 2/log₂3 + 1/2 ≈ 4.76. Showing them as 2, 3, 1, 0 scores about 0.92, and the worst order, 0, 1, 2, 3, about 0.61. NDCG is gentler than you might expect, because the log discount falls slowly.",
       "Related metrics: precision@k ignores order within the top k, mean reciprocal rank only looks at the first relevant result, and mean average precision needs binary relevance. NDCG's strength is graded relevance. Offline NDCG computed from click logs inherits the logs' position bias, so it doesn't always predict how a ranking does online."
     ],
-    "updated": "2026-12-27",
+    "sources": [
+      {
+        "label": "Järvelin and Kekäläinen (2002)",
+        "url": "https://doi.org/10.1145/582415.582418"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-ndcg"
   },
   {
@@ -1045,7 +1231,13 @@
       "Example: two annotators label 100 reviews as positive or negative and agree on 84. Annotator A says positive 70 times and B 60 times, so chance agreement is 0.7 × 0.6 + 0.3 × 0.4 = 0.54, and κ = (0.84 − 0.54) / (1 − 0.54) ≈ 0.65. Raw agreement of 84% sounds better than it is.",
       "Follow-ups: verbal scales such as Landis and Koch's (0.61 to 0.80 is \"substantial\") are rules of thumb, and kappa depends on prevalence, so two raters with high raw agreement on a rare class can still get a low kappa. For ordinal labels, weighted kappa gives partial credit for near misses (quadratic weighted kappa is a common competition metric), and Fleiss' kappa extends the idea to more than two raters."
     ],
-    "updated": "2026-10-21",
+    "sources": [
+      {
+        "label": "Cohen (1960)",
+        "url": "https://doi.org/10.1177/001316446002000104"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-cohens-kappa"
   },
   {
@@ -1058,7 +1250,17 @@
       "Example: 1,000 cases, 50 of them positive. Predicting everything negative gives 95% accuracy and an MCC of 0. A real model with TP = 40, FN = 10, FP = 60 and TN = 890 has 93% accuracy, lower than the useless one, but an MCC of (40 × 890 − 60 × 10) / √(100 × 50 × 950 × 900) ≈ 0.54. Its F1 is 0.53 and its balanced accuracy 0.87.",
       "Chicco and Jurman (2020) argued that MCC is more informative than accuracy and F1 for binary classification, since it can't be high unless all four cells are good. Balanced accuracy, the average of sensitivity and specificity, is another prevalence-robust option. MCC is undefined when a whole row or column of the confusion matrix is zero; libraries return 0 in that case."
     ],
-    "updated": "2026-10-21",
+    "sources": [
+      {
+        "label": "Matthews (1975)",
+        "url": "https://doi.org/10.1016/0005-2795(75)90109-9"
+      },
+      {
+        "label": "Chicco and Jurman (2020)",
+        "url": "https://doi.org/10.1186/s12864-019-6413-7"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-the-matthews-correlation-coefficient"
   },
   {
@@ -3222,7 +3424,13 @@
       "The update is Gᵢ ← Gᵢ + gᵢ², then θᵢ ← θᵢ − η gᵢ / (√Gᵢ + ε). Say every nonzero gradient is 1. A common word's weight, updated every step, has Gᵢ = 100 after 100 steps, so its step is η/10. A rare word's weight, updated for the first time, has Gᵢ = 1 and moves a full η. That suits sparse features; the GloVe word vectors were trained with AdaGrad.",
       "Its weakness: Gᵢ only grows, so the effective learning rate decays toward zero and deep networks can stall. RMSProp swaps the sum for an exponential moving average, so old gradients fade, and Adam adds momentum on top."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "Duchi, Hazan and Singer (2011)",
+        "url": "https://jmlr.org/papers/v12/duchi11a.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-adagrad"
   },
   {
@@ -3249,7 +3457,21 @@
       "So the number dropped is random, not fixed: in a layer of 100 units with p = 0.5, about 50 are zeroed per step, perhaps 46 on one step and 55 on the next. Survivors are multiplied by 1/(1 − p), here 2, so the next layer's expected input matches what it sees at test time. This is inverted dropout, used by PyTorch and Keras.",
       "It works because units cannot rely on particular other units, and the weight-sharing sub-networks act like a cheap ensemble. A classic bug is forgetting model.eval() in PyTorch, which leaves dropout on at inference. Watch the convention: the 2014 JMLR paper by Srivastava et al. uses p for the probability of keeping a unit."
     ],
-    "updated": "2026-10-12",
+    "sources": [
+      {
+        "label": "Hinton et al. (2012)",
+        "url": "https://arxiv.org/abs/1207.0580"
+      },
+      {
+        "label": "Srivastava et al. (2014)",
+        "url": "https://jmlr.org/papers/v15/srivastava14a.html"
+      },
+      {
+        "label": "PyTorch: Dropout",
+        "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.Dropout.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "how-does-dropout-regularization-works-in-deep-learning"
   },
   {
@@ -3275,7 +3497,17 @@
       "Example: 32 RGB images of 224 × 224 pixels form a tensor of shape [32, 3, 224, 224] in PyTorch, or [32, 224, 224, 3] in Keras, which puts channels last by default. The network makes 32 predictions at once, the loss is averaged over them, and backpropagation returns one gradient for that average. With 1,200 training images and a batch size of 32, an epoch has 37 full batches and a final batch of 16, so 38 updates, unless the partial batch is dropped (drop_last=True in PyTorch).",
       "Terminology trap: in batch gradient descent the batch is the whole dataset, while everyday usage means a mini-batch. Defaults differ: Keras's fit uses 32, PyTorch's DataLoader 1. Activation memory grows roughly linearly with batch size, which usually caps it on a GPU. At inference, batching requests raises throughput but adds latency."
     ],
-    "updated": "2026-12-26",
+    "sources": [
+      {
+        "label": "Keras: Model.fit",
+        "url": "https://keras.io/api/models/model_training_apis/"
+      },
+      {
+        "label": "PyTorch: DataLoader",
+        "url": "https://docs.pytorch.org/docs/2.16/utils/data.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-a-batch"
   },
   {
@@ -3288,7 +3520,13 @@
       "The two play a minimax game on one value function: min over G, max over D of E[log D(x)] + E[log(1 − D(G(z)))]. Training alternates a step that makes D better at telling real from fake with a step that changes G to fool it. With unlimited capacity, the optimum has the generator's distribution equal to the data's and D outputting 1/2 everywhere.",
       "In practice that optimum is hard to reach. Each network's target moves as the other learns, so losses oscillate instead of falling, and the generator can collapse onto a few outputs that fool the current D. Since the losses say little about quality, practitioners inspect samples and track metrics such as Fréchet Inception Distance (FID)."
     ],
-    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "Goodfellow et al. (2014), Generative Adversarial Nets",
+        "url": "https://arxiv.org/abs/1406.2661"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "which-are-the-two-components-of-a-generative-adversarial-network"
   },
   {
@@ -3301,7 +3539,13 @@
       "In DCGAN (2015), z is 100 random numbers, projected into a 4 × 4 stack of feature maps and upsampled by transposed convolutions into a 64 × 64 color image, with a tanh output for pixels scaled to [−1, 1]. The original objective, minimizing log(1 − D(G(z))), stalls when D easily rejects fakes: at D(G(z)) = 0.01 its gradient with respect to D's logit is only 0.01, against 0.99 for maximizing log D(G(z)), the non-saturating loss the original paper itself recommends.",
       "After training, the discriminator is usually discarded and the generator is the product: each new z gives a new sample. Follow-ups: mode collapse, where many z map to near-identical outputs, and conditional GANs, which also feed G a class label."
     ],
-    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "Radford, Metz and Chintala (2015), DCGAN",
+        "url": "https://arxiv.org/abs/1511.06434"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-the-function-of-the-generator-in-a-gan"
   },
   {
@@ -3341,7 +3585,21 @@
       "For the pre-activations [−2, 0, 0.5, 3], ReLU outputs [0, 0, 0.5, 3], and in backpropagation the local gradients are [0, 0, 1, 1]: active units pass the error back unchanged, inactive ones block it. The derivative at exactly 0 is undefined; PyTorch and TensorFlow use 0 there. Kunihiko Fukushima used rectifiers in 1969, but deep learning adopted them after Nair and Hinton (2010) and Glorot, Bordes and Bengio (2011).",
       "A common follow-up is initialization. With zero-centered inputs a ReLU zeroes about half of them, so He initialization sets the weight variance to 2/nᵢₙ, double LeCun initialization's 1/nᵢₙ, which keeps the signal from shrinking with depth. Variants target weaknesses: Leaky ReLU for dead units, ReLU6 for low-precision mobile models, GELU in Transformers."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Fukushima (1969)",
+        "url": "https://doi.org/10.1109/TSSC.1969.300225"
+      },
+      {
+        "label": "Nair and Hinton (2010)",
+        "url": "https://icml.cc/Conferences/2010/papers/432.pdf"
+      },
+      {
+        "label": "Glorot, Bordes and Bengio (2011)",
+        "url": "https://proceedings.mlr.press/v15/glorot11a.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "which-activation-function-follows-these-rules-if-input-is-negative-or-zero-output-is-0"
   },
   {
@@ -3386,7 +3644,21 @@
       "A worked step: with old cell state 2.0, forget gate 0.9, input gate 0.5 and candidate −0.8, the new cell state is 0.9 × 2.0 + 0.5 × (−0.8) = 1.4. With output gate 0.7, the hidden state is 0.7 × tanh(1.4) ≈ 0.62. Because the cell updates by addition, information and gradients survive many steps while the forget gate stays near 1, which is why initializing the forget gate bias to 1 helps.",
       "Interviewers like the parameter count. The three gates and the candidate each have their own weights, so a layer with 100 inputs and 256 units has 4 × (256 × (100 + 256) + 256) = 365,568 parameters, counting one bias per block (PyTorch keeps two, adding 1,024). Other common follow-ups: how an LSTM differs from a GRU, which has two gates and no separate cell state, and why Transformers, which process a whole sequence in parallel, replaced it in most NLP after 2017. LSTMs remain common for time series and on-device models."
     ],
-    "updated": "2026-11-08",
+    "sources": [
+      {
+        "label": "Hochreiter and Schmidhuber (1997)",
+        "url": "https://doi.org/10.1162/neco.1997.9.8.1735"
+      },
+      {
+        "label": "Gers, Schmidhuber and Cummins (1999)",
+        "url": "https://doi.org/10.1049/cp:19991218"
+      },
+      {
+        "label": "PyTorch: LSTM",
+        "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.LSTM.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-lstm"
   },
   {
@@ -3415,7 +3687,21 @@
       "Compared with an LSTM, a GRU merges the cell state and hidden state into one, so it needs no output gate: an LSTM's output gate chooses how much of its separate cell to expose, while a GRU exposes its whole state. With three weight blocks instead of four, it has about 25% fewer parameters than an LSTM of the same size. A layer with 100 inputs and 256 units has 3 × (256 × (100 + 256) + 256) = 274,176 parameters against the LSTM's 365,568, counting one bias per block (PyTorch keeps two, adding 768).",
       "The update gate is how a GRU holds memory: if it keeps 99% of a state each step, 0.99¹⁰⁰ ≈ 0.37 of it survives 100 steps. Which to pick is the usual follow-up. A 2014 comparison by Chung, Gulcehre, Cho and Bengio found the two comparable, and neither has won outright since, so in practice you try both. A GRU trains a little faster and is often preferred when data or compute is limited; an LSTM's separate cell sometimes helps on very long sequences. Both ease the vanishing gradient problem of plain RNNs, and Transformers have replaced both for most language tasks."
     ],
-    "updated": "2026-12-26",
+    "sources": [
+      {
+        "label": "Cho et al. (2014)",
+        "url": "https://aclanthology.org/D14-1179/"
+      },
+      {
+        "label": "Chung, Gulcehre, Cho and Bengio (2014)",
+        "url": "https://arxiv.org/abs/1412.3555"
+      },
+      {
+        "label": "PyTorch: GRU",
+        "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.GRU.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-gru"
   },
   {
@@ -3474,7 +3760,25 @@
       "ReLU reduces vanishing gradients rather than solving them. A unit whose input stays negative gets zero gradient and can die, ReLU outputs are not zero-centered, and deep networks also need He initialization, normalization and residual connections. Follow-up: why did zero-centered tanh also lose? It saturates at both ends, like sigmoid.",
       "Dying units led to variants. Leaky ReLU multiplies negative inputs by a small slope α instead of zeroing them, f(x) = x if x > 0, otherwise αx, so a unit stuck in the negative region still gets gradient α and can recover: with α = 0.01, the inputs −5 and 3 become −0.05 and 3. Andrew Maas, Awni Hannun and Andrew Ng proposed it in 2013. Defaults differ: PyTorch uses 0.01, the Keras layer 0.3, and DCGAN discriminators 0.2, while PReLU, from Kaiming He and colleagues in 2015, learns α during training. The gains are often small, and transformers mostly use GELU or SiLU."
     ],
-    "updated": "2026-11-09",
+    "sources": [
+      {
+        "label": "Krizhevsky, Sutskever and Hinton (2012), AlexNet",
+        "url": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      },
+      {
+        "label": "Maas, Hannun and Ng (2013)",
+        "url": "https://ai.stanford.edu/~amaas/papers/relu_hybrid_icml2013_final.pdf"
+      },
+      {
+        "label": "He et al. (2015), PReLU",
+        "url": "https://arxiv.org/abs/1502.01852"
+      },
+      {
+        "label": "PyTorch: LeakyReLU",
+        "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.LeakyReLU.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@Al_Grigor",
     "slug": "what-is-relu-how-is-it-better-than-sigmoid"
   },
@@ -3488,7 +3792,13 @@
       "Example: 2 × 2 max pooling with stride 2 on the 4 × 4 map with rows [1 3 2 0], [4 2 1 5], [0 1 3 2], [2 6 1 1] keeps each block's largest value: [4 5] and [6 3]. Average pooling gives [2.5 2] and [2.25 1.75]. VGG uses five such layers to shrink a 224 × 224 input to 7 × 7 maps.",
       "The convolutions, not pooling, learn the feature hierarchy of edges early and shapes deeper; pooling helps by enlarging receptive fields. Follow-ups: max pooling sends the gradient only to the winning position, global average pooling (Network in Network, 2013) replaces fully connected heads, and many modern networks downsample with strided convolutions."
     ],
-    "updated": "2026-12-10",
+    "sources": [
+      {
+        "label": "Lin, Chen and Yan (2013), Network in Network",
+        "url": "https://arxiv.org/abs/1312.4400"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@Al_Grigor",
     "slug": "whats-pooling-in-cnn-why-do-we-need-it"
   },
@@ -3518,7 +3828,13 @@
       "Take a product_id column with 50,000 values, many seen only a few times. Feeding 50,000 one-hot columns into a 128-unit dense layer means 6.4 million weights, and those for a rare product are learned from a handful of rows, so they mostly fit noise. A product first seen at prediction time has no column: scikit-learn's OneHotEncoder raises an error by default, and with handle_unknown=\"ignore\" encodes it as all zeros. Trees suffer too, since each split isolates one product.",
       "Better options: an embedding layer, a short learned dense vector per category (16 numbers per product is 800,000 weights), out-of-fold target encoding, hashing, or one catch-all category for rare values. An embedding is mathematically a one-hot vector times a weight matrix, computed as a lookup. Very wide one-hot features do work in sparse linear models trained on huge data, as in ad click prediction."
     ],
-    "updated": "2026-12-26",
+    "sources": [
+      {
+        "label": "scikit-learn: OneHotEncoder",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@svpino",
     "slug": "one-hot-encoding-is-an-excellent-solution-to-transform-categorical-features-with-high"
   },
@@ -3595,7 +3911,17 @@
       "Example: a unit outputs 2, 4, 6 and 8 across a batch of four. Mean and variance are both 5, so x̂ = (x − μ)/√(σ² + ε) gives about −1.34, −0.45, 0.45 and 1.34; with γ = 2 and β = 1, y = γx̂ + β gives −1.68, 0.11, 1.89 and 3.68. Learned γ and β can undo this if useful, and batch noise adds mild regularization.",
       "At inference the layer instead uses running averages of mean and variance collected during training. Small batches make the statistics noisy, one reason transformers use layer normalization. The paper credited reduced internal covariate shift; Santurkar et al. (2018) argued the benefit is a smoother loss landscape, which allows higher learning rates."
     ],
-    "updated": "2026-12-10",
+    "sources": [
+      {
+        "label": "Ioffe and Szegedy (2015)",
+        "url": "https://arxiv.org/abs/1502.03167"
+      },
+      {
+        "label": "Santurkar et al. (2018)",
+        "url": "https://arxiv.org/abs/1805.11604"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@svpino",
     "slug": "batch-normalization-is-an-efficient-backpropagation-technique-that-allows-neural-networks"
   },
@@ -3673,7 +3999,21 @@
       "The metaphor comes from early models. The 1943 neuron of Warren McCulloch and Walter Pitts and Frank Rosenblatt's 1958 perceptron used a step function: 1 if the summed input, weighted in the perceptron, passes a threshold, otherwise 0. That is a true fire-or-not decision, but the step's derivative is 0 everywhere except at the threshold, so gradient descent gets no signal. Backpropagation, popularized in 1986, needed activations with a usable gradient, such as the sigmoid.",
       "Counterexamples: tanh outputs negative values, GELU dips below zero, and an identity output layer for regression decides nothing. ReLU does switch negative inputs off, but positive ones pass as 0.1 or 50, not just \"on\". Switch language fits best in LSTM gates, where sigmoids act as soft valves. In interviews, name nonlinearity first, differentiability second."
     ],
-    "updated": "2026-12-26",
+    "sources": [
+      {
+        "label": "McCulloch and Pitts (1943)",
+        "url": "https://doi.org/10.1007/BF02478259"
+      },
+      {
+        "label": "Rosenblatt (1958)",
+        "url": "https://doi.org/10.1037/h0042519"
+      },
+      {
+        "label": "Rumelhart, Hinton and Williams (1986)",
+        "url": "https://doi.org/10.1038/323533a0"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@svpino",
     "slug": "in-neural-networks-an-activation-functions-most-essential-role-is-to-decide-whether-a"
   },
@@ -3703,7 +4043,17 @@
       "Example in one dimension: the input [0, 0, 5, 0, 0, 0] with kernel [1, 2, 1] gives the feature map [5, 10, 5, 0]. Shift the input one step right and the map becomes [0, 5, 10, 5], the same values shifted. A global max gives 10 for both, which is invariant, but max pooling with width 2 and stride 2 gives [10, 5] and [5, 10], which differ.",
       "This matters in practice. Azulay and Weiss showed in 2019 that shifting an image by a few pixels can change the predictions of standard ImageNet CNNs: strided convolutions and pooling downsample without regard to the sampling theorem, so equivariance is exact only at stride 1. Richard Zhang's 2019 anti-aliased CNNs blur before downsampling to reduce the effect. Random crops and shifts in data augmentation help less than hoped: in Azulay and Weiss's study they taught invariance only for images close to the training set."
     ],
-    "updated": "2026-12-26",
+    "sources": [
+      {
+        "label": "Azulay and Weiss (2019)",
+        "url": "https://arxiv.org/abs/1805.12177"
+      },
+      {
+        "label": "Zhang (2019)",
+        "url": "https://arxiv.org/abs/1904.11486"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@svpino",
     "slug": "convolutional-neural-networks-are-translation-invariant"
   },
@@ -3719,7 +4069,17 @@
       "Are autoencoders supervised? No: they are unsupervised, or more precisely self-supervised. Supervised learning needs input-label pairs (x, y) and minimizes L(f(x), y); an autoencoder minimizes L(g(f(x)), x), with the target taken from the data itself. That made autoencoders a way to learn features from unlabeled data: Hinton and Salakhutdinov's 2006 Science paper trained deep autoencoders, their layers first pretrained one at a time as restricted Boltzmann machines, and their codes beat linear methods such as PCA at compressing images and documents. A classifier can then be trained on the codes with few labels, which is semi-supervised learning.",
       "Uses include dimensionality reduction and anomaly detection, where high reconstruction error flags unusual inputs. A common follow-up: a linear autoencoder trained with squared error learns the same subspace as the top principal components, as Baldi and Hornik showed in 1989, so non-linear activations are what let it do more. Variational autoencoders learn a distribution over codes so that new samples can be generated, and masked autoencoders, which hide 75% of an image's patches and rebuild them, are a modern self-supervised pretraining method."
     ],
-    "updated": "2026-12-26",
+    "sources": [
+      {
+        "label": "Hinton and Salakhutdinov (2006)",
+        "url": "https://doi.org/10.1126/science.1127647"
+      },
+      {
+        "label": "Baldi and Hornik (1989)",
+        "url": "https://doi.org/10.1016/0893-6080(89)90014-2"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@svpino",
     "slug": "what-is-an-autoencoder"
   },
@@ -3765,7 +4125,21 @@
       "Example: f(x) = x² on [0, 1]. Ten ReLU units, 0.1·ReLU(x) plus 0.2·ReLU(x − k/10) for k = 1 to 9, join the curve's points at 0, 0.1, …, 1 with straight lines, with maximum error 0.0025; a hundred units give 0.000025. Cybenko, and separately Hornik, Stinchcombe and White, proved versions in 1989; Leshno and colleagues showed in 1993 that essentially any non-polynomial activation works.",
       "Past x = 1 the network continues as a straight line, predicting 2.9 at x = 2 instead of 4. The theorem says good weights exist, not that gradient descent finds them or that they generalize, and the units needed can grow exponentially with the input dimension, one reason practitioners add depth."
     ],
-    "updated": "2026-12-10",
+    "sources": [
+      {
+        "label": "Cybenko (1989)",
+        "url": "https://doi.org/10.1007/BF02551274"
+      },
+      {
+        "label": "Hornik, Stinchcombe and White (1989)",
+        "url": "https://doi.org/10.1016/0893-6080(89)90020-8"
+      },
+      {
+        "label": "Leshno et al. (1993)",
+        "url": "https://doi.org/10.1016/S0893-6080(05)80131-5"
+      }
+    ],
+    "updated": "2026-12-30",
     "proposedBy": "@svpino",
     "slug": "a-neural-network-with-a-single-layer-is-capable-of-approximating-any-function"
   },
@@ -3794,7 +4168,13 @@
       "Example: the ground-truth box spans (0, 0) to (10, 10) and the prediction (5, 0) to (15, 10). The intersection is 5 × 10 = 50 and the union is 100 + 100 − 50 = 150, so IoU = 0.33. The prediction covers half the object yet fails the usual 0.5 threshold, which shows how strict IoU is about position.",
       "For segmentation, the Dice coefficient, 2|A ∩ B| / (|A| + |B|), is common; it equals 2·IoU / (1 + IoU), so the two rank predictions the same way. Both are used as losses in soft, differentiable forms. Plain IoU loss has zero gradient when boxes don't overlap, which Generalized IoU (Rezatofighi et al., 2019) fixes by also penalizing the empty space in the smallest box enclosing both."
     ],
-    "updated": "2026-10-21",
+    "sources": [
+      {
+        "label": "Rezatofighi et al. (2019), Generalized IoU",
+        "url": "https://arxiv.org/abs/1902.09630"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-intersection-over-union-iou"
   },
   {
@@ -3807,7 +4187,17 @@
       "Example with γ = 2: an easy example with p_t = 0.9 has cross-entropy 0.105 but focal loss 0.1² × 0.105 ≈ 0.001, a hundred times smaller. A hard example with p_t = 0.1 has cross-entropy 2.30 and focal loss 0.9² × 2.30 ≈ 1.87, barely reduced. The hard examples now dominate training.",
       "Use it when imbalance comes with many easy negatives, as in detection, dense segmentation or rare-event classification; the alternatives are class weights, resampling and hard negative mining. It adds a hyperparameter, and on balanced data there is little to gain. Mukhoti et al. (2020) found it also tends to make networks less overconfident than cross-entropy does."
     ],
-    "updated": "2026-10-21",
+    "sources": [
+      {
+        "label": "Lin et al. (2017), Focal Loss",
+        "url": "https://arxiv.org/abs/1708.02002"
+      },
+      {
+        "label": "Mukhoti et al. (2020)",
+        "url": "https://arxiv.org/abs/2002.09437"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-focal-loss"
   },
   {
@@ -3833,7 +4223,21 @@
       "Example: in that setting the query, key, value and output matrices are each 512 × 512, so the attention block has 4 × 262,144 = 1,048,576 weights, plus biases. That number is the same with 1 head or 8; the heads change how the dimensions are split, not the parameter count.",
       "Why not one big head? A single softmax gives each token one weighted average, so it can't attend strongly to two places for two different reasons at once. Studies of BERT found heads that specialize, for instance in direct objects or coreference (Clark and colleagues, 2019), but also that many heads can be pruned with little loss (Michel and colleagues, 2019). Grouped-query and multi-query attention keep many query heads but share keys and values to shrink the KV cache."
     ],
-    "updated": "2026-10-24",
+    "sources": [
+      {
+        "label": "Vaswani et al. (2017), Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+        "label": "Clark et al. (2019)",
+        "url": "https://arxiv.org/abs/1906.04341"
+      },
+      {
+        "label": "Michel, Levy and Neubig (2019)",
+        "url": "https://arxiv.org/abs/1905.10650"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-multi-head-attention"
   },
   {
@@ -3846,7 +4250,25 @@
       "Example: with d = 512, the first pair of dimensions repeats every 2π ≈ 6.3 positions and the last pair only every 60,000 or so, so together the waves give each position a distinct pattern, fast-changing in the first dimensions and slow in the last. RoPE (Su and colleagues, 2021) instead rotates each pair of query and key dimensions by an angle proportional to the position, so position enters the attention score only through how far apart the two tokens are.",
       "Follow-ups: a causal language model with no positional encoding still learns positions, probably from how many earlier tokens each one can see (Haviv and colleagues, 2022); ALiBi drops position embeddings and subtracts a penalty proportional to distance from the attention scores; models struggle with sequences longer than those seen in training, which is why methods such as position interpolation and YaRN rescale RoPE to extend the context window."
     ],
-    "updated": "2026-12-26",
+    "sources": [
+      {
+        "label": "Su et al. (2021), RoFormer",
+        "url": "https://arxiv.org/abs/2104.09864"
+      },
+      {
+        "label": "Haviv et al. (2022)",
+        "url": "https://arxiv.org/abs/2203.16634"
+      },
+      {
+        "label": "Press, Smith and Lewis (2021), ALiBi",
+        "url": "https://arxiv.org/abs/2108.12409"
+      },
+      {
+        "label": "Peng et al. (2023), YaRN",
+        "url": "https://arxiv.org/abs/2309.00071"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-positional-encoding-in-transformers"
   },
   {
@@ -3859,7 +4281,17 @@
       "Example: the first token is A with probability 0.5 or B with 0.4. After A, the best next token has probability 0.4; after B, 0.9. Greedy decoding takes A and ends with 0.5 × 0.4 = 0.20. A beam of 2 keeps both A and B and finds B followed by its best token, 0.4 × 0.9 = 0.36.",
       "Follow-ups: since each extra token multiplies in a probability below 1, beam search favors short outputs, so scores are normalized by length, as in Google's neural machine translation system (Wu and colleagues, 2016). For open-ended text it produces bland, repetitive output (Holtzman and colleagues, 2019, on neural text degeneration), which is why chat models sample with temperature and top-p instead. Beam search remains common in translation, speech recognition and other tasks with one right answer."
     ],
-    "updated": "2026-12-26",
+    "sources": [
+      {
+        "label": "Wu et al. (2016)",
+        "url": "https://arxiv.org/abs/1609.08144"
+      },
+      {
+        "label": "Holtzman et al. (2019)",
+        "url": "https://arxiv.org/abs/1904.09751"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-beam-search"
   },
   {
@@ -3872,7 +4304,17 @@
       "Example: an anchor has cosine similarity 0.8 with its positive and 0.3 and 0.1 with two negatives. With τ = 0.1, the logits are 8, 3 and 1, the positive gets probability 0.99 and the loss is about 0.008. With τ = 1, the logits are 0.8, 0.3 and 0.1, the positive gets only 0.48 and the loss is 0.74, so a low temperature sharpens the contrast.",
       "Follow-ups: it needs many negatives, hence large batches (SimCLR used 4,096) or a queue of past embeddings as in MoCo; without negatives every embedding could collapse to the same point, which BYOL and SimSiam avoid by other means; and in retrieval, hard negatives that look relevant but aren't matter most."
     ],
-    "updated": "2026-10-24",
+    "sources": [
+      {
+        "label": "Chen et al. (2020), SimCLR",
+        "url": "https://arxiv.org/abs/2002.05709"
+      },
+      {
+        "label": "Radford et al. (2021), CLIP",
+        "url": "https://arxiv.org/abs/2103.00020"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-contrastive-learning"
   },
   {
@@ -3885,7 +4327,17 @@
       "Example: a teacher's logits for cat, dog and car are 5, 3 and −2. At T = 1 its probabilities are 0.88, 0.12 and 0.001, close to a hard label. At T = 4 they become 0.56, 0.34 and 0.10, which shows the student that this image looks much more like a dog than a car. Hinton called this information dark knowledge.",
       "Results: DistilBERT (Sanh and colleagues, 2019) is 40% smaller and 60% faster than BERT while keeping 97% of its language understanding. Many small LLMs are distilled, either from a larger model's token probabilities, as with Gemma 2's smaller models, or by training on text a larger model generated. Check the terms of service first, since many API providers forbid using outputs to train competing models."
     ],
-    "updated": "2026-10-24",
+    "sources": [
+      {
+        "label": "Hinton, Vinyals and Dean (2015)",
+        "url": "https://arxiv.org/abs/1503.02531"
+      },
+      {
+        "label": "Sanh et al. (2019), DistilBERT",
+        "url": "https://arxiv.org/abs/1910.01108"
+      }
+    ],
+    "updated": "2026-12-30",
     "slug": "what-is-knowledge-distillation"
   },
   {
