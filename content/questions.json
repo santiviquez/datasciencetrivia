@@ -2930,7 +2930,17 @@
       "By Goodfellow's account, the idea came during an argument at Les 3 Brasseurs, a Montreal bar, at a friend's going-away party. Friends wanted a program that could generate photos and planned to model image statistics in detail; he proposed letting a second network judge the outputs instead. He went home, coded it that night, and says the first version worked without any hyperparameter search, producing MNIST-style digits.",
       "Credit is not entirely uncontested: Jürgen Schmidhuber argues GANs are a special case of his 1990 artificial curiosity work, while Goodfellow has argued the methods differ. Goodfellow later worked at Google Brain, OpenAI and Apple, and joined DeepMind in 2022."
     ],
-    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "Goodfellow et al. (2014), Generative Adversarial Nets",
+        "url": "https://arxiv.org/abs/1406.2661"
+      },
+      {
+        "label": "Schmidhuber (2020)",
+        "url": "https://doi.org/10.1016/j.neunet.2020.04.008"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "who-is-knows-as-the-creator-of-the-gans-architecture"
   },
   {
@@ -2943,7 +2953,17 @@
       "NIST's Special Database 3 was written by Census Bureau employees and Special Database 1 by high school students, and NIST used them as training and test sets, making the test set much harder. MNIST mixed them, 30,000 training images from each, with different writers in training and test. Digits were scaled to fit a 20 × 20 box and centered in the 28 × 28 frame. LeNet-5, in LeCun's 1998 paper, reached 0.95% test error.",
       "Modern convolutional networks get well below 0.5% error and even a linear classifier reaches about 90% accuracy, so MNIST is now a sanity check rather than a real benchmark. Fashion-MNIST, released by Zalando in 2017 in the same format, is a harder drop-in replacement."
     ],
-    "updated": "2026-10-12",
+    "sources": [
+      {
+        "label": "LeCun et al. (1998), LeNet-5",
+        "url": "https://doi.org/10.1109/5.726791"
+      },
+      {
+        "label": "Xiao, Rasul and Vollgraf (2017), Fashion-MNIST",
+        "url": "https://arxiv.org/abs/1708.07747"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "lecun-cortes-and-burges-compiled-a-very-famous-dataset-containing-60000-images-of"
   },
   {
@@ -2956,7 +2976,13 @@
       "Carl Friedrich Gauss published his own treatment in 1809 in Theoria motus corporum coelestium and claimed he had used the method since 1795, starting one of the best-known priority disputes in mathematics. Historians such as Stephen Stigler think Gauss probably had it first, but Legendre has priority of publication. Robert Adrain also published it in the United States around 1808. Gauss also gave it a probabilistic justification by assuming normally distributed errors.",
       "For a straight line the slope is b = Σ (xᵢ − x̄)(yᵢ − ȳ) / Σ (xᵢ − x̄)², and in general β̂ = (XᵀX)⁻¹Xᵀy. Interviewers ask why squared errors: they are differentiable, give a closed-form solution, and match maximum likelihood under Gaussian noise. The cost is sensitivity to outliers."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Stigler (1981), Gauss and the Invention of Least Squares",
+        "url": "https://doi.org/10.1214/aos/1176345451"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "the-least-squares-method-was-published-by-a-famous-french-mathematician-called"
   },
   {
@@ -2969,7 +2995,17 @@
       "The name credits Thomas Bayes, an English minister whose essay Richard Price communicated to the Royal Society, where it was read in December 1763, two years after Bayes died. Laplace reached the idea independently in his 1774 memoir on the probability of causes and went further, applying it to birth records and deriving the rule of succession: after s successes in n trials, the next trial succeeds with probability (s + 1)/(n + 2).",
       "The card has a catch: the same book is just as famous for the central limit theorem, Laplace's extension of de Moivre's normal approximation to sums of many independent variables. Some historians argue that Bayesian inference is largely Laplace's work, since he turned Bayes' special case into a general method."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Bayes (1763)",
+        "url": "https://doi.org/10.1098/rstl.1763.0053"
+      },
+      {
+        "label": "Laplace (1774), translated by Stigler (1986)",
+        "url": "https://doi.org/10.1214/ss/1177013621"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "in-1812-laplace-published-theorie-analytique-des-probabilites-in-which-he-defines-a"
   },
   {
@@ -3009,7 +3045,13 @@
       "The Office of Naval Research funded the work, and in July 1958 the Navy showed an IBM 704 simulation that learned to tell cards marked on the left from those marked on the right after 50 trials. The New York Times reported the Navy expected it to \"walk, talk, see, write, reproduce itself and be conscious of its existence\". The Mark I Perceptron, with 400 photocells and weights stored in motor-driven potentiometers, was demonstrated publicly in 1960.",
       "A single perceptron draws one straight boundary, so it can learn AND but not XOR, a limit Minsky and Papert stressed in their 1969 book Perceptrons."
     ],
-    "updated": "2026-10-13",
+    "sources": [
+      {
+        "label": "Rosenblatt (1958)",
+        "url": "https://doi.org/10.1037/h0042519"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "who-invented-the-perceptron"
   },
   {
@@ -3023,7 +3065,17 @@
       "He wrote the thesis in Finnish to study how rounding errors accumulate in numerical algorithms, with no mention of neural networks, and published the method in English in the journal BIT in 1976. Paul Werbos proposed using it to train neural networks in the 1970s and early 1980s, and Rumelhart, Hinton and Williams popularized it with their 1986 Nature paper \"Learning representations by back-propagating errors\".",
       "Interviewers probe the cost. Reverse mode gives the gradient for every parameter in one backward pass costing a small constant multiple of the forward pass; forward mode needs one pass per input, so a million parameters would mean a million passes. The price is memory, since intermediate activations must be stored."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Linnainmaa (1976)",
+        "url": "https://doi.org/10.1007/BF01931367"
+      },
+      {
+        "label": "Rumelhart, Hinton and Williams (1986)",
+        "url": "https://doi.org/10.1038/323533a0"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "in-1970-seppo-linnainmaa-published-the-general-method-for-automatic-differentiation-this"
   },
   {
@@ -3036,7 +3088,21 @@
       "Ho's idea was to grow each tree on a randomly chosen subset of the features, the random subspace method, which she expanded in a 1998 IEEE TPAMI paper. Leo Breiman's 2001 paper \"Random Forests\" combined random feature selection at each split with bagging, giving every tree a bootstrap sample of the rows. The randomness decorrelates the trees: averaging B trees with variance σ² and pairwise correlation ρ gives variance ρσ² + (1 − ρ)σ²/B.",
       "Interviewers follow up with why adding trees does not overfit, what max_features controls, and how out-of-bag rows give a free validation estimate. Do not credit it all to Breiman: Ho introduced random decision forests, and Breiman built the modern algorithm and popularized the name."
     ],
-    "updated": "2026-10-12",
+    "sources": [
+      {
+        "label": "Ho (1995), Random Decision Forests",
+        "url": "https://doi.org/10.1109/ICDAR.1995.598994"
+      },
+      {
+        "label": "Ho (1998), random subspace method",
+        "url": "https://doi.org/10.1109/34.709601"
+      },
+      {
+        "label": "Breiman (2001), Random Forests",
+        "url": "https://doi.org/10.1023/A:1010933404324"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "in-which-decade-does-tin-kam-ho-published-a-paper-describing-random-decision-forests"
   },
   {
@@ -3050,7 +3116,17 @@
       "The idea was not entirely new. Vapnik and colleagues had described maximum-margin linear classifiers in the 1960s, and Boser, Guyon and Vapnik added the kernel trick in 1992. Cortes and Vapnik's main addition was the soft margin, for data that cannot be separated perfectly: minimize ½‖w‖² + C Σ ξᵢ subject to yᵢ(w·xᵢ + b) ≥ 1 − ξᵢ and ξᵢ ≥ 0. The margin width is 2/‖w‖.",
       "Interviewers ask what C does: a large C punishes violations and gives a narrow margin that can overfit; a small C allows violations for a wider margin. Expect questions on kernels such as the RBF, K(x, z) = exp(−γ‖x − z‖²), on feature scaling, and on why kernel SVMs struggle beyond tens of thousands of rows."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Cortes and Vapnik (1995)",
+        "url": "https://doi.org/10.1007/BF00994018"
+      },
+      {
+        "label": "Boser, Guyon and Vapnik (1992)",
+        "url": "https://doi.org/10.1145/130385.130401"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "in-1995-corinna-cortes-and-vladimir-vapnik-publish-their-work-explaining-a-new-supervised"
   },
   {
@@ -3063,7 +3139,13 @@
       "In Philadelphia on 10 February 1996, Deep Blue won game 1, but Kasparov answered with three wins and two draws to take the match 4 to 2. An upgraded machine, nicknamed Deeper Blue, met him in New York in May 1997. Kasparov won game 1, Deep Blue game 2, games 3 to 5 were drawn, and on 11 May Kasparov resigned game 6 after 19 moves, losing 3½ to 2½. The 1997 machine paired a 30-node RS/6000 SP computer with 480 custom chess chips, searching 100 to 200 million positions per second.",
       "Deep Blue grew out of Feng-hsiung Hsu's ChipTest and Deep Thought projects at Carnegie Mellon, and Hsu and Murray Campbell led the IBM team. It relied on brute-force search and a hand-crafted evaluation function, not learning, the usual contrast with AlphaGo."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Campbell, Hoane and Hsu (2002), Deep Blue",
+        "url": "https://doi.org/10.1016/S0004-3702(01)00129-1"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-was-the-name-of-the-first-computer-that-beat-against-the-the-world-champion-at-chess"
   },
   {
@@ -3076,7 +3158,25 @@
       "The idea grew out of Hochreiter's 1991 diploma thesis at TU Munich, written in German and supervised by Schmidhuber, which analyzed why error gradients in recurrent networks vanish or explode over many time steps. The fix was the constant error carousel: a cell connected to itself with weight 1, so error flows back unchanged, guarded by multiplicative input and output gates. The 1997 paper bridged time lags of more than 1,000 steps.",
       "The 1997 version had no forget gate; Felix Gers, Schmidhuber and Fred Cummins added it in 1999. LSTMs later powered Google's 2016 neural machine translation system before Transformers took over most language tasks, and in 2024 Hochreiter's group revisited the design as xLSTM."
     ],
-    "updated": "2026-10-13",
+    "sources": [
+      {
+        "label": "Hochreiter and Schmidhuber (1997)",
+        "url": "https://doi.org/10.1162/neco.1997.9.8.1735"
+      },
+      {
+        "label": "Gers, Schmidhuber and Cummins (1999)",
+        "url": "https://doi.org/10.1049/cp:19991218"
+      },
+      {
+        "label": "Wu et al. (2016), Google NMT",
+        "url": "https://arxiv.org/abs/1609.08144"
+      },
+      {
+        "label": "Beck et al. (2024), xLSTM",
+        "url": "https://arxiv.org/abs/2405.04517"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "who-invented-the-lstm-architecture-in-deep-learning"
   },
   {
@@ -3102,7 +3202,21 @@
       "Li began working on the idea in 2006 and launched the project at Princeton in 2007 with computer scientist Kai Li, organizing the categories around WordNet after meeting WordNet researcher Christiane Fellbaum. Labeling that many images in a lab was impossible, so from 2008 to 2010 the team used Amazon Mechanical Turk, eventually drawing on about 49,000 workers in 167 countries. The first paper, led by PhD student Jia Deng, was only a poster at CVPR 2009.",
       "Interviewers often mix up the full dataset with the ImageNet Large Scale Visual Recognition Challenge (ILSVRC), which ran from 2010 to 2017 on a 1,000-class subset with about 1.28 million training images. AlexNet won the 2012 edition with a 15.3% top-5 error against 26.2% for the runner-up."
     ],
-    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "Deng et al. (2009), ImageNet",
+        "url": "https://doi.org/10.1109/CVPR.2009.5206848"
+      },
+      {
+        "label": "Russakovsky et al. (2015), ILSVRC",
+        "url": "https://doi.org/10.1007/s11263-015-0816-y"
+      },
+      {
+        "label": "Krizhevsky, Sutskever and Hinton (2012), AlexNet",
+        "url": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "who-envisioned-and-created-the-imagenet-dataset"
   },
   {
@@ -3115,7 +3229,13 @@
       "DeepMind announced the result on 27 January 2016 with a Nature paper, \"Mastering the game of Go with deep neural networks and tree search\". Go had resisted the brute-force search that beat chess, with about 250 legal moves per turn against roughly 35. Earlier programs beat professionals only with a head start: Crazy Stone beat the 9-dan Ishida Yoshio in 2013 with four handicap stones.",
       "AlphaGo paired Monte Carlo tree search with two networks: a policy network that proposes moves, trained on 30 million positions from expert games, and a value network that judges positions, trained on self-play games. The better-known 4 to 1 win over Lee Sedol, a 9-dan, came later, in March 2016."
     ],
-    "updated": "2026-12-11",
+    "sources": [
+      {
+        "label": "Silver et al. (2016), AlphaGo",
+        "url": "https://doi.org/10.1038/nature16961"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-the-name-of-the-computer-that-beat-a-professional-player-at-go"
   },
   {
@@ -3130,7 +3250,21 @@
       "Their ties go back decades. LeCun was Hinton's postdoc in Toronto, and Bengio coauthored LeCun's 1998 LeNet-5 paper. In 2004, when neural networks were out of fashion, Hinton founded a Canadian Institute for Advanced Research (CIFAR) program, now Learning in Machines & Brains, that brought the three together; they jokingly called themselves the \"deep learning conspiracy\". The $1 million Turing prize, funded by Google, was presented in San Francisco on 15 June 2019.",
       "Today they disagree in public. Hinton left Google in May 2023 so he could speak freely about AI risk, and Bengio also warns of catastrophic risks, while LeCun calls such fears overblown. Quiz traps: Hinton alone is often called \"the godfather of AI\"; Fei-Fei Li, who created ImageNet, is often called its \"godmother\"; Hinton shared the 2024 Nobel Prize in Physics with John Hopfield; and the 2024 Turing Award went to Andrew Barto and Richard Sutton for reinforcement learning."
     ],
-    "updated": "2026-11-10",
+    "sources": [
+      {
+        "label": "Rumelhart, Hinton and Williams (1986)",
+        "url": "https://doi.org/10.1038/323533a0"
+      },
+      {
+        "label": "LeCun et al. (1998), LeNet-5",
+        "url": "https://doi.org/10.1109/5.726791"
+      },
+      {
+        "label": "Krizhevsky, Sutskever and Hinton (2012), AlexNet",
+        "url": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "who-are-the-godfathers-of-ai"
   },
   {
@@ -3143,7 +3277,17 @@
       "Fix and Hodges proposed the k-nearest neighbor rule and proved it consistent: as the sample grows, with k growing too but more slowly, its error approaches the best achievable. The report went unpublished until International Statistical Review reprinted it in 1989. The 1967 date comes from Thomas Cover and Peter Hart's paper \"Nearest neighbor pattern classification\" in IEEE Transactions on Information Theory.",
       "Their result is a classic interview question: with unlimited data, the 1-nearest neighbor error R satisfies R* ≤ R ≤ 2R*(1 − R*) for two classes, where R* is the Bayes error. If the best possible classifier errs 5% of the time, 1-NN errs at most 9.5%."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Fix and Hodges (1951), reprinted 1989",
+        "url": "https://doi.org/10.2307/1403797"
+      },
+      {
+        "label": "Cover and Hart (1967)",
+        "url": "https://doi.org/10.1109/TIT.1967.1053964"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "when-was-the-nearest-neighbor-algorithm-was-created"
   },
   {
@@ -3156,7 +3300,21 @@
       "In the original setup an interrogator exchanges typed messages with two hidden players, a man and a woman, and must tell which is which. Turing then asked what happens if a machine takes the man's part. He predicted that in about fifty years an average interrogator would have no more than a 70% chance of a correct identification after five minutes of questioning. An earlier chess version appears in his unpublished 1948 report Intelligent Machinery.",
       "John Searle's 1980 Chinese Room argument holds that passing the test would not show understanding. In a three-party study by Cameron Jones and Benjamin Bergen, posted in 2025 and published in PNAS in 2026, GPT-4.5 given a humanlike persona was picked as the human 73% of the time, more often than the real people."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Turing (1950)",
+        "url": "https://doi.org/10.1093/mind/LIX.236.433"
+      },
+      {
+        "label": "Searle (1980)",
+        "url": "https://doi.org/10.1017/S0140525X00005756"
+      },
+      {
+        "label": "Jones and Bergen (2025)",
+        "url": "https://arxiv.org/abs/2503.23674"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "when-was-the-turing-test-created"
   },
   {
@@ -3169,7 +3327,13 @@
       "The phrase itself is older. Rina Dechter used \"deep learning\" in a 1986 AAAI paper on constraint satisfaction, which was not about neural networks. Igor Aizenberg and colleagues applied it to neural networks in a 2000 book on multi-valued and universal binary neurons. Hinton himself has said that the term's current popularity started with the 2006 paper.",
       "What was new in 2006 was a method: pretrain a deep network one layer at a time as a stack of restricted Boltzmann machines, then fine-tune it. That made many-layer networks trainable when many researchers had given up on them. Hinton later shared the 2018 Turing Award with Yoshua Bengio and Yann LeCun."
     ],
-    "updated": "2026-12-11",
+    "sources": [
+      {
+        "label": "Hinton, Osindero and Teh (2006)",
+        "url": "https://doi.org/10.1162/neco.2006.18.7.1527"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "how-coined-the-term-deep-learning-in-2006"
   },
   {
@@ -3182,7 +3346,17 @@
       "The Google Brain team built it as a second-generation system to replace DistBelief, which Google had used internally since 2011 but which was hard to configure and tied to Google's infrastructure. Jeff Dean and Rajat Monga's launch post said TensorFlow was twice as fast as DistBelief on some benchmarks, and a white paper by Martín Abadi and colleagues came out the same day. Version 1.0, with a stable Python API, followed on 15 February 2017.",
       "If an interviewer probes the word launched, the precise answer is that Google used TensorFlow internally before the 2015 open-source release. Related dates are easy to confuse: Keras appeared separately in March 2015, and Google announced its TPU chips in May 2016."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Google Research (2015), TensorFlow launch post",
+        "url": "https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/"
+      },
+      {
+        "label": "Abadi et al. (2015), TensorFlow white paper",
+        "url": "https://arxiv.org/abs/1603.04467"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "when-was-tensorflow-launched"
   },
   {
@@ -3195,7 +3369,17 @@
       "Chollet started Keras during research for a project called ONEIROS (Open-ended Neuro-Electronic Intelligent Robot Operating System). The name is Greek: κέρας means horn, after the gate of horn in Homer's Odyssey, through which dreams that come true reach people. Keras first ran on Theano, then also on TensorFlow, and as tf.keras became the standard high-level API of TensorFlow 2.0 (2019). Keras 3, released in November 2023, runs on JAX, TensorFlow or PyTorch, and since version 3.8 on OpenVINO for inference only.",
       "Chollet also wrote the book Deep Learning with Python (Manning, first edition 2017), and in 2019 introduced the ARC benchmark (Abstraction and Reasoning Corpus) in his paper \"On the Measure of Intelligence\". In 2025 he co-founded the research lab Ndea with Mike Knoop."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Chollet (2019), On the Measure of Intelligence",
+        "url": "https://arxiv.org/abs/1911.01547"
+      },
+      {
+        "label": "Keras: Keras 3",
+        "url": "https://keras.io/keras_3/"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "how-is-the-creator-of-keras"
   },
   {
@@ -3208,7 +3392,13 @@
       "It grew out of Torch, a Lua-based library FAIR already used, and its original authors include Adam Paszke, Sam Gross, Soumith Chintala and Gregory Chanan. Its defining feature, inspired by Chainer, is define-by-run: the computation graph is built as ordinary Python code executes, so standard debuggers and control flow just work. Facebook merged its Caffe2 framework into PyTorch in 2018, and in September 2022 Meta moved the project to the PyTorch Foundation under the Linux Foundation.",
       "Interviewers often contrast it with TensorFlow, released by Google in 2015, whose 1.x versions made you define a static graph first; TensorFlow 2.0 switched to eager execution by default in 2019. PyTorch 2.0 (2023) added torch.compile to get compiled-graph speedups from eager code. Do not confuse PyTorch with the older Lua Torch, which is no longer developed."
     ],
-    "updated": "2026-10-12",
+    "sources": [
+      {
+        "label": "Paszke et al. (2019), PyTorch",
+        "url": "https://arxiv.org/abs/1912.01703"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "pytorch-was-primarily-developed-by-which-company"
   },
   {
@@ -3221,7 +3411,13 @@
       "They based its syntax on S, the statistics language John Chambers and colleagues developed at Bell Labs from 1976, and its internals on Scheme, a dialect of Lisp. The name is a nod to S and to the authors' first names. They announced R in 1993, released it under the GNU GPL in 1995, described it in a 1996 Journal of Computational and Graphical Statistics paper, and shipped version 1.0.0 on 29 February 2000.",
       "The statistics-first design shows: vectors are the basic data type, missing values (NA) are built in, and data frames and model formulas like y ~ x1 + x2 are native. Interviewers may ask about R versus Python: R is strongest for statistical modeling and visualization through CRAN packages, while Python dominates production machine learning."
     ],
-    "updated": "2026-10-12",
+    "sources": [
+      {
+        "label": "Ihaka and Gentleman (1996)",
+        "url": "https://doi.org/10.1080/10618600.1996.10474713"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "the-r-language-was-designed-by-statisticians"
   },
   {
@@ -3234,7 +3430,13 @@
       "Credit for today's R is shared more widely. In mid-1997 the founders gave write access to the source code to a core group including Peter Dalgaard, Kurt Hornik, Martin Mächler and Luke Tierney, and Hornik and Friedrich Leisch set up CRAN, the package archive, that year. The R Core Team still maintains R, and the R Foundation for Statistical Computing, set up in Vienna in 2003, supports the project.",
       "A common quiz trap is John Chambers. He designed S at Bell Labs, the language R reimplements, and joined R Core in 2000, but he did not create R. Later, Gentleman co-founded Bioconductor, the R project for genomic data, in 2001, and Ihaka received New Zealand's Pickering Medal in 2008."
     ],
-    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "R Project: contributors",
+        "url": "https://www.r-project.org/contributors.html"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "who-are-credited-by-the-creation-of-r"
   },
   {
@@ -3248,7 +3450,17 @@
       "Each step updates Q(s, a) ← Q(s, a) + α [r + γ maxₐ′ Q(s′, a′) − Q(s, a)]. With Q(s, a) = 2, r = 1, γ = 0.9, maxₐ′ Q(s′, a′) = 5 and α = 0.1, the target is 1 + 0.9 × 5 = 5.5, so Q(s, a) moves to 2 + 0.1 × 3.5 = 2.35. Watkins and Peter Dayan published a full convergence proof in 1992.",
       "Interviewers ask why Q-learning is off-policy: the max learns the greedy policy's values while the agent explores, unlike SARSA, which learns the values of the policy it follows. Lookup tables fail for large state spaces, which led to DeepMind's Deep Q-Network (Nature, 2015), and the max overestimates values, which Double Q-learning reduces."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Watkins and Dayan (1992)",
+        "url": "https://doi.org/10.1007/BF00992698"
+      },
+      {
+        "label": "Mnih et al. (2015), Deep Q-Network",
+        "url": "https://doi.org/10.1038/nature14236"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "in-1989-christopher-watkins-published-his-phd-thesis-learning-from-delayed-rewards-where"
   },
   {
@@ -3261,7 +3473,21 @@
       "The architecture is older. Kunihiko Fukushima's neocognitron, published in Biological Cybernetics in 1980 and modeled on Hubel and Wiesel's simple and complex cells, already stacked feature-detecting S-cell layers and shift-tolerant C-cell layers, the ancestors of convolution and pooling, but it learned by unsupervised self-organization, not backpropagation. LeCun's 1989 network read 16 × 16 digit images: thanks to weight sharing, its 64,660 connections needed only 9,760 free parameters, and it reached 5% test error after training on 7,291 digits.",
       "So the precise answer credits Fukushima for the design and LeCun for making it trainable and practical, leading to LeNet-5 in 1998. Interviewers often ask what weight sharing buys: far fewer parameters, and the same detector applied at every position."
     ],
-    "updated": "2026-12-11",
+    "sources": [
+      {
+        "label": "Fukushima (1980), Neocognitron",
+        "url": "https://doi.org/10.1007/BF00344251"
+      },
+      {
+        "label": "LeCun et al. (1989)",
+        "url": "https://doi.org/10.1162/neco.1989.1.4.541"
+      },
+      {
+        "label": "LeCun et al. (1998), LeNet-5",
+        "url": "https://doi.org/10.1109/5.726791"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "who-is-known-of-the-founding-father-of-convolutional-nets"
   },
   {
@@ -3274,7 +3500,17 @@
       "His friend Richard Price edited the manuscript and sent it to John Canton, a fellow of the Royal Society, as \"An Essay towards solving a Problem in the Doctrine of Chances\". It was read to the Society on 23 December 1763 and printed in its Philosophical Transactions the following year. Bayes never wrote the modern formula; he solved one problem, inferring a binomial probability from observed successes and failures with a uniform prior. Laplace, unaware of Bayes, stated the principle in 1774 and developed it further in his Théorie analytique des probabilités (1812).",
       "Interview staple: a disease has 1% prevalence, the test catches 90% of cases and wrongly flags 9% of healthy people. P(positive) = 0.009 + 0.0891 = 0.0981, so P(disease | positive) = 0.009 / 0.0981 ≈ 9%. Ignoring the prior is the base rate fallacy."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Bayes (1763)",
+        "url": "https://doi.org/10.1098/rstl.1763.0053"
+      },
+      {
+        "label": "Laplace (1774), translated by Stigler (1986)",
+        "url": "https://doi.org/10.1214/ss/1177013621"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "was-bayess-theorem-published-after-his-death"
   },
   {
@@ -3317,7 +3553,17 @@
       "Hand-written GPU code was the point. The 2012 paper says the authors \"wrote a highly-optimized GPU implementation of 2D convolution and all the other operations inherent in training convolutional neural networks\". That made a network with 60 million parameters, five convolutional and three fully connected layers trainable in five to six days on two NVIDIA GTX 580 GPUs with 3 GB each; the network was split across the cards because it did not fit on one.",
       "The earlier cuda-convnet, tuned on CIFAR-10, was public, but the exact 2012 code went to Google when it bought the team's company, DNNresearch. The Computer History Museum released it with Google in March 2025."
     ],
-    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "Krizhevsky, Sutskever and Hinton (2012), AlexNet",
+        "url": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      },
+      {
+        "label": "Computer History Museum (2025), AlexNet source code",
+        "url": "https://computerhistory.org/blog/chm-releases-alexnet-source-code/"
+      }
+    ],
+    "updated": "2026-12-31",
     "proposedBy": "@GokuMohandas",
     "slug": "what-language-was-the-original-alexnet-ilsvrc-2012-written-in"
   },
@@ -3331,7 +3577,13 @@
       "Games used Chinese rules, 7.5 points of komi, and two hours per side plus three 60-second byoyomi periods. Two moves became famous. AlphaGo's move 37 in game 2 was one DeepMind estimated a human would play with a probability of about 1 in 10,000. Lee's move 78 in game 4 was rated just as unlikely; AlphaGo's play fell apart afterwards and it resigned after 180 moves.",
       "The $1 million prize went to charities including UNICEF, and the Korea Baduk Association gave AlphaGo an honorary 9-dan rank. A natural follow-up is what came next: AlphaGo Zero, trained only by self-play, beat the Lee Sedol version 100 games to 0 in 2017, and Lee retired in 2019, calling AI \"an entity that cannot be defeated\"."
     ],
-    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "Silver et al. (2017), AlphaGo Zero",
+        "url": "https://doi.org/10.1038/nature24270"
+      }
+    ],
+    "updated": "2026-12-31",
     "proposedBy": "@GokuMohandas",
     "slug": "what-was-the-final-score-of-the-2016-match-between-google-deepminds-alphago-and-go"
   },
@@ -3345,7 +3597,21 @@
       "Salakhutdinov coauthored the 2006 Science paper with Hinton showing that deep autoencoders, pretrained layer by layer, reduce dimensionality much better than PCA, and became a professor at Carnegie Mellon. Sutskever coauthored AlexNet with Alex Krizhevsky and Hinton in 2012, coauthored the 2014 sequence-to-sequence paper and cofounded OpenAI in 2015. LeCun went on to pioneer convolutional networks.",
       "Hinton moved to Toronto in 1987 after five years at Carnegie Mellon, and his lab trained a long list of researchers, including Radford Neal, Brendan Frey and George Dahl. A common quiz trap is to add Bengio: he did his PhD at McGill and postdocs at MIT and Bell Labs, and was never Hinton's student."
     ],
-    "updated": "2026-10-14",
+    "sources": [
+      {
+        "label": "Hinton and Salakhutdinov (2006)",
+        "url": "https://doi.org/10.1126/science.1127647"
+      },
+      {
+        "label": "Krizhevsky, Sutskever and Hinton (2012), AlexNet",
+        "url": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      },
+      {
+        "label": "Sutskever, Vinyals and Le (2014)",
+        "url": "https://arxiv.org/abs/1409.3215"
+      }
+    ],
+    "updated": "2026-12-31",
     "proposedBy": "@GokuMohandas",
     "slug": "this-persons-notable-students-include-ruslan-salakhutdinov-ilya-sutskever-and-yann-lecun"
   },
@@ -4422,7 +4688,17 @@
       "An embedding model splits \"E-4012\" into subword pieces and compresses the passage into one vector, so one rare token barely moves it; BM25 weights it heavily because few documents contain it. Reciprocal rank fusion scores each document Σ 1/(k + rank), with k = 60 by convention. If BM25 ranks D1, D2, D3 and embeddings rank D3, D1, D4, D1 scores 1/61 + 1/62 ≈ 0.0325, D3 0.0323, D2 and D4 about 0.016.",
       "Why fuse ranks, not scores? BM25 scores have no fixed scale and vary by query, while cosine similarities sit between −1 and 1, so adding them needs normalization and tuning; RRF (Cormack, Clarke and Büttcher, SIGIR 2009) needs neither. A cross-encoder reranker then rescores the top candidates. Hybrid helps most with IDs, code and jargon, and out of domain, where the BEIR benchmark (2021) found BM25 a robust zero-shot baseline."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Cormack, Clarke and Büttcher (2009), RRF",
+        "url": "https://doi.org/10.1145/1571941.1572114"
+      },
+      {
+        "label": "Thakur et al. (2021), BEIR",
+        "url": "https://arxiv.org/abs/2104.08663"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "why-combine-embeddings-with-keyword-search"
   },
   {
@@ -4435,7 +4711,13 @@
       "Toy eval: Q1 has 2 relevant chunks, both in the top 5; Q2 has 1, ranked 7th; Q3 has 3, two in the top 5; Q4 has 1, ranked 1st. Recall@5 is 1, 0, 0.67 and 1, a mean of 0.67; the hit rate is 3/4. For generation, split an answer into claims and check each against the context: 3 of 4 supported is faithfulness 0.75, the RAGAS ratio (Es et al., 2023).",
       "Interviewers ask where labels come from: real user questions with expert-marked passages beat LLM-written ones, which are easier. Label document spans, not chunk IDs, or re-chunking breaks the eval set, and spot-check LLM judges against humans. Watch crossed cases: an answer can be correct but unfaithful, from model memory, or faithful but wrong because the source is outdated."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Es et al. (2023), RAGAS",
+        "url": "https://arxiv.org/abs/2309.15217"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "how-do-you-evaluate-a-rag-system"
   },
   {
@@ -4448,7 +4730,17 @@
       "Kalai et al., \"Why Language Models Hallucinate\" (2025), argue that training and benchmarks reward guessing. Score 1 for right and 0 for wrong or \"I don't know\": a model 30% sure expects 0.3 from guessing, 0 from abstaining, so it guesses. With a 1-point penalty for errors, the expected score is p − (1 − p), so guessing pays only above 50% confidence; a penalty of t/(1 − t) sets the threshold at t.",
       "Interviewers ask why each fix works: citations make claims checkable against text, and a calculator replaces memory with computation. Lower temperature cuts randomness, not confident errors. RAG still hallucinates when retrieval misses, so give a no-answer path. SelfCheckGPT (Manakul et al., 2023) flags facts that vary across sampled answers."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Kalai et al. (2025), Why Language Models Hallucinate",
+        "url": "https://arxiv.org/abs/2509.04664"
+      },
+      {
+        "label": "Manakul et al. (2023), SelfCheckGPT",
+        "url": "https://arxiv.org/abs/2303.08896"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-actually-reduces-hallucinations"
   },
   {
@@ -4461,7 +4753,13 @@
       "Pasting a 200,000-token manual into every question sends 100 times the input of retrieving the 2,000 tokens that matter: at 10,000 questions a day, 2 billion input tokens versus 20 million. Time to first token grows with prompt length too. In \"Lost in the Middle\" (Liu et al., TACL 2024), GPT-3.5-Turbo given 20 documents did worse with the answer mid-context than with no documents at all. Newer models show a smaller dip, not none.",
       "Long context fits tasks that need the whole document, such as summarizing a contract or reasoning across a codebase. On prompt caching: a cached prefix skips recomputation and is billed at a discount, but new tokens still attend over it and it still fills the window. Passing a needle-in-a-haystack test, one literal lookup, does not prove a model reasons over all it holds."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Liu et al. (2024), Lost in the Middle",
+        "url": "https://doi.org/10.1162/tacl_a_00638"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "why-is-a-bigger-context-window-not-always-the-answer"
   },
   {
@@ -4474,7 +4772,13 @@
       "Example: you define get_weather with a JSON schema for city and date, and a user asks about an umbrella for Oslo tomorrow. The model fetches nothing: it returns a structured call, get_weather with city \"Oslo\", and stops. Your code calls a weather API, appends the result, 6 mm of rain, as a tool-result message and calls the model again to answer. Tool definitions are input tokens on both calls.",
       "Interviewers then probe trust. A system prompt is not a security boundary: users can often extract it, so keep secrets out and enforce permissions in the code that runs tools. Tool results can carry injected instructions, which is why \"The Instruction Hierarchy\" (Wallace et al., 2024) trains models to rank system over user over tool output."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Wallace et al. (2024), The Instruction Hierarchy",
+        "url": "https://arxiv.org/abs/2404.13208"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "prompt-system-prompt-tools-what-does-each-do"
   },
   {
@@ -4487,7 +4791,17 @@
       "An RNN computes hidden states one after another, so a signal from token 1 reaches token 100 through 99 updates. If each scales the gradient by 0.9, only 0.9⁹⁹ ≈ 3 × 10⁻⁵ survives; LSTM gates soften this but stay sequential. Per layer, attention costs about n²·d operations and recurrence n·d², so attention is even cheaper whenever sequence length n is below width d.",
       "Attention predates the Transformer: Bahdanau, Cho and Bengio added it to an RNN translator in 2014; Vaswani and colleagues dropped the recurrence in 2017. Attention ignores order, so positions must be encoded. At 32,000 tokens each head computes about a billion scores per layer. Generation still runs token by token with a growing KV cache, while an RNN keeps a fixed-size state, so state-space models such as Mamba revisit recurrence."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Bahdanau, Cho and Bengio (2014)",
+        "url": "https://arxiv.org/abs/1409.0473"
+      },
+      {
+        "label": "Vaswani et al. (2017), Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "why-did-transformers-replace-rnns-for-most-nlp-tasks"
   },
   {
@@ -4500,7 +4814,17 @@
       "In \"the cat sat on the mat\", GPT's representation of \"sat\" sees only \"the cat sat\"; BERT's sees all six words. A causal mask over n tokens allows n(n + 1)/2 attention pairs, 21 of 36 here. BERT's loss is also sparser: it predicts only the 15% of tokens it selects, about 77 of 512. Of those, 80% become [MASK], 10% a random token and 10% stay unchanged, since [MASK] never appears in fine-tuning. GPT gets a loss at every position.",
       "Why can't BERT generate? It can fill a blank, but has no left-to-right factorization, so writing text needs awkward repeated masking. Why still use encoders? A 110-million-parameter BERT-base fine-tuned for classification or embeddings is fast and cheap. RoBERTa (2019) dropped BERT's second objective, next-sentence prediction, at no loss."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Devlin et al. (2018), BERT",
+        "url": "https://arxiv.org/abs/1810.04805"
+      },
+      {
+        "label": "Liu et al. (2019), RoBERTa",
+        "url": "https://arxiv.org/abs/1907.11692"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "how-does-bert-differ-from-a-gpt-style-model"
   },
   {
@@ -4513,7 +4837,13 @@
       "Errors compound: at 95% accuracy per step, three steps succeed 86% of the time (0.95³) and ten about 60% (0.95¹⁰), and an agent picks its own step count. It also re-sends its growing transcript each turn: at 2,000 tokens a turn, ten turns send 2k + 4k + … + 20k = 110,000 input tokens. A workflow can test and retry each step alone.",
       "An agent earns its cost when the path is unknowable in advance, such as debugging an unfamiliar codebase. Interviewers then ask about guardrails: step and budget limits, sandboxed tools, human approval for irreversible actions, and logged tool calls. A common confusion: tool calls alone do not make an agent; a workflow can call tools at fixed points."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Anthropic (2024), Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "when-should-you-build-a-workflow-instead-of-an-agent"
   },
   {
@@ -4559,7 +4889,21 @@
       "Examples also carry biases. Zhao and colleagues (\"Calibrate Before Use\", 2021) found GPT-3 favors labels frequent in the examples and labels near the end of the prompt: with four sentiment examples ordered positive, positive, positive, negative, nearly 90% of its predictions were negative. Cost repeats per call: five 150-token examples add 750 input tokens to every request.",
       "Interviewers next ask how to choose examples: cover every label and edge case, balance and shuffle them, or retrieve the nearest ones per input. Min and colleagues (2022) found random labels in demonstrations often barely hurt, so examples teach format and label space more than the mapping, though not for every task. With hundreds of labeled examples, fine-tuning becomes an option: it takes the examples out of every prompt, though hosted fine-tuned models often cost more per token."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Brown et al. (2020), GPT-3",
+        "url": "https://arxiv.org/abs/2005.14165"
+      },
+      {
+        "label": "Zhao et al. (2021), Calibrate Before Use",
+        "url": "https://arxiv.org/abs/2102.09690"
+      },
+      {
+        "label": "Min et al. (2022)",
+        "url": "https://arxiv.org/abs/2202.12837"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "when-do-few-shot-examples-beat-zero-shot-prompting"
   },
   {
@@ -4572,7 +4916,17 @@
       "A reward model, scoring the preferred answer r₁ and the rejected one r₂, treats σ(r₁ − r₂) as the probability people prefer the first, so scores of 2.0 and 0.5 give σ(1.5) ≈ 0.82 and a loss of −ln 0.82 ≈ 0.20. PPO then maximizes r(x, y) − β·log(π(y|x) / π_SFT(y|x)), reward minus a KL penalty against the supervised fine-tuned model. In InstructGPT (Ouyang and colleagues, 2022), labelers preferred a 1.3B RLHF model to 175B GPT-3.",
       "Without the KL term the policy over-optimizes the reward model, drifting toward answers it scores highly but people don't prefer, such as needlessly long ones: reward hacking. The GPT-4 technical report showed post-training made the pretrained model's well-calibrated probabilities less so. DPO (Rafailov and colleagues, 2023) optimizes the same objective directly on preference pairs, with no reward model or sampling loop. None of these efficiently adds facts."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Ouyang et al. (2022), InstructGPT",
+        "url": "https://arxiv.org/abs/2203.02155"
+      },
+      {
+        "label": "Rafailov et al. (2023), DPO",
+        "url": "https://arxiv.org/abs/2305.18290"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-does-rlhf-change-about-a-base-model"
   },
   {
@@ -4615,7 +4969,17 @@
       "Per token: 2 (keys and values) × layers × KV heads × head dimension × bytes. Llama 2 7B has 32 layers and 32 KV heads of dimension 128, so at 16 bits: 2 × 32 × 32 × 128 × 2 = 524,288 bytes, 2 GiB per 4,096-token sequence. An 80 GB GPU, after 13.5 GB of weights, fits at most about 30 of them.",
       "Why not cache queries? A past token's query is never reused. Decoding is memory-bound: each step reads the weights and every cache to emit one token per sequence, so throughput grows with batch size until caches fill memory. Fixes: grouped-query attention, which gives Llama 3 8B a quarter of the cache with 8 KV heads; 8-bit cache quantization; and PagedAttention, which allocates the cache in blocks to curb fragmentation."
     ],
-    "updated": "2026-10-16",
+    "sources": [
+      {
+        "label": "Kwon et al. (2023), PagedAttention",
+        "url": "https://arxiv.org/abs/2309.06180"
+      },
+      {
+        "label": "Ainslie et al. (2023), GQA",
+        "url": "https://arxiv.org/abs/2305.13245"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-the-kv-cache-and-why-does-it-cap-concurrency"
   },
   {
@@ -4629,7 +4993,13 @@
       "Example with β = 0.1: at the start the model equals the reference, both log-ratios are 0, and the loss is ln 2 ≈ 0.693. After training raises the preferred answer's log-probability by 2 nats and lowers the rejected one's by 1, the margin is 0.1 × (2 + 1) = 0.3 and the loss falls to −ln σ(0.3) ≈ 0.554.",
       "Follow-ups: β plays the role of RLHF's KL penalty, and a smaller β lets the model drift further from the reference; DPO trains offline on a fixed set of pairs, with no sampling during training, which makes it cheaper and more stable than PPO; Meta used it in Llama 3's post-training; and variants include IPO, KTO, which works from thumbs-up and thumbs-down labels instead of pairs, and ORPO, which drops the reference model."
     ],
-    "updated": "2026-10-24",
+    "sources": [
+      {
+        "label": "Rafailov et al. (2023), DPO",
+        "url": "https://arxiv.org/abs/2305.18290"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-dpo"
   },
   {
@@ -4643,7 +5013,17 @@
       "Example: one 4,096 × 4,096 attention projection holds 16.8 million weights. A rank-8 LoRA update for it trains 8 × (4,096 + 4,096) = 65,536 parameters, 0.39% of the matrix. Because only those are trained, optimizer state and gradients shrink by the same factor.",
       "Follow-ups: QLoRA (Dettmers and colleagues, 2023) keeps the frozen base in 4-bit precision and trains LoRA adapters on top, enough to fine-tune a 65B model on one 48 GB GPU; one base model can serve many swappable adapters, one per task; the original paper adapted only the attention query and value matrices, while today all linear layers are common; and for large domain shifts full fine-tuning can still learn more, though LoRA also tends to forget less of the base model's abilities."
     ],
-    "updated": "2026-10-24",
+    "sources": [
+      {
+        "label": "Hu et al. (2021), LoRA",
+        "url": "https://arxiv.org/abs/2106.09685"
+      },
+      {
+        "label": "Dettmers et al. (2023), QLoRA",
+        "url": "https://arxiv.org/abs/2305.14314"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-lora"
   },
   {
@@ -4656,7 +5036,25 @@
       "Example: if the draft proposes 4 tokens and each is accepted with probability 0.8, the large model produces on average (1 − 0.8⁵) / (1 − 0.8) ≈ 3.36 tokens per forward pass instead of 1. The real speedup is lower because the draft model's time counts too; the papers report about 2 to 3 times.",
       "It works best when text is predictable, as in code or low-temperature answers, because the acceptance rate drives the gain, and when the GPU has compute to spare: on a server already saturated with batched requests, drafting and verifying compete for that compute and can make generation slower. Variants avoid a separate draft model: Medusa and EAGLE add small prediction heads to the large model, and prompt lookup decoding drafts by copying n-grams that already appear in the prompt."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Leviathan, Kalman and Matias (2022)",
+        "url": "https://arxiv.org/abs/2211.17192"
+      },
+      {
+        "label": "Chen et al. (2023)",
+        "url": "https://arxiv.org/abs/2302.01318"
+      },
+      {
+        "label": "Cai et al. (2024), Medusa",
+        "url": "https://arxiv.org/abs/2401.10774"
+      },
+      {
+        "label": "Li et al. (2024), EAGLE",
+        "url": "https://arxiv.org/abs/2401.15077"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-speculative-decoding"
   },
   {
@@ -4669,7 +5067,13 @@
       "Example: before trusting a judge, compare it with human labels on a sample. On 200 answer pairs, humans prefer A in 140 and the judge picks A in 150, and they agree on 170, which is 85%. But a judge that always said A would already agree 70% of the time, so compute Cohen's kappa: chance agreement is 0.7 × 0.75 + 0.3 × 0.25 = 0.60, and κ = (0.85 − 0.60) / (1 − 0.60) ≈ 0.63.",
       "Known biases: position bias, usually preferring the first answer shown; verbosity bias, preferring longer answers; and self-enhancement, preferring outputs from its own model family. Mitigations: run each pair in both orders, give a specific rubric, ask for the reasoning before the score, and judge with a different model family from the ones being compared."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Zheng et al. (2023)",
+        "url": "https://arxiv.org/abs/2306.05685"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-llm-as-a-judge"
   },
   {
@@ -4682,7 +5086,21 @@
       "The numbers that made it famous: on the GSM8K grade-school math benchmark, PaLM 540B went from 17.9% with standard prompting to 56.9% with chain of thought. Self-consistency (Wang and colleagues, 2022), which samples several reasoning chains and takes a majority vote on the final answer, raised it to about 74%. Zero-shot chain of thought took InstructGPT from 17.7% to 78.7% on the MultiArith benchmark.",
       "Follow-ups: reasoning models, beginning with OpenAI's o1 (2024) and DeepSeek-R1 (2025), are trained with reinforcement learning to produce long chains on their own, so explicit prompts help them less; the written chain is not guaranteed to reflect how the model actually reached its answer (Turpin and colleagues, 2023); and the extra tokens add latency and cost."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Wei et al. (2022)",
+        "url": "https://arxiv.org/abs/2201.11903"
+      },
+      {
+        "label": "Wang et al. (2022), self-consistency",
+        "url": "https://arxiv.org/abs/2203.11171"
+      },
+      {
+        "label": "Turpin et al. (2023)",
+        "url": "https://arxiv.org/abs/2305.04388"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-chain-of-thought-prompting"
   },
   {
@@ -4695,7 +5113,17 @@
       "Training compute is about 6 × N × D floating-point operations for N parameters and D tokens. Chinchilla, 70B parameters on 1.4 trillion tokens (20 per parameter), comes to about 5.9 × 10²³, the same budget DeepMind had spent on Gopher, 280B parameters on 300B tokens, yet beat Gopher on most benchmarks, including MMLU, 67.5% against 60.0%, at a quarter of Gopher's size, which also makes it cheaper to serve.",
       "The interview nuance: Chinchilla-optimal minimizes training compute, not total cost. A model served to millions of users pays for its size on every request, so it pays to train a smaller model far longer: Llama 3 8B saw 15 trillion tokens, about 1,900 per parameter. The open question now is data, since high-quality text is finite."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Hoffmann et al. (2022), Chinchilla",
+        "url": "https://arxiv.org/abs/2203.15556"
+      },
+      {
+        "label": "Kaplan et al. (2020)",
+        "url": "https://arxiv.org/abs/2001.08361"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-are-the-chinchilla-scaling-laws"
   },
   {
@@ -4708,7 +5136,25 @@
       "Example: Mixtral 8x7B has 8 experts per layer and routes each token to 2. It holds 46.7 billion parameters in total, not 56 billion, because only the feed-forward blocks are duplicated, and it uses about 12.9 billion per token, so it runs at roughly the speed of a 13B dense model. DeepSeek-V3 takes this further with 671 billion parameters, 37 billion active per token.",
       "The catch: every expert has to sit in memory, so memory follows total parameters while compute follows active ones, and spreading experts over GPUs adds communication. Training can be unstable. And experts tend to specialize in token types and syntax more than in topics; Mixtral's authors found little evidence of experts by subject."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Shazeer et al. (2017)",
+        "url": "https://arxiv.org/abs/1701.06538"
+      },
+      {
+        "label": "Fedus, Zoph and Shazeer (2021), Switch Transformer",
+        "url": "https://arxiv.org/abs/2101.03961"
+      },
+      {
+        "label": "Jiang et al. (2024), Mixtral",
+        "url": "https://arxiv.org/abs/2401.04088"
+      },
+      {
+        "label": "DeepSeek-AI (2024), DeepSeek-V3",
+        "url": "https://arxiv.org/abs/2412.19437"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-a-mixture-of-experts-moe-model"
   },
   {
@@ -4721,7 +5167,21 @@
       "Example: at 8,192 tokens, one head's score matrix has 8,192² ≈ 67 million entries, 134 MB at 16-bit precision, and with 32 heads that is 4.3 GB for a single layer. FlashAttention never stores it. The paper reported GPT-2 training about 3 times faster than the standard implementation.",
       "Interview points: the result is exact, not an approximation like sparse or linear attention; it does slightly more arithmetic, because of recomputation, yet runs faster, which is the lesson of IO-aware algorithms; and compute is still quadratic in sequence length, only memory becomes linear. FlashAttention-2 (2023) improved parallelism, FlashAttention-3 (2024) targets H100 GPUs, including 8-bit precision, and FlashAttention-4 (2026) targets the Blackwell GPUs that followed."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Dao et al. (2022), FlashAttention",
+        "url": "https://arxiv.org/abs/2205.14135"
+      },
+      {
+        "label": "Dao (2023), FlashAttention-2",
+        "url": "https://arxiv.org/abs/2307.08691"
+      },
+      {
+        "label": "Shah et al. (2024), FlashAttention-3",
+        "url": "https://arxiv.org/abs/2407.08608"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-flashattention"
   },
   {
@@ -4734,7 +5194,21 @@
       "Example: Llama 2 70B has 80 layers, 64 query heads, 8 key-value heads and a head dimension of 128. At 16-bit precision its cache needs 2 × 80 × 8 × 128 × 2 = 327,680 bytes per token, 1.25 GiB for a 4,096-token sequence. With 64 key-value heads it would need 10 GiB, eight times as much.",
       "Why share keys and values but not queries? Only keys and values are cached for later tokens, and reading the cache is what limits decoding speed. Most open LLMs now use it, Llama 3 and Mistral among them. DeepSeek-V2's multi-head latent attention goes further, compressing keys and values into a small latent vector."
     ],
-    "updated": "2026-10-24",
+    "sources": [
+      {
+        "label": "Shazeer (2019), multi-query attention",
+        "url": "https://arxiv.org/abs/1911.02150"
+      },
+      {
+        "label": "Ainslie et al. (2023), GQA",
+        "url": "https://arxiv.org/abs/2305.13245"
+      },
+      {
+        "label": "DeepSeek-AI (2024), DeepSeek-V2",
+        "url": "https://arxiv.org/abs/2405.04434"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-grouped-query-attention"
   },
   {
@@ -4747,7 +5221,17 @@
       "Example: the reference is \"the cat sat on the mat\" and the output is \"the cat sat on mat\". Every output word appears in the reference, so unigram precision is 5/5, and 3 of its 4 bigrams match, 0.75. Recall is lower: ROUGE-1 is 5/6 ≈ 0.83 and ROUGE-2 is 3/5 = 0.6. Libraries such as Hugging Face's evaluate report ROUGE as the F-measure of precision and recall by default, 0.91 and 0.67 here. The output is one word short, so BLEU's brevity penalty is e^(1 − 6/5) ≈ 0.82.",
       "The limits come up in interviews: both reward surface overlap, so a correct paraphrase can score low and a fluent wrong answer with the right words can score high, and they correlate poorly with human judgment on open-ended LLM output. Embedding-based scores such as BERTScore, LLM-as-a-judge and task-specific checks are the usual alternatives. Report BLEU with a standard tool such as SacreBLEU, since tokenization changes the number."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Papineni et al. (2002), BLEU",
+        "url": "https://aclanthology.org/P02-1040/"
+      },
+      {
+        "label": "Lin (2004), ROUGE",
+        "url": "https://aclanthology.org/W04-1013/"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-are-bleu-and-rouge-scores"
   },
   {
@@ -4799,7 +5283,13 @@
       "Example: a model uses \"orders in the last 30 days\". The training job counts orders in the warehouse, where refunded orders have already been removed. The online service counts orders from the event stream, where refunds arrive days later. Live values run higher than anything comparable in training, and the model systematically overrates active customers. Offline validation looks fine, because it was computed with the training logic.",
       "Prevention: define each feature once and use it in both paths (a shared transformation library or a feature store), log the features actually served and train on those logs, and compare training and serving values for the same entities. Rule #29 of Martin Zinkevich's Rules of Machine Learning at Google says it directly: save the features used at serving time and use them for training."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "Google: Rules of Machine Learning",
+        "url": "https://developers.google.com/machine-learning/guides/rules-of-ml"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-training-serving-skew"
   },
   {
@@ -4825,7 +5315,13 @@
       "Performance estimation uses the model's own probabilities. If a binary classifier is well calibrated, a prediction with score p is right with probability p when it predicts positive and 1 − p when it predicts negative. For four predictions scored 0.9, 0.8, 0.3 and 0.6, the expected accuracy is (0.9 + 0.8 + 0.7 + 0.6) / 4 = 0.75. If past batches estimated 0.85, something has changed before a single label is in. The open-source NannyML library implements this as confidence-based performance estimation (CBPE).",
       "The catch: the estimate assumes the model's probabilities still mean what they meant in training. That holds under covariate shift within the range of inputs the model saw in training, but not when inputs move into regions it never saw, nor under concept drift, where the model is confidently wrong in a way its scores can't reveal. So check calibration on recent labelled data, treat the estimate as an early warning, and compare it with realized performance as labels arrive."
     ],
-    "updated": "2026-12-25",
+    "sources": [
+      {
+        "label": "NannyML: performance estimation (CBPE)",
+        "url": "https://nannyml.readthedocs.io/en/stable/how_it_works/performance_estimation.html"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "how-do-you-monitor-a-model-before-its-labels-arrive"
   },
   {
@@ -4851,7 +5347,13 @@
       "Its key job is point-in-time correctness. To train a churn model on labels dated March 1, the feature \"support tickets in the last 30 days\" must be the value as of March 1. A plain join with today's table leaks tickets filed after the label date, the model learns from the future, and offline metrics come out too good. The feature store's point-in-time join fetches, for each label, the feature value that was valid at that timestamp.",
       "Uber's 2017 post on its Michelangelo platform popularized the idea; Feast, open-sourced by Gojek and Google Cloud in 2019, is the common open-source option, and the major cloud ML platforms offer managed ones. Interviewers may also ask when you don't need one: a single batch model owned by one team is usually fine with well-kept tables."
     ],
-    "updated": "2026-10-19",
+    "sources": [
+      {
+        "label": "Google Cloud (2019), Introducing Feast",
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/introducing-feast-an-open-source-feature-store-for-machine-learning"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-a-feature-store"
   },
   {
@@ -4903,7 +5405,13 @@
       "Example: a video platform with 10 million videos runs the item tower offline and stores the vectors in an approximate nearest-neighbour index (FAISS or ScaNN, for example). At request time it runs the user tower once, retrieves the 500 videos with the highest dot product in a few milliseconds, and hands them to a heavier ranking model that scores each user-video pair with richer features. This retrieve-then-rank design is the standard answer in recommender system design interviews.",
       "The trade-off: the two towers only meet at the dot product, so the model can't learn interactions between user and item features. That is why it retrieves candidates rather than producing the final ranking. In-batch negatives over-penalize popular items, which Yi et al. corrected for at YouTube (RecSys 2019). A plus: the item tower can embed a new item from its features, which eases cold start."
     ],
-    "updated": "2026-10-19",
+    "sources": [
+      {
+        "label": "Yi et al. (2019)",
+        "url": "https://doi.org/10.1145/3298689.3346996"
+      }
+    ],
+    "updated": "2026-12-31",
     "slug": "what-is-a-two-tower-model"
   },
   {
