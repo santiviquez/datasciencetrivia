@@ -1,6 +1,7 @@
 import raw from "../content/questions.json";
 import topicList from "../content/topics.json";
 import linkTerms from "../content/links.json";
+import listingDates from "../content/listing-dates.json";
 import { createLinker, type Segment } from "./links";
 import { buildRelatedIndex, type RelatedIndex } from "./related";
 import { CONTENT_UPDATED, latestDate } from "./site";
@@ -131,10 +132,11 @@ export interface Question {
    */
   noindex?: true;
   /**
-   * Date (YYYY-MM-DD) this card's question, answer or explanation last
-   * changed. Feeds the page's <lastmod> and dateModified, so a crawler can
-   * tell which pages are worth refetching. Omit it and the deck-wide
-   * CONTENT_UPDATED is used.
+   * Date (YYYY-MM-DD) this card's question, answer, explanation or sources
+   * last changed. Feeds its own page's <lastmod> and dateModified, so a
+   * crawler can tell which pages are worth refetching. Omit it and the
+   * deck-wide CONTENT_UPDATED is used. The pages that list the card go by
+   * `listingDate`.
    */
   updated?: string;
   /** Optional X/Twitter handle of whoever suggested the question. */
@@ -211,15 +213,28 @@ export function isIndexable(q: Question): boolean {
   return words >= INDEX_BAR_WORDS;
 }
 
+const LISTING_DATES: Record<string, { date: string } | undefined> = listingDates;
+
 /**
- * Date the deck, or one category of it, last changed: the latest `updated`
- * among its cards, and never earlier than CONTENT_UPDATED. Pages that list
- * cards (the homepage, /questions, the hubs) use it for <lastmod>, so the
- * date moves only when their cards do.
+ * Date a card last changed as other pages list it: its question, short answer
+ * or quiz options. A longer answer or a source link changes the card's own
+ * page only, so it moves `updated` and not this. Kept in
+ * content/listing-dates.json by `npm run export:questions`; a card the file
+ * does not know yet is as new as its page.
+ */
+export function listingDate(q: Question): string {
+  return LISTING_DATES[q.id]?.date ?? q.updated ?? CONTENT_UPDATED;
+}
+
+/**
+ * Date the deck, or one category of it, last changed as a list: the latest
+ * `listingDate` among its cards, and never earlier than CONTENT_UPDATED.
+ * Pages that list cards (the homepage, /questions, the hubs) use it for
+ * <lastmod>, so the date moves only when what they print does.
  */
 export function deckUpdated(key?: CategoryKey): string {
   const cards = key ? getQuestionsByCategory(key) : questions;
-  return latestDate([CONTENT_UPDATED, ...cards.map((q) => q.updated ?? CONTENT_UPDATED)]);
+  return latestDate([CONTENT_UPDATED, ...cards.map(listingDate)]);
 }
 
 export function getQuestionBySlug(slug: string): QuestionWithSlug | undefined {

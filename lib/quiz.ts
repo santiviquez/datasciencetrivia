@@ -5,6 +5,7 @@ import {
   getCategoryTopics,
   getQuestionsByCategory,
   isIndexable,
+  listingDate,
   type CategoryKey,
   type QuestionWithSlug,
   type Topic,
@@ -324,10 +325,13 @@ export function quizSize(slug: QuizSlug): string {
   return `${getQuizPool(slug).length} ${isMultipleChoice(slug) ? "multiple-choice questions" : "questions"}`;
 }
 
-/** When a quiz page last changed: its layout, or any card in its pool. */
+/**
+ * When a quiz page last changed: its layout, or the question, short answer or
+ * options of a card in its pool. The index at /quiz goes by the whole deck.
+ */
 export function quizUpdated(slug?: QuizSlug): string {
-  const decks = slug ? QUIZZES[slug].categories.map((c) => deckUpdated(c)) : [deckUpdated()];
-  return latestDate([QUIZ_UPDATED, ...decks]);
+  const cards = slug ? getQuizPool(slug).map(listingDate) : [deckUpdated()];
+  return latestDate([QUIZ_UPDATED, ...cards]);
 }
 
 /** One line of facts about a quiz, for its meta description and llms.txt. */

@@ -1,12 +1,14 @@
 /**
  * Writes the Markdown copies of the deck and of the quizzes to
- * interview-questions/ and quizzes/, and the quiz section of README.md. Run
- * it after editing content/; the content check fails while any is stale.
+ * interview-questions/ and quizzes/, the quiz section of README.md, and the
+ * date each card last changed as other pages list it. Run it after editing
+ * content/; the content check fails while any is stale.
  */
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { OUT_DIR, renderQuestionFiles, repoRoot } from "./questions-markdown.mjs";
 import { QUIZ_DIR, renderQuizFiles, withReadmeQuiz } from "./quizzes-markdown.mjs";
+import { LISTING_DATES, renderListingDates } from "./listing-dates.mjs";
 
 for (const [out, files] of [
   [OUT_DIR, renderQuestionFiles()],
@@ -32,3 +34,7 @@ if (readme === null) {
 }
 writeFileSync(readmePath, readme);
 console.log("wrote the quiz section of README.md");
+
+const { content, redated } = renderListingDates();
+writeFileSync(join(repoRoot, LISTING_DATES), content);
+console.log(`wrote ${LISTING_DATES} (${redated.length} card${redated.length === 1 ? "" : "s"} re-dated)`);

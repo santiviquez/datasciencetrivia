@@ -335,9 +335,9 @@ Every card lives in `content/questions.json`:
   They are linked under the answer. `npm run check:sources` requests every
   link and reports the dead ones; it needs the network, so it is not part of
   the build.
-- `updated` is the date the card's question, answer or explanation last
-  changed. It becomes the page's `<lastmod>` in the sitemap, so set it whenever
-  you edit a card.
+- `updated` is the date the card's question, answer, explanation or sources
+  last changed. It becomes its page's `<lastmod>` in the sitemap, so set it
+  whenever you edit a card.
 
 When two cards ask the same thing, keep the fuller one, delete the other and
 add `{ "from": "<old-slug>", "to": "<kept-slug>" }` to `content/redirects.json`,
@@ -354,7 +354,11 @@ and links to each page) for reading on GitHub, and `quizzes/` of the quizzes
 Regenerate both with `npm run export:questions` after editing the JSON;
 `check:content` fails while either is stale. The same command writes the
 quiz in this README, which is the one the site's homepage prints
-(`HOME_QUIZ_IDS` in `lib/quiz.ts`). This README links every one of
+(`HOME_QUIZ_IDS` in `lib/quiz.ts`), and keeps `content/listing-dates.json`:
+the date each card's question, short answer or options last changed. The
+homepage, the category pages and the quizzes print only those, so they take
+their `<lastmod>` from that file, and a new longer answer or source link
+re-dates the card's own page and nothing else. This README links every one of
 those files by name, and `check:content` fails if one is missing: GitHub's
 `robots.txt` keeps Google and the AI crawlers out of folder pages, so a link
 to the folder alone leaves the files unfound.
