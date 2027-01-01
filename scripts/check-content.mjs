@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { OUT_DIR, renderQuestionFiles, slugify } from "./questions-markdown.mjs";
 import { QUIZ_DIR, renderQuizFiles, withReadmeQuiz } from "./quizzes-markdown.mjs";
+import { LISTING_DATES, renderListingDates } from "./listing-dates.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = JSON.parse(
@@ -304,6 +305,30 @@ for (const [dir, render] of [
 const freshReadme = withReadmeQuiz(readme);
 if (freshReadme === null) errors.push("README.md has lost the quiz:start and quiz:end markers its quiz section sits between");
 else if (freshReadme !== readme) errors.push("README.md's quiz section is out of date: run npm run export:questions");
+
+/**
+ * content/listing-dates.json dates the pages that list cards. A card whose
+ * question, short answer or options changed without a new date there would
+ * leave those pages claiming they had not.
+ */
+const listing = renderListingDates();
+const listingFile = join(here, "..", LISTING_DATES);
+const listingOnDisk = existsSync(listingFile) ? readFileSync(listingFile, "utf8") : "";
+if (listing.redated.length > 0) {
+  const ids = listing.redated;
+  errors.push(
+    `${LISTING_DATES} is out of date (${ids.slice(0, 8).join(", ")}${ids.length > 8 ? ` and ${ids.length - 8} more` : ""}): run npm run export:questions`,
+  );
+} else if (listing.content !== listingOnDisk) {
+  errors.push(`${LISTING_DATES} lists a card that is gone or is not laid out as written: run npm run export:questions`);
+} else {
+  const today = new Date().toISOString().slice(0, 10);
+  for (const [id, { date }] of Object.entries(JSON.parse(listingOnDisk))) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || date > today) {
+      errors.push(`${LISTING_DATES}: "${id}" needs a YYYY-MM-DD date that isn't in the future`);
+    }
+  }
+}
 
 if (errors.length > 0) {
   console.error(`content check failed (${errors.length} problem${errors.length === 1 ? "" : "s"}):`);
