@@ -98,7 +98,7 @@ Delete rows (or columns) with missing data; impute with a simple statistic such 
 
 ### Does mean imputation take feature correlation into account?
 
-No.
+No. It fills each gap with its own column's mean and never looks at the other features.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/does-mean-imputation-takes-into-account-feature-correlation)
 

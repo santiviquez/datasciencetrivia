@@ -21,7 +21,10 @@ import choiceList from "../content/choices.json";
 export const QUESTIONS_PER_QUIZ = 10;
 
 /** Date the quiz pages' own layout or titles last changed. */
-export const QUIZ_UPDATED = "2026-12-16";
+export const QUIZ_UPDATED = "2027-01-02";
+
+/** Date the index at /quiz last changed: the quizzes it lists, or its own layout. */
+export const QUIZ_INDEX_UPDATED = "2026-12-16";
 
 /** Shortcut hints shown beside a quiz, in place of the deck's. */
 export const QUIZ_KEYS: [string, string][] = [
@@ -216,23 +219,14 @@ export function getChoices(id: string): Choices | undefined {
 }
 
 /**
- * What a printed answer says after "B. <the right option>", so that nothing is
- * said twice. Many cards' answers open with the option itself ("1950, in
- * Turing's paper…") and carry on from there; an answer that opens with the
- * option's verdict ("Yes." after "Yes: Richard Price presented it…") carries
- * on after it; any other answer follows as a sentence of its own.
- * scripts/quizzes-markdown.mjs mirrors this.
+ * A card's answer as a printed list closes it: as a sentence, so the link that
+ * follows does not run on from "True" or "2015". A printed answer is the
+ * right option's letter and this; the option itself is not printed again,
+ * because most answers already say it. scripts/quizzes-markdown.mjs mirrors
+ * this.
  */
-export function answerAfterOption(answer: string, option: string): string {
-  const opensWith = (text: string) => answer.slice(0, text.length).toLowerCase() === text.toLowerCase();
-  // "2" must not match an answer that opens "23 people…".
-  const rest = answer.slice(option.length);
-  if (opensWith(option) && !/^[\p{L}\p{N}]/u.test(rest)) return rest || ".";
-  // "Yes: Richard Price presented it…" answered by "Yes. Bayes died in 1761…".
-  const verdict = option.split(": ")[0];
-  const afterVerdict = answer.slice(verdict.length);
-  if (verdict !== option && opensWith(verdict) && /^(\.( |$)|$)/.test(afterVerdict)) return afterVerdict || ".";
-  return `. ${answer}`;
+export function asSentence(answer: string): string {
+  return /[.!?)]$/.test(answer) ? answer : `${answer}.`;
 }
 
 /** A card as a page prints it under a game: with its options, when it has them. */
@@ -327,11 +321,12 @@ export function quizSize(slug: QuizSlug): string {
 
 /**
  * When a quiz page last changed: its layout, or the question, short answer or
- * options of a card in its pool. The index at /quiz goes by the whole deck.
+ * options of a card in its pool. The index at /quiz has a layout date of its
+ * own and goes by the whole deck.
  */
 export function quizUpdated(slug?: QuizSlug): string {
-  const cards = slug ? getQuizPool(slug).map(listingDate) : [deckUpdated()];
-  return latestDate([QUIZ_UPDATED, ...cards]);
+  if (!slug) return latestDate([QUIZ_INDEX_UPDATED, deckUpdated()]);
+  return latestDate([QUIZ_UPDATED, ...getQuizPool(slug).map(listingDate)]);
 }
 
 /** One line of facts about a quiz, for its meta description and llms.txt. */

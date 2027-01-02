@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/questions";
-import { answerAfterOption, type ListedCard } from "@/lib/quiz";
+import { asSentence, type ListedCard } from "@/lib/quiz";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -44,10 +44,8 @@ export default function ListedQuestion({ q, n }: { q: ListedCard; n: number }) {
               <span className="hidden group-open:inline">Hide answer</span>
             </summary>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
-              <span className="font-medium text-[var(--fg)]">
-                {LETTERS[q.choices.correct]}. {q.choices.options[q.choices.correct]}
-              </span>
-              {answerAfterOption(q.answer, q.choices.options[q.choices.correct])} {longer}
+              <span className="font-medium text-[var(--fg)]">{LETTERS[q.choices.correct]}.</span>{" "}
+              {asSentence(q.answer)} {longer}
             </p>
           </details>
         </>
