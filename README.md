@@ -124,7 +124,7 @@ Multiple choice, from across the deck. Pick an option, then open the answer.
 <details>
 <summary>Answer</summary>
 
-**D. The model trains on data it won't have at prediction time**. Data leakage is when a model learns from information it won't have at prediction time, such as a feature that is only known after the outcome or statistics computed on the test set. It makes validation scores look better than the model really is. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-data-leakage)
+**D.** Data leakage is when a model learns from information it won't have at prediction time, such as a feature that is only known after the outcome or statistics computed on the test set. It makes validation scores look better than the model really is. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-data-leakage)
 
 </details>
 
@@ -138,7 +138,7 @@ Multiple choice, from across the deck. Pick an option, then open the answer.
 <details>
 <summary>Answer</summary>
 
-**A. Its p-value is below the chosen threshold α**. That the result would be unlikely if there were no real effect: its p-value is below a threshold, the significance level α, chosen before the test, usually 0.05. It does not mean the effect is large, important or certain. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-it-mean-for-a-result-to-be-statistically-significant)
+**A.** That the result would be unlikely if there were no real effect: its p-value is below a threshold, the significance level α, chosen before the test, usually 0.05. It does not mean the effect is large, important or certain. [Longer answer →](https://www.datasciencetrivia.com/questions/what-does-it-mean-for-a-result-to-be-statistically-significant)
 
 </details>
 
@@ -152,7 +152,7 @@ Multiple choice, from across the deck. Pick an option, then open the answer.
 <details>
 <summary>Answer</summary>
 
-**C. The harmonic mean of precision and recall**: F1 = 2 · precision · recall / (precision + recall). It runs from 0 to 1, where 1 is best, and accuracy plays no part in it. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-f1-score)
+**C.** The harmonic mean of precision and recall: F1 = 2 · precision · recall / (precision + recall). It runs from 0 to 1, where 1 is best, and accuracy plays no part in it. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-f1-score)
 
 </details>
 
@@ -166,7 +166,7 @@ Multiple choice, from across the deck. Pick an option, then open the answer.
 <details>
 <summary>Answer</summary>
 
-**B. How many examples each weight update uses**. How many examples each update uses: batch gradient descent uses the whole training set, stochastic gradient descent (SGD) one example, and mini-batch gradient descent a small batch, typically 32 to 512. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-batch-mini-batch-and-stochastic-gradient-descent)
+**B.** How many examples each update uses: batch gradient descent uses the whole training set, stochastic gradient descent (SGD) one example, and mini-batch gradient descent a small batch, typically 32 to 512. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-the-difference-between-batch-mini-batch-and-stochastic-gradient-descent)
 
 </details>
 
@@ -180,7 +180,7 @@ Multiple choice, from across the deck. Pick an option, then open the answer.
 <details>
 <summary>Answer</summary>
 
-**D. Drawing conclusions only from the cases that passed a filter**. Survivorship bias is drawing conclusions only from the people or things that made it through some selection process, while ignoring those that didn't. Because the failures are invisible, the survivors look more typical, or more successful, than they really are. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-survivorship-bias)
+**D.** Survivorship bias is drawing conclusions only from the people or things that made it through some selection process, while ignoring those that didn't. Because the failures are invisible, the survivors look more typical, or more successful, than they really are. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-survivorship-bias)
 
 </details>
 
@@ -194,7 +194,7 @@ Multiple choice, from across the deck. Pick an option, then open the answer.
 <details>
 <summary>Answer</summary>
 
-**A. No: it is supervised and predicts from labeled neighbors**. KNN (k-nearest neighbors) is a supervised algorithm for classification and regression that predicts from the labels of the k closest training points. The clustering algorithm with a k is k-means, which groups unlabeled data into k clusters. [Longer answer →](https://www.datasciencetrivia.com/questions/is-knn-a-clustering-algorithm)
+**A.** No. KNN (k-nearest neighbors) is a supervised algorithm for classification and regression that predicts from the labels of the k closest training points. The clustering algorithm with a k is k-means, which groups unlabeled data into k clusters. [Longer answer →](https://www.datasciencetrivia.com/questions/is-knn-a-clustering-algorithm)
 
 </details>
 
@@ -208,7 +208,7 @@ Multiple choice, from across the deck. Pick an option, then open the answer.
 <details>
 <summary>Answer</summary>
 
-**C. How the next token is sampled**: temperature flattens or sharpens the distribution, top-k keeps the k likeliest tokens, top-p the smallest set whose mass reaches p. Near zero for extraction and code; raise it only when you want variety. [Longer answer →](https://www.datasciencetrivia.com/questions/what-do-temperature-top-p-and-top-k-control)
+**C.** How the next token is sampled: temperature flattens or sharpens the distribution, top-k keeps the k likeliest tokens, top-p the smallest set whose mass reaches p. Near zero for extraction and code; raise it only when you want variety. [Longer answer →](https://www.datasciencetrivia.com/questions/what-do-temperature-top-p-and-top-k-control)
 
 </details>
 
@@ -222,7 +222,7 @@ Multiple choice, from across the deck. Pick an option, then open the answer.
 <details>
 <summary>Answer</summary>
 
-**B. A variable that influences both the cause and the outcome**. A variable that influences both the independent and the dependent variable, distorting the association between them: it can create a spurious link, hide a real effect or even reverse it. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-confounding-variable)
+**B.** A variable that influences both the independent and the dependent variable, distorting the association between them: it can create a spurious link, hide a real effect or even reverse it. [Longer answer →](https://www.datasciencetrivia.com/questions/what-is-a-confounding-variable)
 
 </details>
 
@@ -236,7 +236,7 @@ Multiple choice, from across the deck. Pick an option, then open the answer.
 <details>
 <summary>Answer</summary>
 
-**A. When the model lacks facts that change or are private**. RAG when the model lacks knowledge: facts that change, are private, or need a citation. Fine-tuning when it lacks behaviour: a format, a tone, a narrow task. An index is cheaper to update than weights, so reach for RAG first. [Longer answer →](https://www.datasciencetrivia.com/questions/when-do-you-use-rag-instead-of-fine-tuning)
+**A.** RAG when the model lacks knowledge: facts that change, are private, or need a citation. Fine-tuning when it lacks behaviour: a format, a tone, a narrow task. An index is cheaper to update than weights, so reach for RAG first. [Longer answer →](https://www.datasciencetrivia.com/questions/when-do-you-use-rag-instead-of-fine-tuning)
 
 </details>
 
@@ -250,7 +250,7 @@ Multiple choice, from across the deck. Pick an option, then open the answer.
 <details>
 <summary>Answer</summary>
 
-**B. Yes: the log-odds are linear in the inputs**. It is a generalized linear model: it computes a linear score w·x + b and passes it through a sigmoid, so the log-odds are linear in the inputs and the decision boundary is a straight line or flat hyperplane. [Longer answer →](https://www.datasciencetrivia.com/questions/is-logistic-regression-a-linear-model-why)
+**B.** Yes. It is a generalized linear model: it computes a linear score w·x + b and passes it through a sigmoid, so the log-odds are linear in the inputs and the decision boundary is a straight line or flat hyperplane. [Longer answer →](https://www.datasciencetrivia.com/questions/is-logistic-regression-a-linear-model-why)
 
 </details>
 

@@ -93,22 +93,10 @@ const sizeOf = (cards, choices) =>
   `${cards.length} ${cards.every((q) => choices[q.id]) ? "multiple-choice questions" : "questions"}`;
 
 /**
- * What a printed answer says after "B. <the right option>", so that nothing is
- * said twice: an answer that opens with the option, or with its verdict
- * ("Yes." after "Yes: …"), carries on from there. Mirrors answerAfterOption in
- * lib/quiz.ts.
+ * A card's answer closed as a sentence, so the link after it does not run on
+ * from "True" or "2015". Mirrors asSentence in lib/quiz.ts.
  */
-function answerAfterOption(answer, option) {
-  const opensWith = (text) => answer.slice(0, text.length).toLowerCase() === text.toLowerCase();
-  // "2" must not match an answer that opens "23 people…".
-  const rest = answer.slice(option.length);
-  if (opensWith(option) && !/^[\p{L}\p{N}]/u.test(rest)) return rest || ".";
-  // "Yes: Richard Price presented it…" answered by "Yes. Bayes died in 1761…".
-  const verdict = option.split(": ")[0];
-  const afterVerdict = answer.slice(verdict.length);
-  if (verdict !== option && opensWith(verdict) && /^(\.( |$)|$)/.test(afterVerdict)) return afterVerdict || ".";
-  return `. ${answer}`;
-}
+const asSentence = (answer) => (/[.!?)]$/.test(answer) ? answer : `${answer}.`);
 
 /** One question: a heading in a quiz file, a bold line in the README, which keeps its outline short. */
 function renderQuestion(q, n, choices, heading = true) {
@@ -119,11 +107,8 @@ function renderQuestion(q, n, choices, heading = true) {
   if (picked) {
     lines.push(...picked.options.map((option, i) => `- ${LETTERS[i]}. ${md(option)}`), "");
   }
-  let answer = md(q.answer);
-  if (picked) {
-    const right = picked.options[picked.correct];
-    answer = `**${LETTERS[picked.correct]}. ${md(right)}**${md(answerAfterOption(q.answer, right))}`;
-  }
+  // The right option's letter, then the card's answer: the option is not printed twice.
+  const answer = picked ? `**${LETTERS[picked.correct]}.** ${md(asSentence(q.answer))}` : md(q.answer);
   lines.push("<details>", "<summary>Answer</summary>", "", `${answer} ${longer}`, "", "</details>");
   return lines;
 }

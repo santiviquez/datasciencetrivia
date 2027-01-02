@@ -103,7 +103,7 @@ The coefficients are no longer unique: z is a linear combination of x and y (per
 
 ### Is it possible to design a linear regression algorithm using a neural network?
 
-Yes.
+Yes. A single output unit with no hidden layer, no activation function and a squared error loss is linear regression.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/it-is-possible-to-design-a-linear-regression-algorithm-using-a-neural-network)
 

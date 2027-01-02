@@ -690,13 +690,13 @@
     "id": "ml-50",
     "category": "ml",
     "question": "Is it possible to design a linear regression algorithm using a neural network?",
-    "answer": "Yes.",
+    "answer": "Yes. A single output unit with no hidden layer, no activation function and a squared error loss is linear regression.",
     "explanation": [
       "Yes. A network with no hidden layer, one output unit, an identity activation and mean squared error loss is exactly linear regression: ŷ = w·x + b, with the weights as coefficients and the bias as the intercept. Only the fitting method differs.",
       "Ordinary least squares solves for the weights in one step with the normal equation, w = (XᵀX)⁻¹Xᵀy; the network finds them by gradient descent. On the points (1, 3), (2, 5) and (3, 7), both routes reach w = 2 and b = 1: the loss is convex, here with a single minimum, which gradient descent finds with a suitable learning rate. Gradient descent pays off when the data is too large for XᵀX or arrives as a stream.",
       "Follow-ups: stacking linear layers adds nothing, because W₂(W₁x) = (W₂W₁)x is still one linear map; non-linear activations are what make a network more than a regression. Swap in a sigmoid and log loss and the same neuron is logistic regression; add an L2 penalty and it is ridge regression."
     ],
-    "updated": "2026-12-27",
+    "updated": "2027-01-02",
     "slug": "it-is-possible-to-design-a-linear-regression-algorithm-using-a-neural-network"
   },
   {
@@ -1708,7 +1708,7 @@
     "id": "stats-98",
     "category": "stats",
     "question": "Does mean imputation take feature correlation into account?",
-    "answer": "No.",
+    "answer": "No. It fills each gap with its own column's mean and never looks at the other features.",
     "explanation": [
       "No. Mean imputation fills every missing value in a column with that column's observed mean, computed from the column alone. It never looks at the other features, so a row gets the same imputed value whether its correlated features are high or low.",
       "Take height and weight with a correlation of 0.8, and weight missing completely at random in 30% of rows. A tall and a short person with missing weight both get the average weight, so imputed points sit on a flat line. The variance of weight and the slope of weight on height both shrink by about 30%, and the correlation falls to about 0.8 × √0.7 ≈ 0.67.",
@@ -1724,7 +1724,7 @@
         "url": "https://doi.org/10.18637/jss.v045.i03"
       }
     ],
-    "updated": "2026-12-29",
+    "updated": "2027-01-02",
     "slug": "does-mean-imputation-takes-into-account-feature-correlation"
   },
   {
@@ -3405,7 +3405,7 @@
     "id": "history-131",
     "category": "history",
     "question": "Was the R language designed by statisticians?",
-    "answer": "Yes.",
+    "answer": "Yes. Ross Ihaka and Robert Gentleman, two statisticians at the University of Auckland, created it in the early 1990s.",
     "explanation": [
       "Yes. R was created by Ross Ihaka and Robert Gentleman, two statisticians at the University of Auckland, New Zealand, starting in the early 1990s. R is a free language and environment for statistical computing and graphics.",
       "They based its syntax on S, the statistics language John Chambers and colleagues developed at Bell Labs from 1976, and its internals on Scheme, a dialect of Lisp. The name is a nod to S and to the authors' first names. They announced R in 1993, released it under the GNU GPL in 1995, described it in a 1996 Journal of Computational and Graphical Statistics paper, and shipped version 1.0.0 on 29 February 2000.",
@@ -3417,7 +3417,7 @@
         "url": "https://doi.org/10.1080/10618600.1996.10474713"
       }
     ],
-    "updated": "2026-12-31",
+    "updated": "2027-01-02",
     "slug": "the-r-language-was-designed-by-statisticians"
   },
   {
@@ -4155,14 +4155,14 @@
     "category": "dl",
     "question": "Stochastic Gradient Descent is the proper technique to use when the full dataset doesn’t fit in memory.",
     "title": "Should you use SGD when the dataset doesn't fit in memory?",
-    "answer": "True",
+    "answer": "True. Each update needs only one example or one small batch, so the rest of the data can stay on disk.",
     "noindex": true,
     "explanation": [
       "True. Stochastic gradient descent, and in practice its mini-batch form, is the standard way to train when the data does not fit in memory. Each update needs only one example or one small batch, so the rest of the dataset can stay on disk and be streamed in, an approach called out-of-core learning.",
       "The numbers make the point. ImageNet's 1.28 million training images, decoded to 224 × 224 × 3 arrays of 32-bit floats, would take about 770 GB, while a batch of 256 takes about 154 MB. Data loaders read one batch at a time and, given worker processes, prepare the next while the GPU works.",
       "The nuance: full-batch gradient descent does not strictly need the data in memory either, since you can stream chunks and sum their gradients, but then every update costs a full pass over the data. In scikit-learn, SGDClassifier and SGDRegressor train out of core through partial_fit, one chunk at a time, whereas a standard kernel SVM solver needs the whole training set in memory."
     ],
-    "updated": "2026-12-26",
+    "updated": "2027-01-02",
     "proposedBy": "@svpino",
     "slug": "stochastic-gradient-descent-is-the-proper-technique-to-use-when-the-full-dataset-doesnt"
   },

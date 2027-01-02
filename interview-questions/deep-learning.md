@@ -50,7 +50,7 @@ The set of training examples processed together in one forward and one backward 
 
 > **Flashcard:** Stochastic Gradient Descent is the proper technique to use when the full dataset doesn’t fit in memory.
 
-True
+True. Each update needs only one example or one small batch, so the rest of the data can stay on disk.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/stochastic-gradient-descent-is-the-proper-technique-to-use-when-the-full-dataset-doesnt)
 

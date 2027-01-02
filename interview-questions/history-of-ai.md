@@ -100,7 +100,7 @@ The decades when statistical learning took over: the R language, random forests,
 
 ### Was the R language designed by statisticians?
 
-Yes.
+Yes. Ross Ihaka and Robert Gentleman, two statisticians at the University of Auckland, created it in the early 1990s.
 
 [Read the longer answer →](https://www.datasciencetrivia.com/questions/the-r-language-was-designed-by-statisticians)
 
